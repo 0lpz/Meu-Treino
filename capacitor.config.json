@@ -1,0 +1,20 @@
+{
+  "appId": "br.dupla.meutreino",
+  "appName": "Meu Treino",
+  "webDir": "www",
+  "backgroundColor": "#E9ECEF",
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "css",
+      "initialViewportFitValueHint": "cover",
+      "style": "LIGHT"
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_treino",
+      "iconColor": "#E0262F"
+    }
+  }
+}

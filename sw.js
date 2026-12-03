@@ -1,9 +1,9 @@
 /* Meu Treino: deixa o app abrir mesmo sem internet.
    - A página e os ícones: busca na rede primeiro e guarda; sem rede, usa a cópia guardada.
-   - Fotos dos exercícios e fontes: usa a cópia guardada e atualiza por trás.
+   - Fotos dos exercícios: usa a cópia guardada e atualiza por trás.
    - O banco (Supabase) nunca passa por aqui: os dados são do app, não do cache. */
-const CACHE = "meu-treino-v4";
-const BASE = ["./", "index.html", "manifest.webmanifest", "img/icone.svg", "img/icone-192.png", "img/icone-180.png"];
+const CACHE = "meu-treino-v5";
+const BASE = ["./", "index.html", "manifest.webmanifest", "fonts/archivo.woff2", "img/icone.svg", "img/icone-192.png", "img/icone-180.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(BASE)).then(() => self.skipWaiting()));

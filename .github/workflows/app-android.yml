@@ -1,0 +1,82 @@
+# Gera o app Android (APK) a cada mudança no app e publica em Releases.
+# Link fixo pra baixar a versão mais nova:
+# https://github.com/0lpz/Meu-Treino/releases/latest/download/meu-treino.apk
+name: App Android
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - img/**
+      - fonts/**
+      - assets/**
+      - app/**
+      - package.json
+      - package-lock.json
+      - capacitor.config.json
+      - .github/workflows/app-android.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apk
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    env:
+      VERSAO: ${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Montar o projeto Android
+        run: |
+          node app/montar-www.mjs "$VERSAO"
+          npx cap add android
+          npx @capacitor/assets generate --android --iconBackgroundColor '#121826' --iconBackgroundColorDark '#121826' --splashBackgroundColor '#121826' --splashBackgroundColorDark '#121826'
+          cp app/res/drawable/ic_stat_treino.xml android/app/src/main/res/drawable/
+          sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#&\n    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />#' android/app/src/main/AndroidManifest.xml
+          sed -i "s/versionCode 1$/versionCode $VERSAO/; s/versionName \"1.0\"/versionName \"5.$VERSAO\"/" android/app/build.gradle
+          grep -q USE_EXACT_ALARM android/app/src/main/AndroidManifest.xml
+          grep -q "versionCode $VERSAO" android/app/build.gradle
+          npx cap sync android
+
+      # Sempre a mesma assinatura: assim cada versão nova instala por cima da antiga
+      - name: Assinatura fixa
+        run: |
+          mkdir -p "$HOME/.android"
+          cp app/debug.keystore "$HOME/.android/debug.keystore"
+          echo "ANDROID_USER_HOME=$HOME/.android" >> "$GITHUB_ENV"
+
+      - name: Gerar o APK
+        working-directory: android
+        run: ./gradlew assembleDebug --no-daemon
+
+      - run: cp android/app/build/outputs/apk/debug/app-debug.apk meu-treino.apk
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ github.run_number }}
+          name: Meu Treino ${{ github.run_number }}
+          make_latest: true
+          files: meu-treino.apk
+          body: |
+            Versão ${{ github.run_number }} do app Meu Treino pra Android.
+            Baixe o arquivo meu-treino.apk no celular e abra. Se já tiver o app, instala por cima e os dados continuam.
