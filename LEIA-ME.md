@@ -2,6 +2,8 @@
 
 App de treino da dupla **WL e Caio**. A semana é uma barra: cada dia que conta tem uma anilha, e treino pago enche a anilha com a cor dela (vermelho, azul e amarelo pros treinos A, B e C; verde pra corrida). Tem cronômetro de descanso, cargas com histórico, peso, proteína e a aba Dupla, com o placar da semana.
 
+Na v6 entrou: sugestão de carga depois do "Como foi?" (Sobrou, Na medida, No limite), recordes festejados na hora, calculadora de anilhas, aquecimento do primeiro exercício, notas por exercício, uma tela por exercício (gráfico, recorde e 1RM estimado), volume por semana, mural da dupla com "Mandar um boa", semanas fechadas juntos e lembrete diário do treino (só no app Android). O plano completo e a pesquisa estão em `PLANO.md`.
+
 ## Instalar
 
 **Android (app de verdade):** abra no celular
@@ -32,20 +34,21 @@ Se você já usava o site e tinha um código, cole o mesmo código no app: os da
 | `supabase.sql` | Cria a tabela e as regras de segurança do banco. Roda uma vez. |
 | `sw.js` + `manifest.webmanifest` | Deixam o site instalar na tela inicial do iPhone e abrir sem internet. |
 | `package.json`, `capacitor.config.json`, `app/`, `assets/` | O app Android (Capacitor): configuração, ícones e o script que monta a pasta `www/`. |
-| `.github/workflows/app-android.yml` | Gera o APK no GitHub a cada mudança e publica em **Releases**. |
+| `testes/app.test.mjs` | Teste automático: abre o app num celular simulado e confere os fluxos principais. Roda antes de cada APK (`node testes/app.test.mjs`, precisa do Playwright). |
+| `.github/workflows/app-android.yml` | Testa o app, gera o APK no GitHub a cada mudança e publica em **Releases**. |
 
 ## Como o APK é feito
 
 A cada push que mexe no app, o GitHub Actions:
 
-1. instala o Capacitor (`npm ci`);
+1. instala o Capacitor (`npm ci`) e roda o teste automático (se falhar, não gera APK);
 2. monta a pasta `www/` com `node app/montar-www.mjs <versão>` (copia o site, liga as bibliotecas do Capacitor e grava o número da versão);
 3. cria o projeto Android (`npx cap add android`), gera ícones e tela de abertura a partir de `assets/`;
 4. compila com o Gradle e publica `meu-treino.apk` numa release `vN`.
 
 O APK é assinado sempre com a mesma chave (`app/debug.keystore`), pra cada versão nova instalar por cima da anterior. É uma chave de teste, sem segredo: serve pra uso de vocês dois, não pra loja.
 
-Recursos do celular que o app usa: vibração ao marcar série, notificação quando acaba o descanso com a tela bloqueada, tela acesa durante o treino e o botão voltar do Android.
+Recursos do celular que o app usa: vibração ao marcar série, notificação quando acaba o descanso com a tela bloqueada, lembrete diário do treino (Ajustes > Lembrete), tela acesa durante o treino e o botão voltar do Android.
 
 Pra gerar no seu computador (precisa de Node 24, Java 21 e Android Studio): `npm install`, `node app/montar-www.mjs`, `npx cap add android` e abrir a pasta `android/` no Android Studio.
 

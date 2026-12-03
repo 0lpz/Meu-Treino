@@ -15,6 +15,7 @@ on:
       - package.json
       - package-lock.json
       - capacitor.config.json
+      - testes/**
       - .github/workflows/app-android.yml
   workflow_dispatch:
 
@@ -45,6 +46,12 @@ jobs:
 
       - name: Instalar dependências
         run: npm ci
+
+      - name: Testar o app antes de gerar o APK
+        run: |
+          npm install --no-save playwright@1.63.0
+          npx playwright install --with-deps chromium
+          node testes/app.test.mjs
 
       - name: Montar o projeto Android
         run: |

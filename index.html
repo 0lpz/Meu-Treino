@@ -164,7 +164,7 @@ h3 { font-size: 21px; font-weight: 700; font-stretch: 85%; line-height: 1.15; }
 .kg input:focus { outline: none; }
 .kg:focus-within { border-color: var(--ink); }
 .kg span { padding-right: 10px; color: var(--mute); font-size: 14px; }
-.ex .r3 { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-top: 10px; font-size: 14px; color: var(--mute); }
+.ex .r3 { margin-top: 10px; font-size: 14px; color: var(--mute); }
 .ex .r3 b { color: var(--ink); }
 .comobtn { background: none; border: 0; font-size: 14px; font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; padding: 4px 0 8px; white-space: nowrap; }
 .como { margin-top: 12px; }
@@ -172,6 +172,28 @@ h3 { font-size: 21px; font-weight: 700; font-stretch: 85%; line-height: 1.15; }
 .fotos img { width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; border-radius: 10px; background: var(--bg); }
 .como p { margin-top: 8px; font-size: 15px; }
 
+/* ferramentas do exercício */
+.ferr { display: flex; gap: 18px; margin-top: 4px; }
+.nota { margin-top: 8px; font-size: 14px; background: var(--bg); border-radius: 10px; padding: 8px 10px; }
+.nota-box { margin-top: 10px; }
+.aquece { margin-top: 8px; }
+.sug { margin-top: 12px; display: flex; gap: 12px; align-items: center; justify-content: space-between; background: var(--bg); border-radius: 14px; padding: 10px 10px 10px 14px; font-size: 14px; }
+.sug .btn { min-height: 40px; flex: none; }
+.sens { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+.sens .mini { width: 100%; }
+.sens button { min-height: 38px; padding: 0 12px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--sup); font-size: 14px; font-weight: 600; }
+.sens button[aria-pressed="true"] { background: var(--cor); border-color: var(--cor); color: var(--sobre); }
+.selo-rec { display: inline-block; vertical-align: 2px; margin-left: 8px; font-size: 12px; font-weight: 700; background: var(--c); color: var(--ink); border-radius: 6px; padding: 2px 7px; }
+.anilhas-box { margin-top: 10px; }
+.carga-fig { display: flex; align-items: center; height: 76px; margin: 10px 0 6px; position: relative; }
+.cf-barra { position: absolute; left: 0; right: 0; top: 50%; height: 6px; margin-top: -3px; border-radius: 3px; background: linear-gradient(#B4BCC6, #7F8996); }
+.cf-an { position: relative; width: 14px; height: var(--alt); border-radius: 4px; margin-right: 3px; background: var(--x); }
+.cf-an.a { background: var(--a); } .cf-an.b { background: var(--b); } .cf-an.c { background: var(--c); } .cf-an.run { background: var(--run); }
+.cf-an.branca { background: var(--sup); box-shadow: inset 0 0 0 2px var(--aco); }
+.cf-an.x { background: #8D97A4; width: 9px; }
+.cf-trava { position: relative; width: 10px; height: 30px; border-radius: 3px; background: #59626F; margin: 0 3px 0 36px; }
+.cf-ponta { position: relative; width: 8px; height: 14px; border-radius: 2px; background: #59626F; }
+.cf-barra { right: auto !important; width: 100%; }
 /* treino pago */
 .pago { margin-top: 18px; border-radius: 16px; padding: 18px; background: var(--cor); color: var(--sobre); }
 .pago strong { display: block; font-size: 46px; font-weight: 800; font-stretch: 62%; line-height: .9; }
@@ -227,6 +249,14 @@ details summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
 .evo.vs .v { color: var(--mute); font-weight: 600; }
 .evo.vs .v.lider { color: var(--ink); font-weight: 800; }
 
+.vol { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin-top: 14px; height: 96px; align-items: end; text-align: center; font-size: 11px; color: var(--mute); }
+.vol i { display: block; background: var(--line); border-radius: 4px; margin: 0 auto 4px; width: 72%; }
+.vol i.agora { background: var(--ink); }
+.evo li.clicavel { position: relative; }
+.ex-link { color: inherit; text-decoration: none; font-weight: 600; }
+.ex-link::after { content: ""; position: absolute; inset: 0; }
+.voltar { display: inline-block; margin-top: 6px; color: var(--mute); text-decoration: none; font-weight: 600; font-size: 15px; padding: 6px 0; }
+#exSvg { width: 100%; height: 170px; display: block; }
 /* ---------- corpo ---------- */
 .grande { font-size: 72px; font-weight: 800; font-stretch: 62%; line-height: .9; margin-top: 12px; font-variant-numeric: tabular-nums; }
 .grande small { font-size: 22px; font-weight: 600; font-stretch: 85%; color: var(--mute); }
@@ -257,6 +287,16 @@ details summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
 .pessoa .mini { margin-top: 10px; }
 .pessoa .btn { margin-top: 14px; }
 
+/* mural */
+.mural { list-style: none; padding: 0; }
+.mural li { display: grid; grid-template-columns: 14px 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+.mural li:first-child { border-top: 0; }
+.mural .pl { width: 8px; height: 30px; margin: 2px 0 0 3px; border-radius: 2px; background: var(--run); }
+.mural .pl.rec { background: var(--c); }
+.mural p { font-size: 15px; }
+.boa { margin-top: 8px; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--ink); background: var(--sup); font-size: 14px; font-weight: 600; }
+.boa-rec { display: inline-block; margin-top: 6px; font-size: 13px; font-weight: 600; color: var(--run); }
+.placar .juntos { display: block; margin-top: 4px; opacity: .8; font-size: 14px; }
 /* ---------- quem é ---------- */
 .quem-v h1 { font-size: 64px; }
 .quem-btns { display: grid; gap: 12px; margin-top: 22px; }
@@ -344,9 +384,23 @@ body.timer-on .toast { bottom: calc(var(--base) + 190px); }
       <ul class="semanas" id="grade"></ul>
     </div>
     <div class="card">
+      <h3>Volume por semana</h3>
+      <p class="mini" style="margin-top:6px">Séries × repetições × carga, somando a academia da semana.</p>
+      <p class="resumo" id="volTxt"></p>
+      <div class="vol" id="vol" aria-hidden="true"></div>
+    </div>
+    <div class="card">
       <h3>Cargas: da primeira à última</h3>
+      <p class="mini" style="margin-top:6px">Toque num exercício pra ver recorde, gráfico e todos os registros.</p>
       <ul class="evo" id="evo"></ul>
     </div>
+  </section>
+
+  <!-- UM EXERCÍCIO -->
+  <section id="v-ex" hidden aria-label="Exercício">
+    <a class="voltar" href="#cartao">‹ Histórico</a>
+    <h1 class="tit" id="exNome"></h1>
+    <div id="exBox"></div>
   </section>
 
   <!-- CORPO -->
@@ -395,6 +449,7 @@ body.timer-on .toast { bottom: calc(var(--base) + 190px); }
   <section id="v-ajustes" hidden aria-label="Ajustes">
     <h1 class="tit">Ajustes</h1>
     <div class="card" id="appBox"></div>
+    <div id="lembreteBox"></div>
     <div class="card">
       <h3>Quem usa este celular</h3>
       <div class="linha" id="quemTroca"></div>
@@ -616,7 +671,8 @@ function normalizar(s) {
   return { v: 4, feitos: obj(s.feitos), cargas: obj(s.cargas),
     peso: Array.isArray(s.peso) ? s.peso.filter(p => p && typeof p.d === "string" && p.kg > 0) : [],
     prot: obj(s.prot), plano: planoValido(s.plano) ? s.plano : null, atualizado: +s.atualizado || 0,
-    cutucou: typeof c.para === "string" ? { para: c.para, ts: +c.ts || 0 } : null };
+    cutucou: typeof c.para === "string" ? { para: c.para, ts: +c.ts || 0 } : null,
+    notas: obj(s.notas), reacoes: obj(s.reacoes) };
 }
 function planoValido(p) {
   return !!p && typeof p === "object" && ORDEM.every(d => p[d] && TIPO_TXT[p[d].tipo] &&
@@ -656,7 +712,8 @@ function carregarEstado(id) {
 let S = eu ? carregarEstado(eu) : normalizar({});
 const planoDe = st => (st && st.plano) || PLANO_PADRAO;
 const plano = () => planoDe(S);
-function salvar() { S.atualizado = Date.now(); if (eu) gravarLS(chaveDe(eu), S); agendarBanco(); }
+let lembT = 0;
+function salvar() { S.atualizado = Date.now(); if (eu) gravarLS(chaveDe(eu), S); agendarBanco(); if (Avisos) { clearTimeout(lembT); lembT = setTimeout(agendarLembretes, 3000); } }
 function diaObj(k, criar) { if (!S.feitos[k] && criar) S.feitos[k] = {}; return S.feitos[k] || {}; }
 function limparVazio(k) { const f = S.feitos[k]; if (f && !Object.keys(f).length) delete S.feitos[k]; }
 
@@ -833,6 +890,7 @@ function renderAvisos() {
     el("a", { class: "btn", href: APK, target: "_blank", rel: "noopener" }, "Baixar")));
   if (q && p.tipo === "corrida") box.append(el("div", { class: "aviso" },
     el("span", {}, el("b", {}, "Seu peso caiu " + fkg(q) + " kg. "), "Pela regra combinada: hoje corra menos (ou troque por descanso) e coma mais.")));
+  box.append(...avisosDupla());
   const c = cutucadaNova();
   if (c) box.append(el("div", { class: "aviso" },
     el("span", {}, el("b", {}, c.nome + " te cutucou"), " às " + hm(c.ts) + ". Bora treinar?"),
@@ -874,15 +932,64 @@ function fichaAcademia(p, k, cor) {
   return card;
 }
 
+/* ---------- carga: degrau, sugestão, recorde, anilhas ---------- */
+const degrau = base => base < 20 ? 1 : base < 100 ? 2.5 : 5;
+const arred = (v, passo) => Math.round(v / passo) * passo;
+const SENS = [["facil", "Sobrou"], ["ok", "Na medida"], ["duro", "No limite"]];
+const sensDe = (k, nome) => obj(obj(S.feitos[k])._sens)[nome] || "";
+function sugestao(nome, k) {
+  const h = (S.cargas[nome] || []).filter(x => x.d < k);
+  const a = h[h.length - 1];
+  if (!a) return null;
+  const s1 = sensDe(a.d, nome), b = h[h.length - 2], s2 = b ? sensDe(b.d, nome) : "";
+  const sobe = s1 === "facil" || (s1 === "ok" && s2 === "ok");
+  if (sobe) return { kg: a.kg + degrau(a.kg), sobe: true, porque: s1 === "facil" ? "Sobrou na última vez." : "Duas vezes na medida." };
+  if (s1 === "duro" && s2 === "duro") return { kg: a.kg, sobe: false, porque: "Duas vezes no limite: mantenha e capriche na execução." };
+  return { kg: a.kg, sobe: false, porque: s1 ? "Repita a carga e tente fechar com folga." : "Repita a carga da última vez." };
+}
+function recordeAntes(nome, k) {
+  const h = (S.cargas[nome] || []).filter(x => x.d !== k);
+  return h.length ? Math.max(...h.map(x => x.kg)) : 0;
+}
+function recordeDe(st, nome) {
+  const h = st.cargas[nome] || [];
+  if (!h.length) return null;
+  return h.reduce((m, x) => x.kg > m.kg || (x.kg === m.kg && x.d < m.d) ? x : m);
+}
+const ANILHAS = [[25, "a"], [20, "b"], [15, "c"], [10, "run"], [5, "branca"], [2.5, "x"], [1.25, "x"]];
+function montarBarra(total, barra) {
+  let lado = (total - barra) / 2;
+  const usadas = [];
+  if (lado < 0) return { usadas, sobra: lado * 2, negativa: true };
+  for (const [kg, cor] of ANILHAS) while (lado >= kg - 1e-9) { usadas.push([kg, cor]); lado -= kg; }
+  return { usadas, sobra: Math.round(lado * 2 * 100) / 100 };
+}
+function desenhoAnilhas(total, barra) {
+  const m = montarBarra(total, barra);
+  const fig = el("div", { class: "carga-fig", "aria-hidden": "true" }, el("span", { class: "cf-barra" }), el("span", { class: "cf-trava" }),
+    m.usadas.map(([kg, cor]) => el("span", { class: "cf-an " + cor, style: "--alt:" + Math.round(28 + kg * 2.2) + "px" })),
+    el("span", { class: "cf-ponta" }));
+  let txt;
+  if (m.negativa) txt = "A carga é menor que a barra de " + fkg(barra) + " kg.";
+  else if (!m.usadas.length) txt = "Só a barra.";
+  else txt = "De cada lado: " + m.usadas.map(x => fkg(x[0])).join(" + ") + " kg." + (m.sobra > 0 ? " Sobram " + fkg(m.sobra) + " kg que não fecham com essas anilhas." : "");
+  return el("div", {}, fig, el("p", { class: "mini" }, txt));
+}
+
 function linhaExercicio(e, k, exs, ehHoje, cor, aoMudar) {
   const li = el("li", {});
   const ok = svgOk(); ok.style.display = "none";
   const bolas = [];
   const ref = el("p", {});
+  const selo = el("span", { class: "selo-rec", hidden: true }, "Recorde");
+  const sugBox = el("div", { class: "sug", hidden: true });
+  const sensBox = el("div", { class: "sens", role: "group", "aria-label": "Como foi " + e.nome, hidden: true });
+  const aqBox = el("p", { class: "mini aquece", hidden: true });
   const inp = el("input", { inputmode: "decimal", autocomplete: "off", "aria-label": "Carga em kg de " + e.nome });
   const hist = () => (S.cargas[e.nome] || []);
   const anterior = () => hist().filter(x => x.d < k).pop();
   const atual = () => hist().find(x => x.d === k);
+  const primeiro = exs[0] === e;
 
   function pintar() {
     const n = (S.feitos[k] || {})[e.nome] || 0;
@@ -894,9 +1001,39 @@ function linhaExercicio(e, k, exs, ehHoje, cor, aoMudar) {
     if (a) partes.push("Última vez: " + fkg(a.kg) + " kg, em " + dm(a.d) + ".");
     if (a && c && c.kg !== a.kg) partes.push(el("b", {}, (c.kg > a.kg ? "Subiu " : "Baixou ") + fkg(Math.abs(c.kg - a.kg)) + " kg."));
     if (!a && !c) partes.push("Anote a carga pra comparar na próxima.");
-    if (fim) partes.push("Saiu com folga? Suba um pouco na próxima.");
     ref.replaceChildren(...partes.flatMap((x, i) => i ? [" ", x] : [x]));
+    /* recorde */
+    const antes = recordeAntes(e.nome, k);
+    selo.hidden = !(c && antes > 0 && c.kg > antes);
+    /* sugestão (só quando ainda não anotou a carga do dia) */
+    const sg = sugestao(e.nome, k);
+    sugBox.hidden = !sg || !!c;
+    if (sg && !c) sugBox.replaceChildren(
+      el("span", {}, el("b", {}, (sg.sobe ? "Suba pra " : "Fique em ") + fkg(sg.kg) + " kg. "), sg.porque),
+      el("button", { class: "btn cor", type: "button", onclick: () => { inp.value = fkg(sg.kg); gravarCarga(sg.kg, true); } }, "Usar"));
+    /* como foi? */
+    sensBox.hidden = !fim;
+    const sv = sensDe(k, e.nome);
+    sensBox.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.s === sv)));
+    /* aquecimento no primeiro exercício */
+    const base = c ? c.kg : sg ? sg.kg : 0;
+    aqBox.hidden = !(primeiro && base >= 20 && n === 0);
+    if (!aqBox.hidden) {
+      const p = base >= 40 ? 2.5 : 1;
+      aqBox.textContent = "Aquecimento antes: 8 × " + fkg(arred(base * .4, p)) + " kg, 5 × " + fkg(arred(base * .6, p)) + " kg e 3 × " + fkg(arred(base * .8, p)) + " kg.";
+    }
+    if (anilhasBox && !anilhasBox.hidden) pintarAnilhas();
   }
+  sensBox.append(el("span", { class: "mini" }, "Como foi?"), ...SENS.map(([v, t]) => {
+    const b = el("button", { type: "button", "data-s": v }, t);
+    b.addEventListener("click", () => {
+      const d = diaObj(k, true), m = obj(d._sens);
+      if (m[e.nome] === v) delete m[e.nome]; else m[e.nome] = v;
+      if (Object.keys(m).length) d._sens = m; else delete d._sens;
+      limparVazio(k); salvar(); pintar(); tremer();
+    });
+    return b;
+  }));
   for (let i = 0; i < e.series; i++) {
     const b = el("button", { class: "serie", type: "button" }, String(i + 1));
     b.addEventListener("click", () => {
@@ -920,46 +1057,76 @@ function linhaExercicio(e, k, exs, ehHoje, cor, aoMudar) {
     });
     bolas.push(b);
   }
-  function gravarCarga(kg) {
+  function gravarCarga(kg, festejar) {
+    const antes = recordeAntes(e.nome, k);
     const arr = (S.cargas[e.nome] || []).filter(x => x.d !== k);
     if (kg > 0) arr.push({ d: k, kg: Math.round(kg * 100) / 100 });
     arr.sort((a, b) => a.d < b.d ? -1 : 1);
     if (arr.length) S.cargas[e.nome] = arr; else delete S.cargas[e.nome];
     salvar(); pintar();
+    if (festejar && antes > 0 && kg > antes) { tremer("sucesso"); avisar("Recorde no " + e.nome + ": " + fkg(kg) + " kg!"); }
   }
   const c0 = atual(), a0 = anterior();
   if (c0) inp.value = fkg(c0.kg);
   inp.placeholder = a0 ? fkg(a0.kg) : "kg";
-  inp.addEventListener("input", () => { const v = num(inp.value); gravarCarga(v > 0 ? v : 0); });
+  inp.addEventListener("input", () => { const v = num(inp.value); gravarCarga(v > 0 ? v : 0, false); });
+  inp.addEventListener("change", () => { const v = num(inp.value); if (v > 0) gravarCarga(v, true); });
   function passo(sinal) {
     const base = num(inp.value) > 0 ? num(inp.value) : (anterior() ? anterior().kg : 0);
-    const st = base < 20 ? 1 : base < 60 ? 2.5 : 5;
-    const v = Math.max(0, base + sinal * st);
-    inp.value = v ? fkg(v) : ""; gravarCarga(v);
+    const v = Math.max(0, base + sinal * degrau(base));
+    inp.value = v ? fkg(v) : ""; gravarCarga(v, sinal > 0);
   }
+  /* ferramentas: como faz, anilhas, nota */
+  const ferr = el("div", { class: "ferr" });
   const foto = FOTOS[e.nome], dica = COMO[e.nome];
-  let como = null, comoBtn = null;
+  let como = null;
+  const alternar = (btn, box, abrirTxt, montar) => {
+    const abrir = box.hidden;
+    if (abrir) { ferr.querySelectorAll("button[aria-expanded=true]").forEach(b => b !== btn && b.click()); montar && montar(); }
+    box.hidden = !abrir; btn.setAttribute("aria-expanded", String(abrir)); btn.textContent = abrir ? "Fechar" : abrirTxt;
+  };
   if (foto || dica) {
     como = el("div", { class: "como", hidden: true });
-    comoBtn = el("button", { class: "comobtn", type: "button", "aria-expanded": "false" }, "Como faz");
-    comoBtn.addEventListener("click", () => {
-      const abrir = como.hidden;
-      if (abrir && !como.firstChild) como.append(
+    const b = el("button", { class: "comobtn", type: "button", "aria-expanded": "false" }, "Como faz");
+    b.addEventListener("click", () => alternar(b, como, "Como faz", () => {
+      if (!como.firstChild) como.append(
         foto ? el("div", { class: "fotos" }, [0, 1].map(n => el("img", { src: "img/ex/" + foto + "-" + n + ".jpg", alt: e.nome + (n ? ": fim do movimento" : ": começo do movimento"), loading: "lazy", width: "480", height: "320" }))) : null,
         dica ? el("p", {}, dica) : null);
-      como.hidden = !abrir;
-      comoBtn.setAttribute("aria-expanded", String(abrir));
-      comoBtn.textContent = abrir ? "Fechar" : "Como faz";
-    });
+    }));
+    ferr.append(b);
   }
+  const anilhasBox = el("div", { class: "anilhas-box", hidden: true });
+  function pintarAnilhas() {
+    const kg = num(inp.value) > 0 ? num(inp.value) : (sugestao(e.nome, k) || {}).kg || (anterior() || {}).kg || 0;
+    const barra = +lerLS("mt-barra") || 20;
+    const escolha = el("div", { class: "sens", role: "group", "aria-label": "Peso da barra" }, el("span", { class: "mini" }, "Barra de"),
+      [20, 15, 10].map(v => el("button", { type: "button", "aria-pressed": String(v === barra), onclick: () => { gravarLS("mt-barra", v); pintarAnilhas(); } }, v + " kg")));
+    anilhasBox.replaceChildren(escolha, kg ? desenhoAnilhas(kg, barra) : el("p", { class: "mini" }, "Anote a carga total (barra + anilhas) e o desenho aparece aqui."));
+  }
+  const bAn = el("button", { class: "comobtn", type: "button", "aria-expanded": "false" }, "Anilhas");
+  bAn.addEventListener("click", () => alternar(bAn, anilhasBox, "Anilhas", pintarAnilhas));
+  const notaBox = el("div", { class: "nota-box", hidden: true });
+  const notaTxt = el("p", { class: "nota" });
+  const pintarNota = () => { const t = obj(S.notas)[e.nome]; notaTxt.hidden = !t; notaTxt.textContent = t ? "Nota: " + t : ""; };
+  const bNota = el("button", { class: "comobtn", type: "button", "aria-expanded": "false" }, "Nota");
+  bNota.addEventListener("click", () => alternar(bNota, notaBox, "Nota", () => {
+    const i = el("input", { autocomplete: "off", maxlength: "120", "aria-label": "Nota sobre " + e.nome, placeholder: "Ex.: banco na posição 4" });
+    i.value = obj(S.notas)[e.nome] || "";
+    i.addEventListener("input", () => { S.notas = obj(S.notas); const t = i.value.trim(); if (t) S.notas[e.nome] = t; else delete S.notas[e.nome]; salvar(); pintarNota(); });
+    notaBox.replaceChildren(i);
+    setTimeout(() => i.focus(), 0);
+  }));
+  ferr.append(bAn, bNota);
   li.append(
-    el("div", { class: "r1" }, el("span", {}, el("span", { class: "nome" }, e.nome), ok), el("span", { class: "meta" }, e.series + " × " + e.reps)),
+    el("div", { class: "r1" }, el("span", {}, el("span", { class: "nome" }, e.nome), ok, selo), el("span", { class: "meta" }, e.series + " × " + e.reps)),
     el("p", { class: "desc" }, "Descanso de " + e.descanso),
+    notaTxt, aqBox, sugBox,
     el("div", { class: "r2" }, el("div", { class: "series" }, bolas),
       el("div", { class: "kg" }, el("button", { type: "button", "aria-label": "Diminuir carga", onclick: () => passo(-1) }, "−"), inp,
         el("button", { type: "button", "aria-label": "Aumentar carga", onclick: () => passo(1) }, "+"), el("span", {}, "kg"))),
-    el("div", { class: "r3" }, ref, comoBtn), como);
-  pintar();
+    sensBox,
+    el("div", { class: "r3" }, ref), ferr, como, anilhasBox, notaBox);
+  pintar(); pintarNota();
   return li;
 }
 
@@ -1065,14 +1232,76 @@ function renderCartao() {
     linhas.push(el("li", {}, el("span", { class: "q" }, w === 0 ? "Esta" : dm(iso(seg))), barra(seg, S, w === 0 ? "letras" : "mini"), el("span", { class: "n" }, st.feitos + "/" + st.total)));
   }
   $("grade").replaceChildren(...linhas);
+  /* volume das últimas semanas */
+  const vols = [];
+  for (let w = 7; w >= 0; w--) { const seg = somaDias(seg0, -7 * w); vols.push({ seg, v: volumeSemana(seg, S) }); }
+  const vmx = Math.max(1, ...vols.map(x => x.v)), vAt = vols[7].v, vAnt = vols[6].v;
+  $("volTxt").replaceChildren(vAt ? el("b", {}, fmil(vAt) + " kg") : "Nada ainda", " levantados nesta semana" +
+    (vAt && vAnt ? (vAt >= vAnt ? ", " + Math.round((vAt / vAnt - 1) * 100) + "% a mais que a semana passada." : ", " + Math.round((1 - vAt / vAnt) * 100) + "% a menos que a semana passada.") : "."));
+  $("vol").replaceChildren(...vols.map((x, i) => el("div", { title: "Semana de " + dm(iso(x.seg)) + ": " + fmil(x.v) + " kg" },
+    el("i", { class: i === 7 ? "agora" : "", style: "height:" + Math.max(3, x.v / vmx * 70) + "px" }), i === 7 ? "esta" : dm(iso(x.seg)))));
   const nomes = Object.keys(S.cargas).filter(n => S.cargas[n].length);
   const ordemPlano = ORDEM.flatMap(d => (plano()[d].exercicios || []).map(e => e.nome));
   nomes.sort((a, b) => (ordemPlano.indexOf(a) + 1 || 999) - (ordemPlano.indexOf(b) + 1 || 999));
   $("evo").replaceChildren(...(nomes.length ? nomes.map(n => {
     const h = S.cargas[n], a = h[0].kg, b = h[h.length - 1].kg;
-    return el("li", {}, el("span", {}, n), spark(h.map(x => x.kg)),
+    return el("li", { class: "clicavel" }, el("a", { class: "ex-link", href: "#ex/" + encodeURIComponent(n) }, n), spark(h.map(x => x.kg)),
       el("span", { class: "v" }, fkg(a) + " → " + fkg(b) + " kg ", b !== a ? el("b", {}, (b > a ? "+" : "") + fkg(b - a)) : ""));
   }) : [el("li", { class: "mini", style: "display:block" }, "Anote as cargas no treino do dia e a evolução aparece aqui.")]));
+}
+const fmil = n => Math.round(n).toLocaleString("pt-BR");
+const repsDe = e => { const r = parseInt(e && e.reps, 10); return r > 0 && r < 50 ? r : 0; };
+/* volume = séries feitas × repetições do plano × carga do dia (ou a última antes dele) */
+function volumeSemana(seg, st) {
+  let v = 0;
+  for (let i = 0; i < 7; i++) {
+    const k = iso(somaDias(seg, i)), p = planoDe(st)[ORDEM[i]], f = st.feitos[k];
+    if (!f || p.tipo !== "academia") continue;
+    p.exercicios.forEach(e => {
+      const n = Math.min(+f[e.nome] || 0, e.series), h = (st.cargas[e.nome] || []).filter(x => x.d <= k), kg = h.length ? h[h.length - 1].kg : 0;
+      v += n * (repsDe(e) || 10) * kg;
+    });
+  }
+  return v;
+}
+
+/* ---------- tela de um exercício ---------- */
+function svgVazio(id, rotulo) { const g = document.createElementNS("http://www.w3.org/2000/svg", "svg"); g.id = id; g.setAttribute("aria-label", rotulo); g.setAttribute("role", "img"); return g; }
+let exAtual = "";
+function exDoPlano(nome) { for (const d of ORDEM) { const e = (plano()[d].exercicios || []).find(x => x.nome === nome); if (e) return { e, d }; } return null; }
+function renderEx() {
+  const n = exAtual, h = S.cargas[n] || [], rec = recordeDe(S, n), ep = exDoPlano(n);
+  $("exNome").textContent = n;
+  const reps = ep ? repsDe(ep.e) : 0;
+  const rm = rec && reps && reps <= 12 ? Math.round(rec.kg * (1 + reps / 30) * 2) / 2 : 0;
+  const partes = [];
+  partes.push(el("ul", { class: "stats" },
+    el("li", {}, el("b", {}, rec ? fkg(rec.kg) : "–"), el("span", {}, rec ? "kg de recorde, em " + dm(rec.d) : "sem carga anotada ainda")),
+    rm ? el("li", {}, el("b", {}, fkg(rm)), el("span", {}, "kg de 1 repetição máxima, estimada (fórmula de Epley com " + reps + " repetições). É só uma referência: não precisa testar.")) : null,
+    el("li", {}, el("b", {}, String(h.length)), el("span", {}, h.length === 1 ? "treino com carga anotada" : "treinos com carga anotada" + (h.length ? ", desde " + dm(h[0].d) : "")))));
+  if (h.length > 1) partes.push(el("div", { class: "card" }, el("h3", {}, "Carga ao longo do tempo"), el("div", { class: "fig" }, svgVazio("exSvg", "Gráfico da carga de " + n))));
+  const outro = parceiros()[0];
+  if (outro) {
+    const ro = recordeDe(outro.st, n);
+    if (ro) partes.push(el("p", { class: "lead", style: "margin-top:16px" }, "Recorde do " + nomeDe(outro.id) + " neste exercício: " + fkg(ro.kg) + " kg, em " + dm(ro.d) + "."));
+  }
+  const nota = obj(S.notas)[n];
+  if (nota) partes.push(el("p", { class: "nota", style: "margin-top:16px" }, "Nota: " + nota));
+  if (h.length) {
+    const nomesS = Object.fromEntries(SENS);
+    partes.push(el("div", { class: "card" }, el("h3", {}, "Todos os registros"),
+      el("ul", { class: "pesos" }, h.slice().reverse().map(x => {
+        const s = sensDe(x.d, n), f = S.feitos[x.d] || {};
+        return el("li", {}, el("span", {}, dm(x.d)), el("span", { class: "mini" }, (f[n] ? f[n] + (f[n] > 1 ? " séries" : " série") : "") + (s ? (f[n] ? ", " : "") + nomesS[s].toLowerCase() : "")), el("b", {}, fkg(x.kg) + " kg"));
+      }))));
+  }
+  if (ep) partes.push(el("p", { class: "mini", style: "margin-top:16px" }, "No plano: " + NOME[ep.d] + ", " + ep.e.series + " × " + ep.e.reps + ", descanso de " + ep.e.descanso + "."));
+  $("exBox").replaceChildren(...partes);
+  desenharEx();
+}
+function desenharEx() {
+  const s = $("exSvg"); if (!s) return;
+  graficoLinha(s, (S.cargas[exAtual] || []).slice(-16).map(x => ({ d: x.d, v: x.kg })));
 }
 function spark(vs) {
   const ns = "http://www.w3.org/2000/svg", s = document.createElementNS(ns, "svg");
@@ -1118,18 +1347,20 @@ function renderCorpo() {
 }
 const pesoRO = new ResizeObserver(() => desenharPeso());
 pesoRO.observe($("pesoFig"));
-function desenharPeso() {
-  const s = $("pesoSvg"), W = s.clientWidth, H = s.clientHeight, p = S.peso.slice(-12);
+new ResizeObserver(() => { if (vista === "ex") desenharEx(); }).observe($("v-ex"));
+function desenharPeso() { graficoLinha($("pesoSvg"), S.peso.slice(-12).map(x => ({ d: x.d, v: x.kg }))); }
+function graficoLinha(s, p) {
+  const W = s.clientWidth, H = s.clientHeight;
   if (!W) return;
   if (p.length < 2) { s.innerHTML = ""; return; }
-  const vs = p.map(x => x.kg), mn = Math.min(...vs) - .5, mx = Math.max(...vs) + .5;
+  const vs = p.map(x => x.v), mn = Math.min(...vs) - .5, mx = Math.max(...vs) + .5;
   const x = i => 22 + i / (p.length - 1) * (W - 44), y = v => 18 + (1 - (v - mn) / (mx - mn)) * (H - 46);
-  const pts = p.map((q, i) => x(i).toFixed(1) + "," + y(q.kg).toFixed(1)).join(" ");
+  const pts = p.map((q, i) => x(i).toFixed(1) + "," + y(q.v).toFixed(1)).join(" ");
   let h = '<line x1="0" x2="' + W + '" y1="' + (H - 20) + '" y2="' + (H - 20) + '" stroke="var(--line)"/>';
   h += '<polyline points="' + pts + '" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>';
   p.forEach((q, i) => {
     const ult = i === p.length - 1;
-    h += '<circle cx="' + x(i) + '" cy="' + y(q.kg) + '" r="' + (ult ? 6 : 4) + '" fill="' + (ult ? "var(--run)" : "var(--sup)") + '" stroke="' + (ult ? "var(--run)" : "var(--ink)") + '" stroke-width="2"/>';
+    h += '<circle cx="' + x(i) + '" cy="' + y(q.v) + '" r="' + (ult ? 6 : 4) + '" fill="' + (ult ? "var(--run)" : "var(--sup)") + '" stroke="' + (ult ? "var(--run)" : "var(--ink)") + '" stroke-width="2"/>';
     if (i === 0 || ult || W > 480) h += '<text x="' + x(i) + '" y="' + (H - 3) + '" text-anchor="middle" font-size="12" fill="var(--mute)" font-family="Archivo, sans-serif">' + dm(q.d) + '</text>';
   });
   h += '<text x="' + x(p.length - 1) + '" y="' + (y(vs[vs.length - 1]) - 12) + '" text-anchor="end" font-size="15" font-weight="700" fill="var(--ink)" font-family="Archivo, sans-serif">' + fkg(vs[vs.length - 1]) + '</text>';
@@ -1152,6 +1383,51 @@ $("protAdd").addEventListener("click", () => { const g = Math.round(num($("protI
 $("protUndo").addEventListener("click", () => { const k = iso(new Date()); if (Array.isArray(S.prot[k]) && S.prot[k].length) { S.prot[k].pop(); if (!S.prot[k].length) delete S.prot[k]; salvar(); renderCorpo(); } });
 $("dicas").append(...DICAS.map(t => el("li", {}, t)));
 
+/* ---------- lembrete do treino (só no app Android) ---------- */
+const lembrete = () => Object.assign({ on: false, hora: "18:00" }, obj(lerLS("mt-lembrete")));
+async function agendarLembretes() {
+  if (!Avisos) return;
+  try {
+    const ids = []; for (let i = 0; i < 14; i++) ids.push({ id: 100 + i });
+    await Avisos.cancel({ notifications: ids }).catch(() => {});
+    const l = lembrete();
+    if (!l.on || !eu) return;
+    const [hh, mm] = l.hora.split(":").map(Number);
+    const lista = [];
+    for (let i = 0; i < 14; i++) {
+      const dia = somaDias(new Date(), i), k = iso(dia), e = estadoDia(k);
+      if (e.p.tipo === "descanso" || e.p.opcional || e.feito || e.folga) continue;
+      const at = new Date(dia); at.setHours(hh, mm, 0, 0);
+      if (at.getTime() < Date.now() + 60000) continue;
+      lista.push({ id: 100 + i, title: "Hoje é " + e.p.titulo, body: (e.p.foco ? e.p.foco + ". " : "") + "Bora pagar?", channelId: "lembrete",
+        schedule: { at, allowWhileIdle: true }, isExactNotification: false });
+    }
+    if (lista.length) await Avisos.schedule({ notifications: lista });
+  } catch (e) {}
+}
+function cartaoLembrete() {
+  if (!NATIVO) return null;
+  const l = lembrete();
+  const hora = el("input", { type: "time", value: l.hora, "aria-label": "Horário do lembrete" });
+  const liga = el("button", { class: "btn" + (l.on ? " sec" : ""), type: "button" }, l.on ? "Desligar lembrete" : "Ligar lembrete");
+  const salvarL = async (on) => {
+    const novo = { on, hora: hora.value || "18:00" };
+    if (on) {
+      try {
+        const p = await Avisos.checkPermissions();
+        if (p.display !== "granted" && (await Avisos.requestPermissions()).display !== "granted") { avisar("Sem permissão de notificação. Libere nas configurações do Android."); return; }
+        await Avisos.createChannel({ id: "lembrete", name: "Lembrete do treino", description: "Avisa no horário escolhido qual é o treino do dia", importance: 4, visibility: 1 });
+      } catch (e) {}
+    }
+    gravarLS("mt-lembrete", novo); await agendarLembretes();
+    avisar(on ? "Lembrete ligado pras " + novo.hora + "." : "Lembrete desligado."); renderAjustes();
+  };
+  liga.addEventListener("click", () => salvarL(!lembrete().on));
+  hora.addEventListener("change", () => { if (lembrete().on) salvarL(true); });
+  return el("div", { class: "card" }, el("h3", {}, "Lembrete do treino"),
+    el("p", {}, l.on ? "Ligado. Nos dias de treino, o celular avisa às " + l.hora + " qual é o treino do dia. Se você já pagou, não avisa." : "Desligado. Escolha um horário e o celular avisa qual é o treino do dia."),
+    el("div", { class: "linha", style: "margin-top:12px" }, el("label", { class: "campo", style: "flex:0 1 140px" }, "Horário", hora), liga));
+}
 /* ---------- AJUSTES: app, quem usa, dupla, cópia ---------- */
 let novaVersao = 0;
 function renderApp() {
@@ -1187,6 +1463,7 @@ async function checarVersao(forcar) {
 }
 function renderAjustes() {
   renderApp();
+  $("lembreteBox").replaceChildren(...[cartaoLembrete()].filter(Boolean));
   $("quemTroca").replaceChildren(...PESSOAS.map(x => el("button", { class: "btn" + (x.id === eu ? "" : " sec"), "aria-pressed": String(x.id === eu),
     onclick: () => { if (x.id !== eu) trocarPessoa(x.id); } }, x.id === eu ? x.nome + " (você)" : "Sou o " + x.nome)));
   const b = Object.assign({}, BANCO_PADRAO, obj(lerLS("mt-banco")));
@@ -1508,6 +1785,88 @@ function caraACara(outro) {
       })),
     el("p", { class: "mini", style: "margin-top:8px" }, "Cada corpo tem seu ritmo. A graça é os dois subirem."));
 }
+/* ---------- mural da dupla ---------- */
+/* os acontecimentos saem dos próprios dados de cada um: treino pago e recorde batido */
+function eventos(id, st, dias) {
+  const lim = iso(somaDias(new Date(), -(dias || 14))), ev = [];
+  Object.keys(st.feitos).filter(k => /^\d{4}-\d\d-\d\d$/.test(k) && k >= lim).forEach(k => {
+    const e = estadoDia(k, st);
+    if (!e.feito) return;
+    const min = e.f._ini && e.f._fim ? Math.round((e.f._fim - e.f._ini) / 60000) : (+e.f._min || 0);
+    ev.push({ id: "t:" + k, pessoa: id, d: k, ts: +e.f._fim || deIso(k).getTime(), hora: !!e.f._fim, tipo: "treino",
+      txt: (e.p.tipo === "corrida" ? "correu" + (e.f._km ? " " + fkg(e.f._km) + " km" : "") : "pagou o " + e.p.titulo) + (min ? " em " + min + " min" : "") });
+  });
+  /* recordes: um item por dia, juntando os exercícios, pra não lotar o mural */
+  const hoje = iso(new Date()), porDia = {};
+  Object.keys(st.cargas).forEach(nome => {
+    const h = st.cargas[nome] || [];
+    let mx = 0;
+    h.forEach((x, i) => {
+      if (i > 0 && x.kg > mx && x.d >= lim && x.d <= hoje) (porDia[x.d] = porDia[x.d] || []).push(nome + ": " + fkg(x.kg) + " kg");
+      mx = Math.max(mx, x.kg);
+    });
+  });
+  Object.keys(porDia).forEach(d => {
+    const r = porDia[d], fim = +obj(st.feitos[d])._fim;
+    const txt = r.length === 1 ? "bateu recorde no " + r[0]
+      : "bateu " + r.length + " recordes: " + (r.length <= 3 ? r.slice(0, -1).join(", ") + " e " + r[r.length - 1] : r.slice(0, 2).join(", ") + " e mais " + (r.length - 2));
+    ev.push({ id: "r:" + d, pessoa: id, d, ts: (fim || deIso(d).getTime()) + 1, hora: false, tipo: "recorde", txt });
+  });
+  return ev;
+}
+const chaveReacao = (pessoa, evId) => pessoa + "|" + evId;
+function reagiu(st, pessoa, evId) { return !!obj(st.reacoes)[chaveReacao(pessoa, evId)]; }
+function reagir(pessoa, evId) {
+  const r = obj(S.reacoes), lim = Date.now() - 30 * 864e5;
+  for (const k in r) if (r[k] < lim) delete r[k];
+  r[chaveReacao(pessoa, evId)] = Date.now();
+  S.reacoes = r; salvar(); clearTimeout(empT); empurrar(); tremer("sucesso");
+  avisar("Boa enviado pro " + nomeDe(pessoa) + ".");
+}
+function quandoTs(ev) { const q = quando(ev.d); return q.charAt(0).toUpperCase() + q.slice(1) + (ev.hora ? " às " + hm(ev.ts) : "") + "."; }
+function mural(outro) {
+  const ev = eventos(eu, S).concat(eventos(outro.id, outro.st)).sort((a, b) => b.ts - a.ts).slice(0, 14);
+  const lista = el("ul", { class: "mural" }, ev.map(x => {
+    const meu = x.pessoa === eu;
+    let lado;
+    if (meu) lado = reagiu(outro.st, eu, x.id) ? el("span", { class: "boa-rec" }, nomeDe(outro.id) + " mandou um boa") : null;
+    else if (reagiu(S, x.pessoa, x.id)) lado = el("span", { class: "boa-rec" }, "Você mandou um boa");
+    else lado = el("button", { class: "boa", type: "button", onclick: () => { reagir(x.pessoa, x.id); renderDupla(); } }, "Mandar um boa");
+    return el("li", { class: x.tipo }, el("span", { class: "pl " + (x.tipo === "recorde" ? "rec" : "tr"), "aria-hidden": "true" }),
+      el("div", {}, el("p", {}, el("b", {}, meu ? "Você" : nomeDe(x.pessoa)), " " + x.txt + "."), el("p", { class: "mini" }, quandoTs(x)), lado));
+  }));
+  return el("div", { class: "card" }, el("h3", {}, "Mural da dupla"),
+    ev.length ? lista : el("p", { class: "mini" }, "Quando um de vocês pagar um treino ou bater um recorde, aparece aqui."));
+}
+function semanasJuntos(outro) {
+  let n = 0;
+  const seg0 = segundaDe(new Date());
+  for (let w = 0; w < 52; w++) {
+    const seg = somaDias(seg0, -7 * w), a = statsSemana(seg), b = statsSemana(seg, outro.st);
+    if (a.total && b.total && a.feitos >= a.total && b.feitos >= b.total) n++;
+  }
+  return n;
+}
+/* avisos na tela do treino: o parceiro pagou hoje, ou mandou um boa */
+function avisosDupla() {
+  const out = [], outro = parceiros()[0];
+  if (!outro) return out;
+  const hoje = iso(new Date());
+  const pagou = eventos(outro.id, outro.st, 1).find(x => x.tipo === "treino" && x.d === hoje);
+  if (pagou && !reagiu(S, outro.id, pagou.id)) out.push(el("div", { class: "aviso" },
+    el("span", {}, el("b", {}, nomeDe(outro.id) + " " + pagou.txt + " hoje. "), "Manda um boa?"),
+    el("button", { class: "btn", onclick: () => { reagir(outro.id, pagou.id); renderAvisos(); } }, "Boa!")));
+  const visto = +lerLS("mt-boa-visto") || 0;
+  const meus = eventos(eu, S, 7);
+  const novos = meus.filter(x => { const t = obj(outro.st.reacoes)[chaveReacao(eu, x.id)]; return t && t > visto; });
+  if (novos.length) {
+    const ult = Math.max(...novos.map(x => obj(outro.st.reacoes)[chaveReacao(eu, x.id)]));
+    out.push(el("div", { class: "aviso" },
+      el("span", {}, el("b", {}, nomeDe(outro.id) + " mandou um boa "), novos.length > 1 ? "pra " + novos.length + " coisas suas." : "porque você " + novos[0].txt + "."),
+      el("button", { class: "btn", onclick: () => { gravarLS("mt-boa-visto", ult); renderAvisos(); } }, "Valeu")));
+  }
+  return out;
+}
 function renderDupla() {
   const box = $("duplaBox");
   if (!banco()) {
@@ -1531,7 +1890,9 @@ function renderDupla() {
       el("div", {}, el("div", { class: "quem" }, nomeDe(eu)), el("div", { class: "gols" }, String(a))),
       el("div", { class: "x" }, "×"),
       el("div", {}, el("div", { class: "quem" }, nomeDe(o.id)), el("div", { class: "gols" }, String(b))),
-      el("p", {}, a === b ? (a ? "Empatados na semana. Quem desempata?" : "Semana zerada pros dois. Quem abre o placar?") : (a > b ? "Você está na frente nesta semana." : nomeDe(o.id) + " está na frente nesta semana."))));
+      el("p", {}, a === b ? (a ? "Empatados na semana. Quem desempata?" : "Semana zerada pros dois. Quem abre o placar?") : (a > b ? "Você está na frente nesta semana." : nomeDe(o.id) + " está na frente nesta semana."),
+        (() => { const j = semanasJuntos(o); return j ? el("span", { class: "juntos" }, j === 1 ? "1 semana fechada pelos dois juntos." : j + " semanas fechadas pelos dois juntos.") : null; })())));
+    partes.push(mural(o));
   }
   partes.push(cartaoPessoa(eu, S, true));
   outros.forEach(o => partes.push(cartaoPessoa(o.id, o.st, false)));
@@ -1542,7 +1903,7 @@ function renderDupla() {
 }
 
 /* ---------- navegação ---------- */
-const VISTAS = ["hoje", "cartao", "corpo", "dupla", "ajustes"];
+const VISTAS = ["hoje", "cartao", "ex", "corpo", "dupla", "ajustes"];
 let vista = "hoje";
 function irPara() {
   if (!eu) {
@@ -1559,10 +1920,12 @@ function irPara() {
   }
   $("v-quem").hidden = true; $("dock").hidden = false; $("engr").hidden = false;
   const h = location.hash.slice(1);
-  const v = VISTAS.includes(h) ? h : "hoje";
-  const mudou = v !== vista; vista = v;
+  let v = VISTAS.includes(h) ? h : "hoje";
+  if (h.startsWith("ex/")) { v = "ex"; try { exAtual = decodeURIComponent(h.slice(3)); } catch (e) { v = "cartao"; } }
+  if (v === "ex" && !exAtual) v = "cartao";
+  const mudou = v !== vista || v === "ex"; vista = v;
   VISTAS.forEach(x => $("v-" + x).hidden = x !== v);
-  document.querySelectorAll(".nav a").forEach(a => { if (a.dataset.v === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  document.querySelectorAll(".nav a").forEach(a => { if (a.dataset.v === (v === "ex" ? "cartao" : v)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   if (v === "ajustes") $("engr").setAttribute("aria-current", "page"); else $("engr").removeAttribute("aria-current");
   renderVista();
   if (mudou) window.scrollTo(0, 0);
@@ -1570,6 +1933,7 @@ function irPara() {
 function renderVista() {
   if (vista === "hoje") renderHoje();
   else if (vista === "cartao") renderCartao();
+  else if (vista === "ex") renderEx();
   else if (vista === "corpo") renderCorpo();
   else if (vista === "dupla") renderDupla();
   else if (vista === "ajustes") renderAjustes();
@@ -1595,7 +1959,8 @@ setInterval(checarDia, 60000);
 /* botão voltar do Android: volta pro treino, e do treino minimiza o app */
 if (AppNativo) {
   AppNativo.addListener("backButton", () => {
-    if (vista !== "hoje" && vista !== "quem") location.hash = "#hoje";
+    if (vista === "ex") location.hash = "#cartao";
+    else if (vista !== "hoje" && vista !== "quem") location.hash = "#hoje";
     else AppNativo.minimizeApp().catch(() => {});
   });
 }
@@ -1608,6 +1973,7 @@ renderQuem();
 irPara();
 setStatus("off");
 if (banco() && eu) puxar();
+agendarLembretes();
 checarVersao(false).then(() => { if (vista === "hoje") renderAvisos(); });
 }
 </script>
