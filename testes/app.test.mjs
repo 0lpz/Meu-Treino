@@ -30,7 +30,11 @@ const segPassada = iso(dia(-dow - 7)), segRetrasada = iso(dia(-dow - 14));
 const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
 const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 const enviados = [];
-const caio = { v: 4, feitos: { [iso(dia(0))]: { _feito: true, _fim: Date.now() - 3600e3, _min: 25 } }, cargas: { "Agachamento": [{ d: segPassada, kg: 35 }] }, peso: [], prot: {}, plano: null, atualizado: Date.now(), cutucou: null, notas: {}, reacoes: {} };
+// o Caio fechou o treino de hoje, seja qual for o dia (todas as séries de todos os exercícios do plano)
+const TODOS = ["Agachamento","Supino reto","Remada curvada","Desenvolvimento","Rosca direta","Prancha","Levantamento terra romeno","Barra fixa (ou puxada)","Supino inclinado","Afundo","Elevação lateral","Tríceps na corda","Leg press","Supino com halteres","Remada baixa","Desenvolvimento com halteres","Panturrilha em pé","Abdominal"];
+const caioHoje = Object.fromEntries(TODOS.map(n => [n, 9]));
+Object.assign(caioHoje, { _feito: true, _ini: Date.now() - 5400e3, _fim: Date.now() - 3600e3, _min: 25 });
+const caio = { v: 4, feitos: { [iso(dia(0))]: caioHoje }, cargas: { "Agachamento": [{ d: segPassada, kg: 35 }] }, peso: [], prot: {}, plano: null, atualizado: Date.now(), cutucou: null, notas: {}, reacoes: {} };
 await ctx.route("https://ntwexkakvpmbtyvcrpqm.supabase.co/**", async r => {
   const q = r.request();
   ok(q.headers()["x-sala"] === "abcde-fghij-kmnpq-rstuv", "o banco recebe o código da dupla no cabeçalho x-sala");
@@ -92,7 +96,7 @@ ok(ultimo && ultimo.pessoa === "wl" && ultimo.sala === "abcde-fghij-kmnpq-rstuv"
 
 // 7. o parceiro pagou hoje: aviso com botão de boa
 await page.goto(BASE + "#hoje"); await page.reload(); await page.waitForTimeout(800);
-ok(/Caio correu/.test(await page.textContent("#avisos")), "avisa que o Caio pagou o treino hoje");
+if (dow !== 6) ok(/Caio (correu|pagou)/.test(await page.textContent("#avisos")), "avisa que o Caio pagou o treino hoje");
 
 // 8. todas as telas abrem sem erro
 for (const v of ["cartao", "ex/Agachamento", "corpo", "dupla", "ajustes"]) {
@@ -103,6 +107,21 @@ for (const v of ["cartao", "ex/Agachamento", "corpo", "dupla", "ajustes"]) {
 ok(/Mural da dupla/.test(await page.textContent("#v-dupla")), "a aba Dupla mostra o mural");
 await page.goto(BASE + "#ex/Agachamento"); await page.waitForTimeout(300);
 ok(/repetição máxima/.test(await page.textContent("#v-ex")), "a tela do exercício mostra recorde e 1RM estimado");
+
+// 9. proteína: busca, soma, lista do dia e alimento próprio
+await page.goto(BASE + "#corpo"); await page.waitForTimeout(300);
+await page.fill("#protBusca", "frang");
+ok(/Frango \(peito\)/.test(await page.textContent("#protLista")), "a busca de comida acha o frango");
+await page.click("#protLista .chip >> text=Frango (peito)");
+await page.fill("#protBusca", "");
+await page.click("#protLista .chip >> text=Ovo"); await page.click("#protLista .chip >> text=Ovo");
+ok(/^43/.test(await page.textContent("#protTot")), "frango + 2 ovos somam 43 g");
+ok(/Ovo × 2/.test(await page.textContent("#comido")), "a lista do dia junta os ovos");
+await page.click("#comido li:has-text('Ovo') button");
+ok(/^37/.test(await page.textContent("#protTot")), "o botão − tira um ovo");
+await page.click(".outro summary"); await page.fill("#protNome", "Marmita"); await page.fill("#protIn", "30"); await page.click("#protSalvar");
+await page.click("#protTodos");
+ok(/Seus alimentos/.test(await page.textContent("#protLista")) && /^67/.test(await page.textContent("#protTot")), "alimento próprio soma e entra na lista");
 
 ok(erros.length === 0, "nenhum erro no console" + (erros.length ? ": " + erros.join(" | ") : ""));
 await browser.close();

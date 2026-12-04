@@ -269,7 +269,23 @@ details summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
 .prog i { display: block; height: 100%; background: var(--run); border-radius: 6px; transition: width .3s; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .chip { border: 1.5px solid var(--line); background: var(--sup); border-radius: 999px; padding: 8px 14px; font-size: 15px; }
-.chip em { font-style: normal; font-weight: 700; font-stretch: 75%; margin-left: 6px; color: var(--run); }
+.chip em { font-style: normal; font-weight: 700; font-stretch: 75%; margin-left: 8px; color: var(--run); }
+.chip { display: inline-flex; align-items: center; text-align: left; }
+.chip-n { display: flex; flex-direction: column; line-height: 1.15; }
+.chip-n small { font-size: 12px; color: var(--mute); }
+.chip-meu { display: inline-flex; align-items: center; gap: 2px; }
+.chip-x { border: 0; background: none; width: 34px; height: 40px; font-size: 20px; color: var(--mute); }
+.grupo-al h4 { font-size: 15px; font-weight: 700; margin-top: 18px; }
+.grupo-al .chips { margin-top: 8px; }
+.falta { margin-top: 10px; font-size: 16px; font-weight: 600; }
+.comido { list-style: none; padding: 0; margin-top: 8px; }
+.comido li { display: grid; grid-template-columns: 1fr auto 44px; align-items: center; gap: 8px; padding: 4px 0; border-top: 1px solid var(--line); font-size: 15px; }
+.comido li b { font-variant-numeric: tabular-nums; }
+.comido button { border: 0; background: none; width: 44px; height: 40px; font-size: 22px; color: var(--mute); }
+.busca { margin-top: 18px; }
+.outro { margin-top: 10px; }
+.outro summary { font-size: 15px; color: var(--mute); text-decoration: underline; text-underline-offset: 3px; padding: 10px 0; cursor: pointer; list-style: none; }
+.outro summary::-webkit-details-marker { display: none; }
 .sete { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-top: 18px; height: 80px; align-items: end; text-align: center; font-size: 12px; color: var(--mute); }
 .sete i { display: block; background: var(--line); border-radius: 4px; margin: 0 auto 4px; width: 70%; }
 .sete i.meta { background: var(--run); }
@@ -317,6 +333,8 @@ details summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
 
 /* ---------- barra de baixo: cronômetro e abas ---------- */
 .dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; }
+/* faixa atrás do relógio e da bateria, pra rolagem não passar por baixo deles */
+body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: var(--topo); background: var(--bg); z-index: 25; pointer-events: none; }
 .timer { --cor: var(--ink); max-width: 536px; width: calc(100% - 24px); margin: 0 auto 10px; background: var(--ink); color: #fff; border-radius: 20px; padding: 14px 12px 14px 18px; display: grid; grid-template-columns: auto 1fr auto auto; gap: 4px 12px; align-items: center; }
 .timer .t { font-size: 50px; font-weight: 800; font-stretch: 62%; line-height: .9; font-variant-numeric: tabular-nums; min-width: 2.3ch; }
 .timer .l { font-size: 14px; line-height: 1.25; opacity: .85; }
@@ -424,12 +442,22 @@ body.timer-on .toast { bottom: calc(var(--base) + 190px); }
       <div class="grande" id="protTot"></div>
       <p class="mini" id="protMeta"></p>
       <div class="prog"><i id="protBar"></i></div>
-      <div class="chips" id="chips"></div>
-      <div class="linha" style="margin-top:14px">
-        <label class="campo">Outro valor (g)<input class="num" id="protIn" inputmode="numeric" autocomplete="off" placeholder="20"></label>
-        <button class="btn sec" id="protAdd">Somar</button>
-        <button class="btn sec" id="protUndo">Desfazer</button>
-      </div>
+      <p class="falta" id="protFalta"></p>
+      <ul class="comido" id="comido" aria-label="O que você comeu hoje"></ul>
+      <label class="campo busca">Adicionar comida<input id="protBusca" type="search" autocomplete="off" placeholder="Buscar: frango, ovo, whey…"></label>
+      <div id="protLista"></div>
+      <button class="link" id="protTodos" type="button"></button>
+      <details class="outro">
+        <summary>Não achou? Some na mão ou crie um alimento</summary>
+        <div class="linha" style="margin-top:12px">
+          <label class="campo">Nome (opcional)<input id="protNome" autocomplete="off" placeholder="Ex.: marmita da mãe"></label>
+          <label class="campo" style="flex:0 1 110px">Proteína (g)<input class="num" id="protIn" inputmode="numeric" autocomplete="off" placeholder="20"></label>
+        </div>
+        <div class="linha" style="margin-top:10px">
+          <button class="btn sec" id="protAdd" type="button">Somar hoje</button>
+          <button class="btn sec" id="protSalvar" type="button">Somar e guardar na lista</button>
+        </div>
+      </details>
       <div class="sete" id="sete" aria-label="Proteína dos últimos 7 dias"></div>
       <p class="mini" style="margin-top:8px">Valores aproximados. O que importa é chegar perto da meta quase todo dia.</p>
     </div>
@@ -554,7 +582,22 @@ const DICAS = [
   "Se o peso cair, corra menos e coma mais. O app avisa quando isso acontecer.",
   "Dor muscular forte: não treine de novo esse grupo antes de passar."
 ];
-const PROTEINAS = [ ["Ovo", 6], ["Copo de leite", 6], ["Frango 100 g", 31], ["Carne 100 g", 26], ["Concha de feijão", 5], ["Iogurte", 5], ["Pasta de amendoim (colher)", 4], ["Whey (dose)", 24] ];
+/* proteína por porção, aproximada (Tabela TACO e rótulos comuns). [nome, gramas, porção] */
+const PROTEINAS = [
+  ["Café e lanche", [ ["Ovo", 6, "1 unidade"], ["Omelete", 13, "2 ovos"], ["Pão francês", 4, "1 unidade"], ["Pão de forma", 5, "2 fatias"],
+    ["Queijo muçarela", 7, "2 fatias"], ["Queijo minas", 5, "1 fatia"], ["Peito de peru", 5, "2 fatias"], ["Presunto", 4, "2 fatias"],
+    ["Aveia", 4, "3 colheres"], ["Tapioca com queijo", 8, "1 média"], ["Cuscuz com ovo", 9, "1 prato"] ]],
+  ["Leite e derivados", [ ["Copo de leite", 6, "200 ml"], ["Iogurte natural", 6, "1 pote"], ["Iogurte proteico", 15, "1 pote"],
+    ["Bebida proteica", 15, "1 garrafinha"], ["Queijo cottage", 6, "2 colheres"], ["Requeijão", 2, "1 colher"] ]],
+  ["Carnes e peixes", [ ["Frango (peito)", 31, "100 g"], ["Frango (coxa)", 14, "1 coxa"], ["Carne (bife)", 28, "100 g"], ["Carne moída", 26, "100 g"],
+    ["Porco (lombo)", 30, "100 g"], ["Peixe (filé)", 24, "100 g"], ["Atum", 25, "1 lata"], ["Sardinha", 20, "1 lata"],
+    ["Linguiça", 10, "1 gomo"], ["Salsicha", 6, "1 unidade"], ["Hambúrguer", 15, "1 carne"] ]],
+  ["Pratos", [ ["PF com bife", 35, "arroz, feijão e carne"], ["PF com frango", 38, "arroz, feijão e frango"], ["Strogonoff de frango", 25, "1 prato"],
+    ["Macarrão", 7, "1 prato"], ["Macarrão à bolonhesa", 22, "1 prato"], ["Pizza", 20, "2 fatias"], ["X-burguer", 25, "1 lanche"], ["Coxinha", 7, "1 unidade"] ]],
+  ["Grãos e sementes", [ ["Feijão", 5, "1 concha"], ["Arroz", 3, "4 colheres"], ["Lentilha", 6, "1 concha"], ["Grão-de-bico", 6, "1 concha"],
+    ["Amendoim", 7, "1 punhado"], ["Pasta de amendoim", 4, "1 colher"], ["Castanhas", 4, "1 punhado"] ]],
+  ["Suplementos", [ ["Whey", 24, "1 dose"], ["Barra de proteína", 15, "1 barra"], ["Albumina", 20, "1 dose"] ]]
+];
 
 /* a dupla */
 const PESSOAS = [ { id: "wl", nome: "WL" }, { id: "caio", nome: "Caio" } ];
@@ -672,7 +715,8 @@ function normalizar(s) {
     peso: Array.isArray(s.peso) ? s.peso.filter(p => p && typeof p.d === "string" && p.kg > 0) : [],
     prot: obj(s.prot), plano: planoValido(s.plano) ? s.plano : null, atualizado: +s.atualizado || 0,
     cutucou: typeof c.para === "string" ? { para: c.para, ts: +c.ts || 0 } : null,
-    notas: obj(s.notas), reacoes: obj(s.reacoes) };
+    notas: obj(s.notas), reacoes: obj(s.reacoes), protN: obj(s.protN),
+    alimentos: Array.isArray(s.alimentos) ? s.alimentos.filter(a => a && typeof a.n === "string" && a.g > 0).slice(0, 40) : [] };
 }
 function planoValido(p) {
   return !!p && typeof p === "object" && ORDEM.every(d => p[d] && TIPO_TXT[p[d].tipo] &&
@@ -1334,13 +1378,13 @@ function renderCorpo() {
     el("button", { "aria-label": "Apagar pesagem de " + dm(x.d), onclick: () => { S.peso = S.peso.filter(y => y !== x); salvar(); renderCorpo(); } }, "×"))));
   $("pesoFig").hidden = p.length < 2;
   desenharPeso();
-  const k = iso(new Date()), lista = Array.isArray(S.prot[k]) ? S.prot[k] : [], tot = lista.reduce((a, b) => a + b, 0), meta = metaProt();
+  const k = iso(new Date()), lista = Array.isArray(S.prot[k]) ? S.prot[k] : [], tot = lista.reduce((a, b) => a + (+b || 0), 0), meta = metaProt();
   $("protTot").replaceChildren(String(tot), el("small", {}, " de " + meta + " g"));
   $("protMeta").textContent = "Meta: 2 g por kg de peso (" + (u ? fkg(u.kg) : "62,5") + " kg).";
   $("protBar").style.width = Math.min(100, tot / meta * 100) + "%";
-  $("protUndo").disabled = !lista.length;
+  renderProt(k, tot, meta);
   const dias = [];
-  for (let i = 6; i >= 0; i--) { const d = iso(somaDias(new Date(), -i)); dias.push({ d, t: (Array.isArray(S.prot[d]) ? S.prot[d] : []).reduce((a, b) => a + b, 0) }); }
+  for (let i = 6; i >= 0; i--) { const d = iso(somaDias(new Date(), -i)); dias.push({ d, t: (Array.isArray(S.prot[d]) ? S.prot[d] : []).reduce((a, b) => a + (+b || 0), 0) }); }
   const mx = Math.max(meta, ...dias.map(x => x.t));
   $("sete").replaceChildren(...dias.map(x => el("div", { title: dm(x.d) + ": " + x.t + " g" },
     el("i", { class: x.t >= meta ? "meta" : "", style: "height:" + Math.max(3, x.t / mx * 58) + "px" }), SIGLA[idxDe(deIso(x.d))])));
@@ -1373,14 +1417,92 @@ $("pesoBtn").addEventListener("click", () => {
   S.peso = S.peso.filter(x => x.d !== k).concat({ d: k, kg: Math.round(v * 10) / 10 }).sort((a, b) => a.d < b.d ? -1 : 1);
   $("pesoIn").value = ""; salvar(); renderCorpo(); avisar("Peso registrado.");
 });
-function somarProt(g) {
+/* S.prot[dia] = [gramas, ...] (números, como sempre foi) e S.protN[dia] = [nome, ...] na mesma ordem */
+let protTodos = false;
+const semAcento = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+function catalogo() {
+  const meus = S.alimentos.map(a => [a.n, a.g, "seu", true]);
+  return (meus.length ? [["Seus alimentos", meus]] : []).concat(PROTEINAS);
+}
+function porNome(n) { for (const [, it] of catalogo()) for (const a of it) if (a[0] === n) return a; return null; }
+function maisUsados() {
+  const cont = {};
+  for (let i = 0; i < 30; i++) { const d = iso(somaDias(new Date(), -i)); (Array.isArray(S.protN[d]) ? S.protN[d] : []).forEach(n => { if (n && porNome(n)) cont[n] = (cont[n] || 0) + 1; }); }
+  const top = Object.keys(cont).sort((a, b) => cont[b] - cont[a]).map(porNome);
+  ["Ovo", "Frango (peito)", "Carne (bife)", "Whey", "Copo de leite", "Feijão", "PF com frango", "Iogurte natural"].forEach(n => { if (top.length < 8 && !top.some(a => a[0] === n)) top.push(porNome(n)); });
+  return top.slice(0, 8);
+}
+function somarProt(g, nome) {
   const k = iso(new Date());
   if (!Array.isArray(S.prot[k])) S.prot[k] = [];
-  S.prot[k].push(g); salvar(); renderCorpo(); tremer();
+  const nomes = Array.isArray(S.protN[k]) ? S.protN[k] : [];
+  while (nomes.length < S.prot[k].length) nomes.push("");
+  S.prot[k].push(g); nomes.push(nome || ""); S.protN[k] = nomes;
+  for (const d in S.protN) if (d < iso(somaDias(new Date(), -40))) delete S.protN[d];
+  salvar(); renderCorpo(); tremer();
+  avisar((nome || "Proteína") + ": +" + g + " g.");
 }
-$("chips").append(...PROTEINAS.map(([n, g]) => el("button", { class: "chip", onclick: () => somarProt(g) }, n, el("em", {}, "+" + g))));
-$("protAdd").addEventListener("click", () => { const g = Math.round(num($("protIn").value)); if (g > 0 && g < 300) { somarProt(g); $("protIn").value = ""; } });
-$("protUndo").addEventListener("click", () => { const k = iso(new Date()); if (Array.isArray(S.prot[k]) && S.prot[k].length) { S.prot[k].pop(); if (!S.prot[k].length) delete S.prot[k]; salvar(); renderCorpo(); } });
+function tirarProt(k, i) {
+  if (!Array.isArray(S.prot[k])) return;
+  S.prot[k].splice(i, 1);
+  if (Array.isArray(S.protN[k])) S.protN[k].splice(i, 1);
+  if (!S.prot[k].length) { delete S.prot[k]; delete S.protN[k]; }
+  salvar(); renderCorpo();
+}
+function chipAlimento(a) {
+  const [n, g, porc, meu] = a;
+  const b = el("button", { class: "chip", type: "button", onclick: () => somarProt(g, n) },
+    el("span", { class: "chip-n" }, n, el("small", {}, porc === "seu" ? "seu alimento" : porc)), el("em", {}, "+" + g));
+  if (!meu) return b;
+  return el("span", { class: "chip-meu" }, b, el("button", { class: "chip-x", type: "button", "aria-label": "Tirar " + n + " da lista",
+    onclick: () => { S.alimentos = S.alimentos.filter(x => x.n !== n); salvar(); renderCorpo(); avisar(n + " saiu da lista."); } }, "×"));
+}
+function renderProt(k, tot, meta) {
+  const falta = meta - tot;
+  $("protFalta").textContent = tot === 0 ? "Nada anotado hoje ainda." : falta > 0 ? "Faltam " + falta + " g pra meta." : "Meta batida! Tá pago na comida também.";
+  /* o que comeu hoje, juntando o que se repete */
+  const g = Array.isArray(S.prot[k]) ? S.prot[k] : [], ns = Array.isArray(S.protN[k]) ? S.protN[k] : [], grupos = [];
+  g.forEach((v, i) => {
+    const n = ns[i] || "Outro valor", ch = n + "|" + v, gr = grupos.find(x => x.ch === ch);
+    if (gr) { gr.q++; gr.idx = i; } else grupos.push({ ch, n, v: +v || 0, q: 1, idx: i });
+  });
+  $("comido").replaceChildren(...grupos.map(x => el("li", {},
+    el("span", {}, x.n + (x.q > 1 ? " × " + x.q : "")), el("b", {}, (x.v * x.q) + " g"),
+    el("button", { type: "button", "aria-label": "Tirar um " + x.n, onclick: () => tirarProt(k, x.idx) }, "−"))));
+  /* lista pra escolher */
+  const q = semAcento($("protBusca").value.trim());
+  let blocos;
+  if (q) {
+    const achados = [];
+    catalogo().forEach(([, it]) => it.forEach(a => { if (semAcento(a[0]).includes(q) && !achados.some(b => b[0] === a[0])) achados.push(a); }));
+    const gNum = Math.round(num($("protBusca").value));
+    blocos = [el("div", { class: "chips" }, ...achados.map(chipAlimento)),
+      achados.length ? null : el("p", { class: "mini", style: "margin-top:10px" }, "Nada com esse nome. Use \"Não achou?\" aqui embaixo pra somar na mão.")];
+    if (gNum > 0 && gNum < 300 && /^\d+$/.test($("protBusca").value.trim())) blocos.unshift(el("div", { class: "chips" }, el("button", { class: "chip", type: "button", onclick: () => { $("protBusca").value = ""; somarProt(gNum, ""); } }, "Somar " + gNum + " g", el("em", {}, "+" + gNum))));
+  } else if (protTodos) {
+    blocos = catalogo().map(([titulo, it]) => el("div", { class: "grupo-al" }, el("h4", {}, titulo), el("div", { class: "chips" }, ...it.map(chipAlimento))));
+  } else {
+    blocos = [el("div", { class: "grupo-al" }, el("h4", {}, "Mais usados"), el("div", { class: "chips" }, ...maisUsados().map(chipAlimento)))];
+  }
+  $("protLista").replaceChildren(...blocos.filter(Boolean));
+  const total = catalogo().reduce((a, [, it]) => a + it.length, 0);
+  $("protTodos").hidden = !!q;
+  $("protTodos").textContent = protTodos ? "Mostrar só os mais usados" : "Ver todos os " + total + " alimentos, por tipo";
+}
+$("protBusca").addEventListener("input", () => renderCorpo());
+$("protTodos").addEventListener("click", () => { protTodos = !protTodos; renderCorpo(); });
+function somarDoForm(guardar) {
+  const g = Math.round(num($("protIn").value)), n = $("protNome").value.trim().slice(0, 40);
+  if (!(g > 0 && g < 300)) { avisar("Digite quantos gramas de proteína, tipo 20."); return; }
+  if (guardar) {
+    if (!n) { avisar("Dê um nome pro alimento pra guardar na lista."); return; }
+    S.alimentos = S.alimentos.filter(x => x.n !== n).concat({ n, g });
+  }
+  $("protIn").value = ""; $("protNome").value = "";
+  somarProt(g, n);
+}
+$("protAdd").addEventListener("click", () => somarDoForm(false));
+$("protSalvar").addEventListener("click", () => somarDoForm(true));
 $("dicas").append(...DICAS.map(t => el("li", {}, t)));
 
 /* ---------- lembrete do treino (só no app Android) ---------- */
