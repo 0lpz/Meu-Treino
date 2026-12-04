@@ -123,6 +123,19 @@ await page.click(".outro summary"); await page.fill("#protNome", "Marmita"); awa
 await page.click("#protTodos");
 ok(/Seus alimentos/.test(await page.textContent("#protLista")) && /^67/.test(await page.textContent("#protTot")), "alimento próprio soma e entra na lista");
 
+// 10. trocar o treino de hoje com outro dia da semana (e desfazer)
+await page.goto(BASE + "#hoje"); await page.waitForTimeout(300);
+const btTroca = await page.$("text=Não dá hoje? Trocar com outro dia");
+if (btTroca) {
+  const antes = await page.textContent("#ficha h2");
+  await btTroca.click();
+  await page.click(".troca-lista .chip >> nth=0"); await page.waitForTimeout(200);
+  const depois = await page.textContent("#ficha h2");
+  ok(depois !== antes, "a troca muda o treino de hoje (" + antes + " virou " + depois + ")");
+  await page.click("text=/Desfazer a troca/"); await page.waitForTimeout(200);
+  ok((await page.textContent("#ficha h2")) === antes, "desfazer a troca volta o treino de hoje");
+}
+
 ok(erros.length === 0, "nenhum erro no console" + (erros.length ? ": " + erros.join(" | ") : ""));
 await browser.close();
 servidor.close();

@@ -49,34 +49,51 @@ Legenda: **[feito]** já está no app (v6). **[depois]** fica pra próxima rodad
 17. **Exportar planilha (CSV)** com todo o histórico [depois].
 18. **Modo escuro** [depois].
 
-## Treino pra quem está começando (a partir de 07/12/2026)
+## Treino da dupla: nível 1 (a partir de 07/12/2026)
 
-Objetivo da dupla: academia e corrida, ganhar massa e definição. Os dois acabaram de começar na academia. Uma primeira versão (v2, com 7 exercícios por treino) ficou grande demais pra iniciante e foi trocada antes de começar a valer.
+WL e Caio acabaram de começar na academia. Objetivo: ganhar massa, definir e correr. Duas versões anteriores (7 e depois 5 exercícios, 5 dias por semana) foram trocadas antes de começar a valer, porque ainda eram muita coisa pra quem está começando.
 
-**O que a pesquisa diz:**
+### O que a pesquisa mostrou
 
-- **Dias.** Pra iniciante, 2 a 3 treinos de corpo inteiro por semana ([ACSM 2009](https://pubmed.ncbi.nlm.nih.gov/19204579/), [texto completo](https://sfu.ca/~ryand/kin343/ACSMresistance.pdf)). A posição nova do ACSM, de 2026, revisou 137 estudos e diz que adaptar o treino pra pessoa conseguir manter importa mais do que os números exatos ([ACSM 2026](https://acsm.org/science-spotlight-acsm-releases-new-position-stand-on-resistance-training/), [resumo](https://www.moveyourbonespt.com/blog/2026-acsm-resistance-training-guidelines)).
-- **Repetições e esforço.** 8 a 12 repetições pra iniciante (ACSM 2009). Não precisa ir até a falha: parar 2 ou 3 repetições antes já dá estímulo (ACSM 2026).
-- **Séries.** No começo, 1 série dá quase o mesmo resultado que 3 ([Cannon e Marino 2010](https://pubmed.ncbi.nlm.nih.gov/17313291/), [Radaelli et al. 2015](https://pubmed.ncbi.nlm.nih.gov/25546444/)); com os meses, mais séries passam a render mais ([Krieger 2010](https://pubmed.ncbi.nlm.nih.gov/20300012/)). Por isso: 2 a 3 séries por exercício, uns 13 séries por treino.
-- **Programas famosos de iniciante** (r/Fitness Basic Beginner Routine, GZCLP, StrongLifts) têm o mesmo formato: 3 dias por semana, corpo inteiro, poucos exercícios básicos e carga subindo aos poucos ([r/Fitness](https://thefitness.wiki/routines/r-fitness-basic-beginner-routine/), [GZCLP](https://www.boostcamp.app/coaches/cody-lefever/gzcl-program-gzclp), [Jefit](https://www.jefit.com/blog/best-reddit-workout-programs)).
-- **Corrida.** Juntar corrida e musculação não tira ganho de massa ([Schumann et al. 2022](https://pubmed.ncbi.nlm.nih.gov/34757594/)). Pra começar a correr, o padrão é alternar corrida e caminhada e ir aumentando, como no Couch to 5K do NHS (1 min correndo e 1 min e meio andando na primeira semana) ([NHS](https://www.nhs.uk/better-health/get-active/get-running-with-couch-to-5k/couch-to-5k-running-plan)).
-- **Proteína.** Acima de ~1,6 g por kg por dia o ganho de massa para de crescer ([Morton et al. 2018](https://pubmed.ncbi.nlm.nih.gov/28698222/)); a meta do app (2 g/kg) cobre isso.
+**Estudos**
+- **2 ou 3 dias dão resultado parecido.** Com o mesmo total de séries na semana, treinar 2, 3 ou 4 dias dá ganhos parecidos em iniciantes ([revisão de frequência](https://www.sciencedirect.com/science/article/abs/pii/S1440244018308624), [Schoenfeld 2016](https://pubmed.ncbi.nlm.nih.gov/27102172/)). Treino de corpo inteiro e treino dividido também dão o mesmo resultado em quem não treinava ([ensaio com iniciantes](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9107721/), [revisão](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8372753/)). O ACSM recomenda 2 a 3 treinos de corpo inteiro pra iniciante ([ACSM 2009](https://pubmed.ncbi.nlm.nih.gov/19204579/)).
+- **Pouco volume já funciona no começo.** 1 série dá quase o mesmo que 3 nas primeiras semanas ([Cannon e Marino](https://pubmed.ncbi.nlm.nih.gov/17313291/), [Radaelli](https://pubmed.ncbi.nlm.nih.gov/25546444/)). Treinos curtos e poucos exercícios também deixam iniciantes bem mais fortes ([dose mínima, Sports Medicine 2024](https://pubmed.ncbi.nlm.nih.gov/38509414/), [James Steele na NPR](https://www.npr.org/transcripts/nx-s1-5653285)).
+- **Máquina ou peso livre, tanto faz pra músculo** ([Haugen 2023](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10426227/)). Por isso o app dá opções com máquina em "Substituir".
+- **Corrida não atrapalha o ganho de massa** ([Schumann 2022](https://pubmed.ncbi.nlm.nih.gov/34757594/)). Pra começar a correr, o padrão é alternar corrida e caminhada ([Couch to 5K, NHS](https://www.nhs.uk/better-health/get-active/get-running-with-couch-to-5k/couch-to-5k-running-plan)).
+- **O maior risco é desistir, não treinar pouco.** De 40% a 65% de quem entra na academia para em 5 a 8 meses ([revisão](https://pmc.ncbi.nlm.nih.gov/articles/PMC8194699)). Numa academia brasileira, 63% abandonaram nos 3 primeiros meses ([Scielo](https://www.scielo.br/j/rbce/a/WtzM3gBFRkcrqY7xKZsVNnm/)). Num estudo com 389 mil usuários de app, o que mais previu continuar treinando foi a constância nos primeiros 28 dias ([Frontiers 2026](https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2026.1710202/full)). O ACSM de 2026 diz o mesmo: um treino que a pessoa consegue manter vale mais do que números perfeitos ([ACSM 2026](https://acsm.org/science-spotlight-acsm-releases-new-position-stand-on-resistance-training/)).
 
-**A semana (5 dias, 2 de descanso):**
+**Treinadores, YouTube e sites**
+- O "treino minimalista" do Jeff Nippard (YouTube) tem 2 treinos de corpo inteiro por semana, de menos de 45 minutos ([resumo](https://fitnessvolt.com/jeff-nippard-minimalist-training-program/), [Jefit](https://www.jefit.com/routines/485156/jeff-nippard-2-day-minimalist-workout)).
+- Os programas de iniciante mais indicados no Reddit (r/Fitness Basic Beginner Routine, GZCLP) usam poucos exercícios básicos e carga subindo aos poucos ([r/Fitness](https://thefitness.wiki/routines/r-fitness-basic-beginner-routine/), [Jefit](https://www.jefit.com/blog/best-reddit-workout-programs)).
+- Guias pra iniciante falam em 4 a 5 exercícios de 2 a 3 séries, e 2 treinos por semana já bastam pra progredir ([guia 2x por semana](https://betterme.world/articles/2-full-body-workouts-a-week/), [Built With Science](https://builtwithscience.com/how-many-days-a-week-work-out/)).
+- No Brasil, o mais citado é: iniciante, 2 a 3 vezes por semana, 30 a 45 minutos, 2 a 3 séries por exercício ([Metrópoles](https://www.metropoles.com/saude/treino-ideal-iniciantes-academia), [Olhar Digital](https://olhardigital.com.br/2026/04/29/curiosidades/especialistas-revelam-quantas-series-fazer-para-ganhar-massa-muscular-mais-rapido/), [Tua Saúde](https://www.tuasaude.com/treino-full-body/)).
+- Planos "híbridos" de iniciante (musculação + corrida) começam a corrida com caminhada e sobem aos poucos ([StrengthLog](https://www.strengthlog.com/12-week-beginner-hybrid-athlete-program/)).
 
-| Dia | Treino |
-|---|---|
-| Segunda, Treino A | Agachamento 3×8–12, Supino reto 3×8–12, Puxada (ou barra fixa) 3×8–12, Mesa flexora 2×10–15, Prancha 2×20–40 s |
-| Terça | Corrida e caminhada, 25 a 30 min |
-| Quarta, Treino B | Leg press 3×10–12, Desenvolvimento com halteres 3×8–12, Remada baixa 3×10–12, Terra romeno 2×10–12, Abdominal 2×12–15 |
-| Quinta | Corrida e caminhada, 25 a 30 min |
-| Sexta, Treino C | Agachamento 3×8–12, Supino com halteres 3×8–12, Remada baixa 3×10–12, Rosca direta 2×10–12, Tríceps na corda 2×10–12 |
-| Sábado | Caminhada leve (opcional) |
-| Domingo | Descanso |
+### A decisão: nível 1 com 3 compromissos por semana
 
-Cada treino tem 5 exercícios e uns 45 minutos. Cada músculo grande trabalha 2 a 3 vezes na semana. Depois de uns 3 a 4 meses treinando direto, dá pra aumentar (mais uma série ou um exercício por treino).
+| Dia | Treino | Tempo |
+|---|---|---|
+| Segunda, Treino A | Agachamento 3×8–12, Supino reto 3×8–12, Puxada (ou barra fixa) 3×8–12, Mesa flexora 2×10–15 | ~35 min |
+| Quarta | Corrida e caminhada (1 min correndo + 1,5 min andando, 6 vezes) | ~25 min |
+| Sexta, Treino B | Leg press 3×10–12, Desenvolvimento com halteres 3×8–12, Remada baixa 3×10–12, Terra romeno 2×10–12 | ~35 min |
+| Sábado | Corrida e caminhada, opcional | ~25 min |
+| Terça, quinta e domingo | Descanso (caminhada leve se quiser) | |
 
-Os treinos que já foram feitos continuam valendo: o app guarda qual plano valia em cada dia.
+- 4 exercícios por treino, cobrindo os movimentos básicos: agachar, empurrar, puxar e dobrar o quadril.
+- Cada músculo grande trabalha 2 vezes por semana. Seg e sex ficam bem espaçados pra recuperar.
+- Esforço: parar cada série quando sentir que daria pra fazer só mais 2 ou 3 repetições.
+- **Nível 2** (3 treinos de 5 exercícios + 2 corridas): o app oferece sozinho depois de 8 semanas no nível 1 com pelo menos 6 semanas fechadas.
+
+### O que entrou no app junto
+- **Trocar o dia**: "Não dá hoje? Trocar com outro dia" troca o treino de hoje com outro dia da semana (inclusive um que ficou pra trás). Dá pra desfazer.
+- **Vídeo**: cada exercício tem um botão que abre a busca no YouTube de como fazer.
+- **Substituir**: máquina ocupada ou não tem? Mostra 3 trocas com o mesmo movimento.
+- **Subir de nível**: aviso automático quando a constância chega.
+
+### Próximas ideias
+- Medida da cintura junto com o peso: peso subindo com cintura parada é sinal de ganho de músculo.
+- Resumo da semana no domingo.
+- Exportar planilha e modo escuro.
 
 ## Fora do plano (de propósito)
 

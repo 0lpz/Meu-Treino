@@ -173,7 +173,7 @@ h3 { font-size: 21px; font-weight: 700; font-stretch: 85%; line-height: 1.15; }
 .como p { margin-top: 8px; font-size: 15px; }
 
 /* ferramentas do exercício */
-.ferr { display: flex; gap: 18px; margin-top: 4px; }
+.ferr { display: flex; flex-wrap: wrap; column-gap: 18px; margin-top: 4px; }
 .nota { margin-top: 8px; font-size: 14px; background: var(--bg); border-radius: 10px; padding: 8px 10px; }
 .nota-box { margin-top: 10px; }
 .aquece { margin-top: 8px; }
@@ -268,6 +268,10 @@ details summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
 .prog { height: 12px; border-radius: 6px; background: var(--bg); margin-top: 12px; overflow: hidden; }
 .prog i { display: block; height: 100%; background: var(--run); border-radius: 6px; transition: width .3s; }
 .aviso.col { flex-direction: column; align-items: stretch; }
+.troca { margin-top: 4px; }
+.troca-lista { margin-top: 4px; }
+.subst { margin: 6px 0 6px 18px; font-size: 15px; line-height: 1.5; }
+a.comobtn { color: inherit; }
 .ver-plano summary { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; padding: 6px 0; cursor: pointer; }
 .resumo-plano { list-style: none; padding: 0; margin-top: 6px; font-size: 14px; line-height: 1.45; }
 .resumo-plano li { padding: 6px 0; border-top: 1px solid rgba(18,24,38,.12); }
@@ -541,11 +545,43 @@ body.timer-on .toast { bottom: calc(var(--base) + 190px); }
    PLANO PADRÃO (o plano combinado). Dá pra mudar pelo app em
    Ajustes > Meu plano; aqui fica o original pra quem quiser voltar.
    =========================================================== */
-/* plano da dupla pra quem está começando (a partir de 07/12/2026). Objetivo: ganhar massa, definir e correr.
+/* nível 1, pra quem acabou de começar (a partir de 07/12/2026). Objetivo: ganhar massa, definir e correr.
+   3 compromissos por semana: 2 treinos de corpo inteiro com 4 exercícios (uns 35 minutos) e 1 corrida com caminhada.
+   Sábado tem corrida opcional. Faixa de 8 a 12 repetições: fechou todas com 12, sobe a carga (o app sugere). */
+const AQUEC1 = "5 min de bike ou esteira + a rampa de aquecimento que o app mostra no primeiro exercício. Nas primeiras semanas, carga leve e capricho no movimento.";
+const DESCANSO_LEVE = { tipo: "descanso", titulo: "Descanso", foco: "Dia livre. Se quiser, uma caminhada leve",
+  passos: [ "Uma caminhada de 20 a 30 minutos ajuda a recuperar, mas é opcional.", "Chegue na meta de proteína.", "Durma 7 a 9 horas." ] };
+const PLANO_PADRAO = {
+  segunda: { tipo: "academia", titulo: "Treino A", foco: "Corpo inteiro, 4 exercícios",
+    aquecimento: AQUEC1,
+    exercicios: [
+      { nome: "Agachamento", series: 3, reps: "8–12", descanso: "2 min" },
+      { nome: "Supino reto", series: 3, reps: "8–12", descanso: "2 min" },
+      { nome: "Barra fixa (ou puxada)", series: 3, reps: "8–12", descanso: "90 s" },
+      { nome: "Mesa flexora", series: 2, reps: "10–15", descanso: "60 s" } ] },
+  terca: DESCANSO_LEVE,
+  quarta: { tipo: "corrida", titulo: "Corrida e caminhada", foco: "25 minutos, alternando",
+    passos: [ "5 minutos caminhando pra aquecer.", "Alterne 1 minuto correndo leve e 1 minuto e meio andando, 6 vezes.",
+      "Quando ficar fácil, corra 30 segundos a mais em cada vez. A meta é chegar a 20 minutos correndo sem parar.",
+      "Ritmo de conversa: se não dá pra falar, diminua.", "5 minutos caminhando no final." ] },
+  quinta: DESCANSO_LEVE,
+  sexta: { tipo: "academia", titulo: "Treino B", foco: "Corpo inteiro, 4 exercícios",
+    aquecimento: AQUEC1,
+    exercicios: [
+      { nome: "Leg press", series: 3, reps: "10–12", descanso: "2 min" },
+      { nome: "Desenvolvimento com halteres", series: 3, reps: "8–12", descanso: "90 s" },
+      { nome: "Remada baixa", series: 3, reps: "10–12", descanso: "90 s" },
+      { nome: "Levantamento terra romeno", series: 2, reps: "10–12", descanso: "90 s" } ] },
+  sabado: { tipo: "corrida", titulo: "Corrida (opcional)", foco: "Igual à de quarta, se o corpo estiver bem", opcional: true,
+    passos: [ "Mesma corrida com caminhada da quarta.", "Cansado ou com o peso caindo? Pule e descanse." ] },
+  domingo: { tipo: "descanso", titulo: "Descanso total", foco: "O músculo cresce hoje",
+    passos: [ "Durma 7 a 9 horas.", "Coma bem: chegue na meta de proteína.", "Beba bastante água." ] }
+};
+/* nível 2: o app oferece depois de uns 2 meses treinando direto.
    3 dias de academia de corpo inteiro com 5 exercícios (uns 45 min) e 2 dias de corrida com caminhada.
    Faixa de 8 a 12 repetições: quando fechar todas as séries com 12, sobe a carga (o app sugere). */
 const AQUEC = "5 min de bike ou esteira + a rampa de aquecimento que o app mostra no primeiro exercício. Nas primeiras semanas, carga leve e capricho no movimento.";
-const PLANO_PADRAO = {
+const PLANO_NIVEL2 = {
   segunda: { tipo: "academia", titulo: "Treino A", foco: "Corpo inteiro: agachamento e supino",
     aquecimento: AQUEC,
     exercicios: [
@@ -695,6 +731,24 @@ const COMO = {
   "Tríceps testa": "Deitado, braços apontando pro teto; dobre só os cotovelos levando a barra até perto da testa e estique."
 };
 
+/* "Máquina ocupada?": trocas com o mesmo movimento */
+const SUBST = {
+  "Agachamento": ["Agachamento com halter junto ao peito (goblet)", "Agachamento no smith", "Leg press"],
+  "Supino reto": ["Supino na máquina", "Supino com halteres", "Flexão de braço"],
+  "Barra fixa (ou puxada)": ["Puxada na máquina", "Puxada com triângulo", "Remada baixa"],
+  "Mesa flexora": ["Cadeira flexora (sentado)", "Flexora em pé", "Terra romeno com halteres"],
+  "Leg press": ["Agachamento no smith", "Agachamento com halter (goblet)", "Hack"],
+  "Desenvolvimento com halteres": ["Desenvolvimento na máquina", "Desenvolvimento com barra", "Arnold press"],
+  "Remada baixa": ["Remada na máquina", "Remada unilateral com halter", "Remada curvada com barra"],
+  "Levantamento terra romeno": ["Terra romeno com halteres", "Mesa flexora", "Elevação pélvica"],
+  "Supino com halteres": ["Supino reto", "Supino na máquina", "Flexão de braço"],
+  "Rosca direta": ["Rosca com halteres", "Rosca na polia", "Rosca martelo"],
+  "Tríceps na corda": ["Tríceps na barra (polia)", "Tríceps francês com halter", "Mergulho no banco"],
+  "Prancha": ["Prancha com joelho no chão", "Abdominal", "Dead bug"],
+  "Abdominal": ["Abdominal na máquina", "Prancha", "Elevação de pernas"]
+};
+/* o que buscar no YouTube pra ver o movimento */
+const VIDEO = { "Barra fixa (ou puxada)": "puxada frontal na polia", "Agachamento": "agachamento livre iniciante", "Levantamento terra romeno": "levantamento terra romeno", "Mesa flexora": "mesa flexora" };
 const ORDEM = ["segunda","terca","quarta","quinta","sexta","sabado","domingo"];
 const NOME = { segunda:"Segunda", terca:"Terça", quarta:"Quarta", quinta:"Quinta", sexta:"Sexta", sabado:"Sábado", domingo:"Domingo" };
 const SIGLA = ["S","T","Q","Q","S","S","D"];
@@ -769,6 +823,7 @@ function normalizar(s) {
     prot: obj(s.prot), plano: planoValido(s.plano) ? s.plano : null, atualizado: +s.atualizado || 0,
     cutucou: typeof c.para === "string" ? { para: c.para, ts: +c.ts || 0 } : null,
     notas: obj(s.notas), reacoes: obj(s.reacoes), protN: obj(s.protN),
+    troca: obj(s.troca),
     hist: Array.isArray(s.hist) ? s.hist.filter(h => h && typeof h.ate === "string" && (h.plano === null || planoValido(h.plano))).slice(-8) : [],
     alimentos: Array.isArray(s.alimentos) ? s.alimentos.filter(a => a && typeof a.n === "string" && a.g > 0).slice(0, 40) : [] };
 }
@@ -809,6 +864,8 @@ function carregarEstado(id) {
 }
 let S = eu ? carregarEstado(eu) : normalizar({});
 const planoDe = st => (st && st.plano) || PLANO_PADRAO;
+/* dia da semana cujo treino vale numa data (o usuário pode trocar dois dias da mesma semana) */
+function diaDoPlano(st, k) { const t = obj((st || S).troca)[k]; return ORDEM.includes(t) ? t : ORDEM[idxDe(deIso(k))]; }
 /* plano que valia num dia: troca de plano não muda os treinos que já passaram */
 function planoNoDia(st, k) {
   st = st || S;
@@ -839,13 +896,13 @@ const estiloCor = c => c ? "--cor:var(--" + c + ");--sobre:" + SOBRE[c] : null;
 /* estado de um dia (por data), de qualquer pessoa */
 function estadoDia(k, st) {
   st = st || S;
-  const i = idxDe(deIso(k)), d = ORDEM[i], p = planoNoDia(st, k)[d], f = st.feitos[k] || {};
+  const d = diaDoPlano(st, k), p = planoNoDia(st, k)[d], f = st.feitos[k] || {};
   let feito = false;
   if (p.tipo === "academia") feito = p.exercicios.length > 0 && p.exercicios.every(e => (f[e.nome] || 0) >= e.series);
   else if (p.tipo === "corrida") feito = !!f._feito;
   const folga = !feito && !!f._folga;
   const conta = p.tipo !== "descanso" && !p.opcional && !folga;
-  return { p, f, feito, folga, conta, futuro: k > iso(new Date()) };
+  return { p, f, feito, folga, conta, dp: d, futuro: k > iso(new Date()) };
 }
 function statsSemana(seg, st) {
   let total = 0, feitos = 0, extra = 0;
@@ -860,7 +917,7 @@ function statsSemana(seg, st) {
 
 /* ---------- a barra da semana ---------- */
 function barra(seg, st, modo) {
-  const s = statsSemana(seg, st), cores = coresDoPlano(planoDe(st)), hoje = iso(new Date());
+  const s = statsSemana(seg, st), hoje = iso(new Date());
   const interativo = modo === "hoje";
   const filhos = [el("span", { class: "ponta", "aria-hidden": "true" })];
   s.dias.forEach((x, i) => {
@@ -869,7 +926,7 @@ function barra(seg, st, modo) {
     const placa = x.p.tipo === "descanso" ? el("span", { class: "sem" })
       : el("span", { class: "anilha " + x.p.tipo + (x.p.opcional && !x.feito ? " opc" : "") + estado });
     const desc = NOME[d] + ", " + x.p.titulo + (x.feito ? ", pago" : x.folga ? ", folga" : estado ? ", ficou pra trás" : "") + (x.k === hoje ? ", hoje" : "");
-    const attrs = { class: "dia-b" + (x.k === hoje ? " hoje" : ""), style: estiloCor(cores[d]) };
+    const attrs = { class: "dia-b" + (x.k === hoje ? " hoje" : ""), style: estiloCor(coresDoPlano(planoNoDia(st, x.k))[x.dp]) };
     if (interativo) Object.assign(attrs, { type: "button", role: "tab", "aria-selected": String(i === sel), "aria-label": desc, onclick: () => { sel = i; renderHoje(); } });
     filhos.push(el(interativo ? "button" : "span", attrs, el("span", { class: "slot" }, placa), el("span", { class: "le", "aria-hidden": "true" }, SIGLA[i])));
   });
@@ -965,9 +1022,9 @@ function soltarTela() {
 /* ---------- TREINO (hoje) ---------- */
 function renderHoje() {
   hojeK = iso(new Date());
-  const k = kSel(), d = ORDEM[sel], p = planoNoDia(S, k)[d], ehHoje = k === hojeK;
+  const k = kSel(), d = diaDoPlano(S, k), p = planoNoDia(S, k)[d], ehHoje = k === hojeK;
   const data = deIso(k);
-  $("diaNome").textContent = NOME[d];
+  $("diaNome").textContent = NOME[ORDEM[sel]];
   $("dataTxt").textContent = data.toLocaleDateString("pt-BR", { day: "numeric", month: "long" }) + (ehHoje ? ", hoje" : "");
   $("hojeBtn").hidden = ehHoje;
   const seg = segAtual(), dom = somaDias(seg, 6);
@@ -978,6 +1035,7 @@ function renderHoje() {
   if (p.tipo === "academia") box.replaceChildren(fichaAcademia(p, k, cor));
   else if (p.tipo === "corrida") box.replaceChildren(fichaCorrida(p, k, cor));
   else box.replaceChildren(fichaDescanso(p, k));
+  const tb = trocaBox(k); if (tb) box.append(tb);
 }
 function renderStrip(carregar) {
   const seg = segAtual(), st = statsSemana(seg);
@@ -995,13 +1053,14 @@ function quedaDePeso() {
 }
 function renderAvisos() {
   const box = $("avisos"); box.replaceChildren();
-  const q = quedaDePeso(), p = planoNoDia(S, kSel())[ORDEM[sel]];
+  const q = quedaDePeso(), p = planoNoDia(S, kSel())[diaDoPlano(S, kSel())];
   if (novaVersao) box.append(el("div", { class: "aviso" },
     el("span", {}, el("b", {}, "Tem versão nova do app. "), "Baixe e instale por cima: seus dados continuam."),
     el("a", { class: "btn", href: APK, target: "_blank", rel: "noopener" }, "Baixar")));
   if (q && p.tipo === "corrida") box.append(el("div", { class: "aviso" },
     el("span", {}, el("b", {}, "Seu peso caiu " + fkg(q) + " kg. "), "Pela regra combinada: hoje corra menos (ou troque por descanso) e coma mais.")));
   const pn = avisoPlanoNovo(); if (pn) box.append(pn);
+  const n2 = avisoNivel2(); if (n2) box.append(n2);
   box.append(...avisosDupla());
   const c = cutucadaNova();
   if (c) box.append(el("div", { class: "aviso" },
@@ -1017,10 +1076,10 @@ function resumoPlano(pl) {
   }));
 }
 function avisoPlanoNovo() {
-  if (lerLS("mt-plano3-visto") || iso(new Date()) >= "2026-12-21") return null;
-  const fechar = () => { gravarLS("mt-plano3-visto", 1); renderAvisos(); };
+  if (lerLS("mt-plano4-visto") || iso(new Date()) >= "2026-12-21") return null;
+  const fechar = () => { gravarLS("mt-plano4-visto", 1); renderAvisos(); };
   const ver = el("details", { class: "ver-plano" }, el("summary", {}, "Ver o treino novo"), resumoPlano(PLANO_PADRAO));
-  const txt = "3 dias de academia com 5 exercícios cada (uns 45 minutos) e 2 dias de corrida com caminhada. Feito pra quem está começando: ganhar massa, definir e correr.";
+  const txt = "3 compromissos por semana: 2 treinos de academia com 4 exercícios (uns 35 minutos) e 1 corrida com caminhada. Sábado tem corrida opcional. Quando a constância vier, o app oferece o nível 2.";
   if (S.plano) return el("div", { class: "aviso col" },
     el("span", {}, el("b", {}, "Tem treino novo no app. "), txt + " Você usa um plano editado: quer trocar pelo novo? Ele começa na segunda, 07/12, e os treinos que você já fez continuam valendo."),
     ver, el("div", { class: "linha" },
@@ -1029,6 +1088,24 @@ function avisoPlanoNovo() {
   return el("div", { class: "aviso col" },
     el("span", {}, el("b", {}, (iso(new Date()) < PLANO_NOVO_DESDE ? "Treino novo a partir de segunda, 07/12. " : "Treino novo valendo. ")), txt),
     ver, el("div", { class: "linha" }, el("button", { class: "btn sec", type: "button", onclick: fechar }, "Entendi")));
+}
+/* nível 2: depois de 8 semanas no plano básico com pelo menos 6 fechadas */
+function semanasFechadas(n) {
+  let c = 0; const seg0 = segundaDe(new Date());
+  for (let w = 1; w <= n; w++) { const st = statsSemana(somaDias(seg0, -7 * w)); if (st.total && st.feitos >= st.total) c++; }
+  return c;
+}
+function avisoNivel2() {
+  const hoje = iso(new Date());
+  if (S.plano || hoje < iso(somaDias(deIso(PLANO_NOVO_DESDE), 56)) || hoje < (lerLS("mt-nivel2-depois") || "")) return null;
+  const n = semanasFechadas(8);
+  if (n < 6) return null;
+  const ver = el("details", { class: "ver-plano" }, el("summary", {}, "Ver o nível 2"), resumoPlano(PLANO_NIVEL2));
+  return el("div", { class: "aviso col" },
+    el("span", {}, el("b", {}, "Pronto pro nível 2. "), "Você fechou " + n + " das últimas 8 semanas. O nível 2 tem 3 treinos de academia com 5 exercícios e 2 corridas por semana. Os treinos já feitos continuam valendo."),
+    ver, el("div", { class: "linha" },
+      el("button", { class: "btn", type: "button", onclick: () => { trocarPlano(copia(PLANO_NIVEL2)); salvar(); renderVista(); avisar("Nível 2 a partir de hoje. Bora!"); } }, "Subir de nível"),
+      el("button", { class: "btn sec", type: "button", onclick: () => { gravarLS("mt-nivel2-depois", iso(somaDias(new Date(), 28))); renderAvisos(); } }, "Ainda não")));
 }
 function tituloDia(p, cor) {
   return el("div", { class: "titulo-dia", style: estiloCor(cor) }, el("span", { class: "pl " + p.tipo, "aria-hidden": "true" }), el("h2", {}, p.titulo));
@@ -1250,7 +1327,17 @@ function linhaExercicio(e, k, exs, ehHoje, cor, aoMudar) {
     notaBox.replaceChildren(i);
     setTimeout(() => i.focus(), 0);
   }));
-  ferr.append(bAn, bNota);
+  const subst = SUBST[e.nome];
+  const substBox = el("div", { class: "nota-box", hidden: true });
+  const bSub = el("button", { class: "comobtn", type: "button", "aria-expanded": "false" }, "Substituir");
+  bSub.addEventListener("click", () => alternar(bSub, substBox, "Substituir", () => {
+    substBox.replaceChildren(el("p", { class: "mini" }, "Máquina ocupada ou não tem? Faça um destes, com as mesmas séries e repetições, e marque normal aqui:"),
+      el("ul", { class: "subst" }, subst.map(t => el("li", {}, t))),
+      el("p", { class: "mini" }, "Se for usar sempre, anote em Nota pra lembrar da carga."));
+  }));
+  const bVid = el("a", { class: "comobtn", href: "https://www.youtube.com/results?search_query=" + encodeURIComponent("como fazer " + (VIDEO[e.nome] || e.nome) + " execução correta"), target: "_blank", rel: "noopener" }, "Vídeo");
+  ferr.append(bVid, bAn, bNota);
+  if (subst) ferr.append(bSub);
   li.append(
     el("div", { class: "r1" }, el("span", {}, el("span", { class: "nome" }, e.nome), ok, selo), el("span", { class: "meta" }, e.series + " × " + e.reps)),
     el("p", { class: "desc" }, "Descanso de " + e.descanso),
@@ -1259,7 +1346,7 @@ function linhaExercicio(e, k, exs, ehHoje, cor, aoMudar) {
       el("div", { class: "kg" }, el("button", { type: "button", "aria-label": "Diminuir carga", onclick: () => passo(-1) }, "−"), inp,
         el("button", { type: "button", "aria-label": "Aumentar carga", onclick: () => passo(1) }, "+"), el("span", {}, "kg"))),
     sensBox,
-    el("div", { class: "r3" }, ref), ferr, como, anilhasBox, notaBox);
+    el("div", { class: "r3" }, ref), ferr, como, anilhasBox, notaBox, subst ? substBox : null);
   pintar(); pintarNota();
   return li;
 }
@@ -1312,6 +1399,41 @@ function fichaCorrida(p, k, cor) {
   return card;
 }
 
+/* "não dá hoje": troca o treino deste dia com outro dia da mesma semana */
+function trocaBox(k) {
+  if (semOff !== 0 || k < hojeK) return null;
+  const seg = segAtual(), dias = ORDEM.map((_, i) => iso(somaDias(seg, i)));
+  const eu0 = estadoDia(k);
+  if (eu0.feito) return null;
+  const outros = dias.filter(x => x !== k && !estadoDia(x).feito && planoNoDia(S, x)[diaDoPlano(S, x)].titulo !== eu0.p.titulo);
+  const trocado = diaDoPlano(S, k) !== ORDEM[idxDe(deIso(k))];
+  if (!outros.length && !trocado) return null;
+  const lista = el("div", { class: "troca-lista", hidden: true }, el("p", { class: "mini" }, k === hojeK ? "Fazer hoje o treino de outro dia (os dois trocam de lugar):" : "Trocar " + NOME[ORDEM[idxDe(deIso(k))]] + " com:"),
+    el("div", { class: "chips" }, outros.map(x => {
+      const p = planoNoDia(S, x)[diaDoPlano(S, x)];
+      return el("button", { class: "chip", type: "button", onclick: () => trocarDias(k, x) }, el("span", { class: "chip-n" }, p.titulo, el("small", {}, NOME[ORDEM[idxDe(deIso(x))]] + (x < hojeK ? ", ficou pra trás" : ""))));
+    })));
+  const abrir = el("button", { class: "link", type: "button" }, k === hojeK ? "Não dá hoje? Trocar com outro dia" : "Trocar este dia com outro");
+  abrir.addEventListener("click", () => { lista.hidden = !lista.hidden; });
+  const desfazer = trocado ? el("button", { class: "link", type: "button", onclick: () => desfazerTroca(k) }, "Desfazer a troca (" + NOME[ORDEM[idxDe(deIso(k))]] + " volta ao normal)") : null;
+  return el("div", { class: "troca" }, outros.length ? abrir : null, lista, desfazer);
+}
+function trocarDias(a, b) {
+  const da = diaDoPlano(S, a), db = diaDoPlano(S, b);
+  S.troca = obj(S.troca); S.troca[a] = db; S.troca[b] = da;
+  limparTrocas(); salvar(); tremer(); renderHoje();
+  avisar(NOME[ORDEM[idxDe(deIso(a))]] + " agora é " + planoNoDia(S, a)[db].titulo + ".");
+}
+function desfazerTroca(k) {
+  const t = obj(S.troca), outro = Object.keys(t).find(x => x !== k && t[x] === ORDEM[idxDe(deIso(k))] && segundaDe(deIso(x)).getTime() === segundaDe(deIso(k)).getTime());
+  delete t[k]; if (outro) delete t[outro];
+  S.troca = t; limparTrocas(); salvar(); renderHoje();
+}
+function limparTrocas() {
+  const t = obj(S.troca), lim = iso(somaDias(new Date(), -120));
+  for (const x in t) if (x < lim || t[x] === ORDEM[idxDe(deIso(x))]) delete t[x];
+  S.troca = t;
+}
 function fichaDescanso(p, k) {
   const card = el("article", { class: "card" }, tituloDia(p, null), el("p", { class: "foco" }, p.foco));
   const lista = el("div", { style: "margin-top:12px" });
@@ -1389,7 +1511,7 @@ const repsDe = e => { const r = parseInt(e && e.reps, 10); return r > 0 && r < 5
 function volumeSemana(seg, st) {
   let v = 0;
   for (let i = 0; i < 7; i++) {
-    const k = iso(somaDias(seg, i)), p = planoNoDia(st, k)[ORDEM[i]], f = st.feitos[k];
+    const k = iso(somaDias(seg, i)), p = planoNoDia(st, k)[diaDoPlano(st, k)], f = st.feitos[k];
     if (!f || p.tipo !== "academia") continue;
     p.exercicios.forEach(e => {
       const n = Math.min(+f[e.nome] || 0, e.series), h = (st.cargas[e.nome] || []).filter(x => x.d <= k), kg = h.length ? h[h.length - 1].kg : 0;
