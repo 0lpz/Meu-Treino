@@ -541,49 +541,43 @@ body.timer-on .toast { bottom: calc(var(--base) + 190px); }
    PLANO PADRÃO (o plano combinado). Dá pra mudar pelo app em
    Ajustes > Meu plano; aqui fica o original pra quem quiser voltar.
    =========================================================== */
-/* plano da dupla (v2, a partir de 07/12/2026). Objetivo: ganhar massa, ficar mais definido e correr.
-   Cada músculo trabalha 2 a 3 vezes por semana, com uns 10 séries semanais nos grupos grandes.
-   Faixa de repetições: quando fechar todas as séries no topo da faixa, sobe a carga (o app sugere). */
-const AQUEC = "5 min de bike ou caminhada + a rampa de aquecimento que o app mostra no primeiro exercício.";
+/* plano da dupla pra quem está começando (a partir de 07/12/2026). Objetivo: ganhar massa, definir e correr.
+   3 dias de academia de corpo inteiro com 5 exercícios (uns 45 min) e 2 dias de corrida com caminhada.
+   Faixa de 8 a 12 repetições: quando fechar todas as séries com 12, sobe a carga (o app sugere). */
+const AQUEC = "5 min de bike ou esteira + a rampa de aquecimento que o app mostra no primeiro exercício. Nas primeiras semanas, carga leve e capricho no movimento.";
 const PLANO_PADRAO = {
-  segunda: { tipo: "academia", titulo: "Treino A", foco: "Força: pernas, peito e costas",
+  segunda: { tipo: "academia", titulo: "Treino A", foco: "Corpo inteiro: agachamento e supino",
     aquecimento: AQUEC,
     exercicios: [
-      { nome: "Agachamento", series: 4, reps: "6–8", descanso: "2 min" },
-      { nome: "Supino reto", series: 4, reps: "6–8", descanso: "2 min" },
-      { nome: "Remada curvada", series: 3, reps: "8–10", descanso: "90 s" },
-      { nome: "Desenvolvimento", series: 3, reps: "8–10", descanso: "90 s" },
-      { nome: "Mesa flexora", series: 3, reps: "10–12", descanso: "60 s" },
-      { nome: "Rosca direta", series: 3, reps: "10–12", descanso: "60 s" },
-      { nome: "Prancha", series: 3, reps: "30–45 s", descanso: "45 s" } ] },
-  terca: { tipo: "corrida", titulo: "Corrida leve", foco: "25 a 35 minutos, ritmo de conversa",
-    passos: [ "5 minutos de caminhada pra aquecer.", "Corra num ritmo em que dá pra conversar. Se não dá pra falar, diminua.",
-      "Comece com 20 a 25 minutos e suba 5 minutos por semana, até 35.", "5 minutos de caminhada no final." ] },
-  quarta: { tipo: "academia", titulo: "Treino B", foco: "Costas, posterior, ombros e braço",
+      { nome: "Agachamento", series: 3, reps: "8–12", descanso: "2 min" },
+      { nome: "Supino reto", series: 3, reps: "8–12", descanso: "2 min" },
+      { nome: "Barra fixa (ou puxada)", series: 3, reps: "8–12", descanso: "90 s" },
+      { nome: "Mesa flexora", series: 2, reps: "10–15", descanso: "60 s" },
+      { nome: "Prancha", series: 2, reps: "20–40 s", descanso: "45 s" } ] },
+  terca: { tipo: "corrida", titulo: "Corrida e caminhada", foco: "25 a 30 minutos, alternando",
+    passos: [ "5 minutos caminhando pra aquecer.", "Alterne 1 minuto correndo leve e 1 minuto e meio andando, 8 vezes.",
+      "Quando ficar fácil, corra 30 segundos a mais em cada vez. A meta é chegar a 20 ou 30 minutos correndo sem parar.",
+      "Ritmo de conversa: se não dá pra falar, diminua.", "5 minutos caminhando no final." ] },
+  quarta: { tipo: "academia", titulo: "Treino B", foco: "Corpo inteiro: leg press e ombros",
     aquecimento: AQUEC,
     exercicios: [
-      { nome: "Levantamento terra romeno", series: 3, reps: "8–10", descanso: "2 min" },
-      { nome: "Barra fixa (ou puxada)", series: 4, reps: "6–10", descanso: "90 s" },
-      { nome: "Supino inclinado", series: 3, reps: "8–10", descanso: "90 s" },
-      { nome: "Afundo", series: 3, reps: "10 por perna", descanso: "60 s" },
-      { nome: "Elevação lateral", series: 3, reps: "12–15", descanso: "45 s" },
-      { nome: "Rosca martelo", series: 3, reps: "10–12", descanso: "60 s" },
-      { nome: "Tríceps na corda", series: 3, reps: "10–12", descanso: "60 s" } ] },
-  quinta: { tipo: "corrida", titulo: "Corrida com tiros", foco: "25 minutos, alternando forte e leve",
-    passos: [ "5 minutos de trote bem leve.", "6 tiros de 1 minuto forte (dá pra falar só uma palavra) com 2 minutos caminhando entre eles.",
-      "Quando ficar fácil, faça 8 tiros.", "5 minutos de trote leve pra soltar.", "Pernas muito doloridas da quarta? Troque por 25 minutos de corrida leve." ] },
-  sexta: { tipo: "academia", titulo: "Treino C", foco: "Volume: halteres e máquinas",
+      { nome: "Leg press", series: 3, reps: "10–12", descanso: "2 min" },
+      { nome: "Desenvolvimento com halteres", series: 3, reps: "8–12", descanso: "90 s" },
+      { nome: "Remada baixa", series: 3, reps: "10–12", descanso: "90 s" },
+      { nome: "Levantamento terra romeno", series: 2, reps: "10–12", descanso: "90 s" },
+      { nome: "Abdominal", series: 2, reps: "12–15", descanso: "45 s" } ] },
+  quinta: { tipo: "corrida", titulo: "Corrida e caminhada", foco: "25 a 30 minutos, alternando",
+    passos: [ "Mesma coisa da terça.", "Se as pernas estiverem pesadas do treino de quarta, só caminhe 30 minutos.", "Pra ganhar massa, a corrida fica sempre leve." ] },
+  sexta: { tipo: "academia", titulo: "Treino C", foco: "Corpo inteiro: agachamento e braço",
     aquecimento: AQUEC,
     exercicios: [
-      { nome: "Leg press", series: 3, reps: "10–12", descanso: "90 s" },
+      { nome: "Agachamento", series: 3, reps: "8–12", descanso: "2 min" },
       { nome: "Supino com halteres", series: 3, reps: "8–12", descanso: "90 s" },
       { nome: "Remada baixa", series: 3, reps: "10–12", descanso: "90 s" },
-      { nome: "Desenvolvimento com halteres", series: 3, reps: "8–12", descanso: "60 s" },
-      { nome: "Tríceps testa", series: 3, reps: "10–12", descanso: "60 s" },
-      { nome: "Panturrilha em pé", series: 3, reps: "12–15", descanso: "45 s" },
-      { nome: "Abdominal", series: 3, reps: "12–15", descanso: "45 s" } ] },
-  sabado: { tipo: "corrida", titulo: "Corrida longa (opcional)", foco: "30 a 45 minutos bem leve, ou descanso", opcional: true,
-    passos: [ "Só corra se o corpo estiver bem.", "Ritmo bem leve, mais devagar que na terça.", "Se o peso estiver caindo, pule esta corrida e coma mais." ] },
+      { nome: "Rosca direta", series: 2, reps: "10–12", descanso: "60 s" },
+      { nome: "Tríceps na corda", series: 2, reps: "10–12", descanso: "60 s" } ] },
+  sabado: { tipo: "corrida", titulo: "Caminhada (opcional)", foco: "30 a 45 minutos leve, ou descanso", opcional: true,
+    passos: [ "Caminhada, bike ou trote bem leve.", "Se o corpo estiver cansado, descanse.", "Se o peso estiver caindo, pule e coma mais." ] },
   domingo: { tipo: "descanso", titulo: "Descanso total", foco: "O músculo cresce hoje",
     passos: [ "Durma 7 a 9 horas.", "Coma bem: chegue na meta de proteína.", "Beba bastante água." ] }
 };
@@ -631,8 +625,9 @@ const DICAS = [
   "Ganhou mais de 1,5 kg num mês e a barriga cresceu? Tire um pouco de carboidrato. Perdeu peso? Coma mais e pule a corrida de sábado.",
   "Proteína em todas as refeições: ovo, frango, carne, leite, feijão com arroz. Meta do app: 2 g por kg de peso.",
   "Lanches que ajudam: pasta de amendoim, banana com aveia, leite, arroz, ovos.",
-  "Treine perto do limite: as últimas repetições de cada série têm que ser difíceis, sobrando só 1 ou 2.",
-  "Corrida não atrapalha o ganho de massa se for na maior parte leve e com comida suficiente.",
+  "Cada série tem que ser puxada, mas sem ir até a falha: pare quando sentir que ainda daria pra fazer só mais 2 ou 3 repetições.",
+  "Constância vale mais que treino perfeito: 3 dias por semana, toda semana, é o que faz o corpo mudar.",
+  "Corrida não atrapalha o ganho de massa se for leve e com comida suficiente.",
   "Dormir 7 a 9 horas faz tanta diferença quanto o treino.",
   "Dor muscular forte: não treine de novo esse grupo antes de passar."
 ];
@@ -677,14 +672,14 @@ const FOTOS = {
   "Mesa flexora": "Lying_Leg_Curls", "Rosca martelo": "Hammer_Curls", "Tríceps testa": "EZ-Bar_Skullcrusher"
 };
 const COMO = {
-  "Agachamento": "Pés na largura dos ombros, desça como se fosse sentar, joelhos na direção dos pés e costas firmes.",
+  "Agachamento": "Pés na largura dos ombros, desça como se fosse sentar, joelhos na direção dos pés e costas firmes. Começando, pode segurar um halter junto ao peito em vez da barra.",
   "Supino reto": "Escápulas juntas no banco, desça a barra até o meio do peito, cotovelos uns 45° longe do corpo.",
   "Remada curvada": "Tronco inclinado e costas retas, puxe a barra até a barriga apertando as costas.",
   "Desenvolvimento": "Abdômen firme, empurre a barra do queixo até em cima sem arquear a lombar.",
   "Rosca direta": "Cotovelos colados no corpo, suba sem balançar o tronco e desça devagar.",
   "Prancha": "Antebraços embaixo dos ombros, corpo reto da cabeça ao pé, sem deixar o quadril cair.",
-  "Levantamento terra romeno": "Joelhos levemente dobrados, leve o quadril pra trás com a barra rente às pernas. Sinta atrás da coxa.",
-  "Barra fixa (ou puxada)": "Comece pendurado com os braços esticados e puxe até o queixo passar da barra. Se não sair, faça a puxada.",
+  "Levantamento terra romeno": "Pode ser com barra ou halteres. Joelhos levemente dobrados, leve o quadril pra trás com o peso rente às pernas. Sinta atrás da coxa.",
+  "Barra fixa (ou puxada)": "Começando, faça a puxada na máquina: peito aberto, puxe a barra até o alto do peito e volte devagar. Quando ficar forte, tente a barra fixa.",
   "Supino inclinado": "Banco a uns 30°, desça a barra na parte de cima do peito.",
   "Afundo": "Passo largo, desça até o joelho de trás quase tocar o chão, tronco reto.",
   "Elevação lateral": "Braços quase esticados, suba até a altura dos ombros, sem dar impulso.",
@@ -1022,17 +1017,17 @@ function resumoPlano(pl) {
   }));
 }
 function avisoPlanoNovo() {
-  if (lerLS("mt-plano2-visto") || iso(new Date()) >= "2026-12-21") return null;
-  const fechar = () => { gravarLS("mt-plano2-visto", 1); renderAvisos(); };
+  if (lerLS("mt-plano3-visto") || iso(new Date()) >= "2026-12-21") return null;
+  const fechar = () => { gravarLS("mt-plano3-visto", 1); renderAvisos(); };
   const ver = el("details", { class: "ver-plano" }, el("summary", {}, "Ver o treino novo"), resumoPlano(PLANO_PADRAO));
+  const txt = "3 dias de academia com 5 exercícios cada (uns 45 minutos) e 2 dias de corrida com caminhada. Feito pra quem está começando: ganhar massa, definir e correr.";
   if (S.plano) return el("div", { class: "aviso col" },
-    el("span", {}, el("b", {}, "Tem treino novo no app. "), "Você usa um plano editado. Quer trocar pelo novo? Ele começa na segunda, 07/12, e os treinos que você já fez continuam valendo."),
+    el("span", {}, el("b", {}, "Tem treino novo no app. "), txt + " Você usa um plano editado: quer trocar pelo novo? Ele começa na segunda, 07/12, e os treinos que você já fez continuam valendo."),
     ver, el("div", { class: "linha" },
       el("button", { class: "btn", type: "button", onclick: () => { trocarPlano(null); salvar(); fechar(); renderVista(); avisar("Plano novo a partir de segunda."); } }, "Usar o novo"),
       el("button", { class: "btn sec", type: "button", onclick: fechar }, "Manter o meu")));
   return el("div", { class: "aviso col" },
-    el("span", {}, el("b", {}, (iso(new Date()) < PLANO_NOVO_DESDE ? "Treino novo a partir de segunda, 07/12. " : "Treino novo valendo. ")),
-      "Mais séries nos exercícios pesados, mesa flexora, rosca martelo e tríceps testa, e corrida com tiros na quinta. Feito pra ganhar massa e definir correndo junto."),
+    el("span", {}, el("b", {}, (iso(new Date()) < PLANO_NOVO_DESDE ? "Treino novo a partir de segunda, 07/12. " : "Treino novo valendo. ")), txt),
     ver, el("div", { class: "linha" }, el("button", { class: "btn sec", type: "button", onclick: fechar }, "Entendi")));
 }
 function tituloDia(p, cor) {

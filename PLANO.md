@@ -49,15 +49,32 @@ Legenda: **[feito]** já está no app (v6). **[depois]** fica pra próxima rodad
 17. **Exportar planilha (CSV)** com todo o histórico [depois].
 18. **Modo escuro** [depois].
 
-## Treino v2 (a partir de 07/12/2026)
+## Treino pra quem está começando (a partir de 07/12/2026)
 
-Objetivo da dupla: academia e corrida, ganhar massa e definição. O que a pesquisa diz e o que mudou:
+Objetivo da dupla: academia e corrida, ganhar massa e definição. Os dois acabaram de começar na academia. Uma primeira versão (v2, com 7 exercícios por treino) ficou grande demais pra iniciante e foi trocada antes de começar a valer.
 
-- **Correr não atrapalha o ganho de massa.** Uma meta-análise com 43 estudos não achou perda de hipertrofia nem de força máxima ao juntar corrida e musculação; o que pode cair um pouco é a força explosiva, mais quando os dois são no mesmo treino ([Schumann et al., Sports Medicine 2022](https://pubmed.ncbi.nlm.nih.gov/34757594/)). Por isso a corrida continua em dias separados, na maior parte leve, com um dia de tiros curtos na quinta.
-- **Volume por músculo.** Mais séries por semana dão mais músculo, até certo ponto; uns 10 séries semanais por músculo é uma referência comum ([Schoenfeld, Ogborn e Krieger 2017](https://researchgate.net/profile/Brad-Schoenfeld/publication/305455324_Dose-response_relationship_between_weekly_resistance_training_volume_and_increases_in_muscle_mass_A_systematic_review_and_meta-analysis/links/59dc0269458515e9ab4527d6/Dose-response-relationship-between-weekly-resistance-training-volume-and-increases-in-muscle-mass-A-systematic-review-and-meta-analysis.pdf)). O plano antigo tinha só 3 séries de posterior de coxa e 2 de bíceps por semana; o novo tem mesa flexora, rosca martelo e tríceps testa, e 4 séries no agachamento, supino e barra.
-- **Frequência.** Treinar cada músculo 2 vezes por semana é pelo menos tão bom quanto 1 ([Schoenfeld et al. 2016](https://pubmed.ncbi.nlm.nih.gov/27102172/)). Os treinos A, B e C continuam de corpo inteiro, então cada músculo trabalha 2 a 3 vezes.
-- **Proteína.** O ganho de massa com proteína para de crescer por volta de 1,6 g por kg por dia ([Morton et al. 2018](https://pubmed.ncbi.nlm.nih.gov/28698222/)). A meta do app (2 g/kg) fica acima disso, com folga.
-- **Definição** vem de ganhar peso devagar (0,5 a 1 kg por mês) e não deixar a barriga crescer. As dicas da aba Corpo explicam o que fazer se o peso subir rápido ou cair.
+**O que a pesquisa diz:**
+
+- **Dias.** Pra iniciante, 2 a 3 treinos de corpo inteiro por semana ([ACSM 2009](https://pubmed.ncbi.nlm.nih.gov/19204579/), [texto completo](https://sfu.ca/~ryand/kin343/ACSMresistance.pdf)). A posição nova do ACSM, de 2026, revisou 137 estudos e diz que adaptar o treino pra pessoa conseguir manter importa mais do que os números exatos ([ACSM 2026](https://acsm.org/science-spotlight-acsm-releases-new-position-stand-on-resistance-training/), [resumo](https://www.moveyourbonespt.com/blog/2026-acsm-resistance-training-guidelines)).
+- **Repetições e esforço.** 8 a 12 repetições pra iniciante (ACSM 2009). Não precisa ir até a falha: parar 2 ou 3 repetições antes já dá estímulo (ACSM 2026).
+- **Séries.** No começo, 1 série dá quase o mesmo resultado que 3 ([Cannon e Marino 2010](https://pubmed.ncbi.nlm.nih.gov/17313291/), [Radaelli et al. 2015](https://pubmed.ncbi.nlm.nih.gov/25546444/)); com os meses, mais séries passam a render mais ([Krieger 2010](https://pubmed.ncbi.nlm.nih.gov/20300012/)). Por isso: 2 a 3 séries por exercício, uns 13 séries por treino.
+- **Programas famosos de iniciante** (r/Fitness Basic Beginner Routine, GZCLP, StrongLifts) têm o mesmo formato: 3 dias por semana, corpo inteiro, poucos exercícios básicos e carga subindo aos poucos ([r/Fitness](https://thefitness.wiki/routines/r-fitness-basic-beginner-routine/), [GZCLP](https://www.boostcamp.app/coaches/cody-lefever/gzcl-program-gzclp), [Jefit](https://www.jefit.com/blog/best-reddit-workout-programs)).
+- **Corrida.** Juntar corrida e musculação não tira ganho de massa ([Schumann et al. 2022](https://pubmed.ncbi.nlm.nih.gov/34757594/)). Pra começar a correr, o padrão é alternar corrida e caminhada e ir aumentando, como no Couch to 5K do NHS (1 min correndo e 1 min e meio andando na primeira semana) ([NHS](https://www.nhs.uk/better-health/get-active/get-running-with-couch-to-5k/couch-to-5k-running-plan)).
+- **Proteína.** Acima de ~1,6 g por kg por dia o ganho de massa para de crescer ([Morton et al. 2018](https://pubmed.ncbi.nlm.nih.gov/28698222/)); a meta do app (2 g/kg) cobre isso.
+
+**A semana (5 dias, 2 de descanso):**
+
+| Dia | Treino |
+|---|---|
+| Segunda, Treino A | Agachamento 3×8–12, Supino reto 3×8–12, Puxada (ou barra fixa) 3×8–12, Mesa flexora 2×10–15, Prancha 2×20–40 s |
+| Terça | Corrida e caminhada, 25 a 30 min |
+| Quarta, Treino B | Leg press 3×10–12, Desenvolvimento com halteres 3×8–12, Remada baixa 3×10–12, Terra romeno 2×10–12, Abdominal 2×12–15 |
+| Quinta | Corrida e caminhada, 25 a 30 min |
+| Sexta, Treino C | Agachamento 3×8–12, Supino com halteres 3×8–12, Remada baixa 3×10–12, Rosca direta 2×10–12, Tríceps na corda 2×10–12 |
+| Sábado | Caminhada leve (opcional) |
+| Domingo | Descanso |
+
+Cada treino tem 5 exercícios e uns 45 minutos. Cada músculo grande trabalha 2 a 3 vezes na semana. Depois de uns 3 a 4 meses treinando direto, dá pra aumentar (mais uma série ou um exercício por treino).
 
 Os treinos que já foram feitos continuam valendo: o app guarda qual plano valia em cada dia.
 
