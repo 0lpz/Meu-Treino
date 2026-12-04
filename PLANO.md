@@ -49,6 +49,18 @@ Legenda: **[feito]** já está no app (v6). **[depois]** fica pra próxima rodad
 17. **Exportar planilha (CSV)** com todo o histórico [depois].
 18. **Modo escuro** [depois].
 
+## Treino v2 (a partir de 07/12/2026)
+
+Objetivo da dupla: academia e corrida, ganhar massa e definição. O que a pesquisa diz e o que mudou:
+
+- **Correr não atrapalha o ganho de massa.** Uma meta-análise com 43 estudos não achou perda de hipertrofia nem de força máxima ao juntar corrida e musculação; o que pode cair um pouco é a força explosiva, mais quando os dois são no mesmo treino ([Schumann et al., Sports Medicine 2022](https://pubmed.ncbi.nlm.nih.gov/34757594/)). Por isso a corrida continua em dias separados, na maior parte leve, com um dia de tiros curtos na quinta.
+- **Volume por músculo.** Mais séries por semana dão mais músculo, até certo ponto; uns 10 séries semanais por músculo é uma referência comum ([Schoenfeld, Ogborn e Krieger 2017](https://researchgate.net/profile/Brad-Schoenfeld/publication/305455324_Dose-response_relationship_between_weekly_resistance_training_volume_and_increases_in_muscle_mass_A_systematic_review_and_meta-analysis/links/59dc0269458515e9ab4527d6/Dose-response-relationship-between-weekly-resistance-training-volume-and-increases-in-muscle-mass-A-systematic-review-and-meta-analysis.pdf)). O plano antigo tinha só 3 séries de posterior de coxa e 2 de bíceps por semana; o novo tem mesa flexora, rosca martelo e tríceps testa, e 4 séries no agachamento, supino e barra.
+- **Frequência.** Treinar cada músculo 2 vezes por semana é pelo menos tão bom quanto 1 ([Schoenfeld et al. 2016](https://pubmed.ncbi.nlm.nih.gov/27102172/)). Os treinos A, B e C continuam de corpo inteiro, então cada músculo trabalha 2 a 3 vezes.
+- **Proteína.** O ganho de massa com proteína para de crescer por volta de 1,6 g por kg por dia ([Morton et al. 2018](https://pubmed.ncbi.nlm.nih.gov/28698222/)). A meta do app (2 g/kg) fica acima disso, com folga.
+- **Definição** vem de ganhar peso devagar (0,5 a 1 kg por mês) e não deixar a barriga crescer. As dicas da aba Corpo explicam o que fazer se o peso subir rápido ou cair.
+
+Os treinos que já foram feitos continuam valendo: o app guarda qual plano valia em cada dia.
+
 ## Fora do plano (de propósito)
 
 - Gerar treino com IA: vocês já têm um plano combinado, e trocar o treino toda hora atrapalha a progressão.

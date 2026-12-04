@@ -267,6 +267,10 @@ details summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
 .pesos button { border: 0; background: none; width: 40px; height: 40px; font-size: 20px; color: var(--mute); }
 .prog { height: 12px; border-radius: 6px; background: var(--bg); margin-top: 12px; overflow: hidden; }
 .prog i { display: block; height: 100%; background: var(--run); border-radius: 6px; transition: width .3s; }
+.aviso.col { flex-direction: column; align-items: stretch; }
+.ver-plano summary { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; padding: 6px 0; cursor: pointer; }
+.resumo-plano { list-style: none; padding: 0; margin-top: 6px; font-size: 14px; line-height: 1.45; }
+.resumo-plano li { padding: 6px 0; border-top: 1px solid rgba(18,24,38,.12); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .chip { border: 1.5px solid var(--line); background: var(--sup); border-radius: 999px; padding: 8px 14px; font-size: 15px; }
 .chip em { font-style: normal; font-weight: 700; font-stretch: 75%; margin-left: 8px; color: var(--run); }
@@ -537,7 +541,55 @@ body.timer-on .toast { bottom: calc(var(--base) + 190px); }
    PLANO PADRÃO (o plano combinado). Dá pra mudar pelo app em
    Ajustes > Meu plano; aqui fica o original pra quem quiser voltar.
    =========================================================== */
+/* plano da dupla (v2, a partir de 07/12/2026). Objetivo: ganhar massa, ficar mais definido e correr.
+   Cada músculo trabalha 2 a 3 vezes por semana, com uns 10 séries semanais nos grupos grandes.
+   Faixa de repetições: quando fechar todas as séries no topo da faixa, sobe a carga (o app sugere). */
+const AQUEC = "5 min de bike ou caminhada + a rampa de aquecimento que o app mostra no primeiro exercício.";
 const PLANO_PADRAO = {
+  segunda: { tipo: "academia", titulo: "Treino A", foco: "Força: pernas, peito e costas",
+    aquecimento: AQUEC,
+    exercicios: [
+      { nome: "Agachamento", series: 4, reps: "6–8", descanso: "2 min" },
+      { nome: "Supino reto", series: 4, reps: "6–8", descanso: "2 min" },
+      { nome: "Remada curvada", series: 3, reps: "8–10", descanso: "90 s" },
+      { nome: "Desenvolvimento", series: 3, reps: "8–10", descanso: "90 s" },
+      { nome: "Mesa flexora", series: 3, reps: "10–12", descanso: "60 s" },
+      { nome: "Rosca direta", series: 3, reps: "10–12", descanso: "60 s" },
+      { nome: "Prancha", series: 3, reps: "30–45 s", descanso: "45 s" } ] },
+  terca: { tipo: "corrida", titulo: "Corrida leve", foco: "25 a 35 minutos, ritmo de conversa",
+    passos: [ "5 minutos de caminhada pra aquecer.", "Corra num ritmo em que dá pra conversar. Se não dá pra falar, diminua.",
+      "Comece com 20 a 25 minutos e suba 5 minutos por semana, até 35.", "5 minutos de caminhada no final." ] },
+  quarta: { tipo: "academia", titulo: "Treino B", foco: "Costas, posterior, ombros e braço",
+    aquecimento: AQUEC,
+    exercicios: [
+      { nome: "Levantamento terra romeno", series: 3, reps: "8–10", descanso: "2 min" },
+      { nome: "Barra fixa (ou puxada)", series: 4, reps: "6–10", descanso: "90 s" },
+      { nome: "Supino inclinado", series: 3, reps: "8–10", descanso: "90 s" },
+      { nome: "Afundo", series: 3, reps: "10 por perna", descanso: "60 s" },
+      { nome: "Elevação lateral", series: 3, reps: "12–15", descanso: "45 s" },
+      { nome: "Rosca martelo", series: 3, reps: "10–12", descanso: "60 s" },
+      { nome: "Tríceps na corda", series: 3, reps: "10–12", descanso: "60 s" } ] },
+  quinta: { tipo: "corrida", titulo: "Corrida com tiros", foco: "25 minutos, alternando forte e leve",
+    passos: [ "5 minutos de trote bem leve.", "6 tiros de 1 minuto forte (dá pra falar só uma palavra) com 2 minutos caminhando entre eles.",
+      "Quando ficar fácil, faça 8 tiros.", "5 minutos de trote leve pra soltar.", "Pernas muito doloridas da quarta? Troque por 25 minutos de corrida leve." ] },
+  sexta: { tipo: "academia", titulo: "Treino C", foco: "Volume: halteres e máquinas",
+    aquecimento: AQUEC,
+    exercicios: [
+      { nome: "Leg press", series: 3, reps: "10–12", descanso: "90 s" },
+      { nome: "Supino com halteres", series: 3, reps: "8–12", descanso: "90 s" },
+      { nome: "Remada baixa", series: 3, reps: "10–12", descanso: "90 s" },
+      { nome: "Desenvolvimento com halteres", series: 3, reps: "8–12", descanso: "60 s" },
+      { nome: "Tríceps testa", series: 3, reps: "10–12", descanso: "60 s" },
+      { nome: "Panturrilha em pé", series: 3, reps: "12–15", descanso: "45 s" },
+      { nome: "Abdominal", series: 3, reps: "12–15", descanso: "45 s" } ] },
+  sabado: { tipo: "corrida", titulo: "Corrida longa (opcional)", foco: "30 a 45 minutos bem leve, ou descanso", opcional: true,
+    passos: [ "Só corra se o corpo estiver bem.", "Ritmo bem leve, mais devagar que na terça.", "Se o peso estiver caindo, pule esta corrida e coma mais." ] },
+  domingo: { tipo: "descanso", titulo: "Descanso total", foco: "O músculo cresce hoje",
+    passos: [ "Durma 7 a 9 horas.", "Coma bem: chegue na meta de proteína.", "Beba bastante água." ] }
+};
+/* o plano da v1 continua valendo pros dias antes da troca, pra não desmarcar treinos já pagos */
+const PLANO_NOVO_DESDE = "2026-12-07";
+const PLANO_V1 = {
   segunda: { tipo: "academia", titulo: "Treino A", foco: "Pernas, peito e costas",
     aquecimento: "5 min de bike ou caminhada + 1 série leve do primeiro exercício.",
     exercicios: [
@@ -575,11 +627,13 @@ const PLANO_PADRAO = {
     passos: [ "Durma bem.", "Coma bem: chegue na meta de proteína.", "Beba bastante água." ] }
 };
 const DICAS = [
-  "Coma um pouco mais do que gasta. Sem comida sobrando o corpo não constrói músculo, mesmo treinando certo.",
-  "Proteína em todas as refeições: ovo, frango, carne, leite, feijão com arroz. Meta: 2 g por kg de peso.",
+  "Massa e definição juntos: coma só um pouco mais do que gasta. O alvo é ganhar uns 0,5 a 1 kg por mês na balança.",
+  "Ganhou mais de 1,5 kg num mês e a barriga cresceu? Tire um pouco de carboidrato. Perdeu peso? Coma mais e pule a corrida de sábado.",
+  "Proteína em todas as refeições: ovo, frango, carne, leite, feijão com arroz. Meta do app: 2 g por kg de peso.",
   "Lanches que ajudam: pasta de amendoim, banana com aveia, leite, arroz, ovos.",
-  "Fez todas as séries com folga? Suba um pouco a carga no próximo treino.",
-  "Se o peso cair, corra menos e coma mais. O app avisa quando isso acontecer.",
+  "Treine perto do limite: as últimas repetições de cada série têm que ser difíceis, sobrando só 1 ou 2.",
+  "Corrida não atrapalha o ganho de massa se for na maior parte leve e com comida suficiente.",
+  "Dormir 7 a 9 horas faz tanta diferença quanto o treino.",
   "Dor muscular forte: não treine de novo esse grupo antes de passar."
 ];
 /* proteína por porção, aproximada (Tabela TACO e rótulos comuns). [nome, gramas, porção] */
@@ -619,7 +673,8 @@ const FOTOS = {
   "Levantamento terra romeno": "Romanian_Deadlift", "Barra fixa (ou puxada)": "Pullups", "Supino inclinado": "Barbell_Incline_Bench_Press_-_Medium_Grip",
   "Afundo": "Dumbbell_Lunges", "Elevação lateral": "Side_Lateral_Raise", "Tríceps na corda": "Triceps_Pushdown_-_Rope_Attachment",
   "Leg press": "Leg_Press", "Supino com halteres": "Dumbbell_Bench_Press", "Remada baixa": "Seated_Cable_Rows",
-  "Desenvolvimento com halteres": "Dumbbell_Shoulder_Press", "Panturrilha em pé": "Standing_Calf_Raises", "Abdominal": "Crunches"
+  "Desenvolvimento com halteres": "Dumbbell_Shoulder_Press", "Panturrilha em pé": "Standing_Calf_Raises", "Abdominal": "Crunches",
+  "Mesa flexora": "Lying_Leg_Curls", "Rosca martelo": "Hammer_Curls", "Tríceps testa": "EZ-Bar_Skullcrusher"
 };
 const COMO = {
   "Agachamento": "Pés na largura dos ombros, desça como se fosse sentar, joelhos na direção dos pés e costas firmes.",
@@ -639,7 +694,10 @@ const COMO = {
   "Remada baixa": "Peito aberto, puxe o cabo até a barriga levando os cotovelos pra trás.",
   "Desenvolvimento com halteres": "Halteres na altura das orelhas, empurre pra cima sem bater um no outro.",
   "Panturrilha em pé": "Suba na ponta dos pés o mais alto que der, segure 1 segundo e desça alongando.",
-  "Abdominal": "Mãos do lado da cabeça sem puxar o pescoço, tire os ombros do chão contraindo a barriga."
+  "Abdominal": "Mãos do lado da cabeça sem puxar o pescoço, tire os ombros do chão contraindo a barriga.",
+  "Mesa flexora": "Quadril colado no banco, dobre os joelhos trazendo o rolo até o bumbum e desça devagar.",
+  "Rosca martelo": "Halteres com as palmas viradas uma pra outra, cotovelos parados do lado do corpo.",
+  "Tríceps testa": "Deitado, braços apontando pro teto; dobre só os cotovelos levando a barra até perto da testa e estique."
 };
 
 const ORDEM = ["segunda","terca","quarta","quinta","sexta","sabado","domingo"];
@@ -716,6 +774,7 @@ function normalizar(s) {
     prot: obj(s.prot), plano: planoValido(s.plano) ? s.plano : null, atualizado: +s.atualizado || 0,
     cutucou: typeof c.para === "string" ? { para: c.para, ts: +c.ts || 0 } : null,
     notas: obj(s.notas), reacoes: obj(s.reacoes), protN: obj(s.protN),
+    hist: Array.isArray(s.hist) ? s.hist.filter(h => h && typeof h.ate === "string" && (h.plano === null || planoValido(h.plano))).slice(-8) : [],
     alimentos: Array.isArray(s.alimentos) ? s.alimentos.filter(a => a && typeof a.n === "string" && a.g > 0).slice(0, 40) : [] };
 }
 function planoValido(p) {
@@ -755,6 +814,19 @@ function carregarEstado(id) {
 }
 let S = eu ? carregarEstado(eu) : normalizar({});
 const planoDe = st => (st && st.plano) || PLANO_PADRAO;
+/* plano que valia num dia: troca de plano não muda os treinos que já passaram */
+function planoNoDia(st, k) {
+  st = st || S;
+  for (const h of (Array.isArray(st.hist) ? st.hist : [])) if (k < h.ate) return h.plano || (h.ate <= PLANO_NOVO_DESDE ? PLANO_V1 : PLANO_PADRAO);
+  if (!st.plano && k < PLANO_NOVO_DESDE) return PLANO_V1;
+  return planoDe(st);
+}
+/* guarda o plano de antes quando o plano muda hoje */
+function trocarPlano(novo) {
+  const hoje = iso(new Date()), antes = S.plano || (hoje <= PLANO_NOVO_DESDE ? PLANO_V1 : PLANO_PADRAO);
+  S.hist = (Array.isArray(S.hist) ? S.hist : []).filter(h => h.ate < hoje).concat({ ate: hoje, plano: antes }).slice(-8);
+  S.plano = novo;
+}
 const plano = () => planoDe(S);
 let lembT = 0;
 function salvar() { S.atualizado = Date.now(); if (eu) gravarLS(chaveDe(eu), S); agendarBanco(); if (Avisos) { clearTimeout(lembT); lembT = setTimeout(agendarLembretes, 3000); } }
@@ -772,7 +844,7 @@ const estiloCor = c => c ? "--cor:var(--" + c + ");--sobre:" + SOBRE[c] : null;
 /* estado de um dia (por data), de qualquer pessoa */
 function estadoDia(k, st) {
   st = st || S;
-  const i = idxDe(deIso(k)), d = ORDEM[i], p = planoDe(st)[d], f = st.feitos[k] || {};
+  const i = idxDe(deIso(k)), d = ORDEM[i], p = planoNoDia(st, k)[d], f = st.feitos[k] || {};
   let feito = false;
   if (p.tipo === "academia") feito = p.exercicios.length > 0 && p.exercicios.every(e => (f[e.nome] || 0) >= e.series);
   else if (p.tipo === "corrida") feito = !!f._feito;
@@ -898,7 +970,7 @@ function soltarTela() {
 /* ---------- TREINO (hoje) ---------- */
 function renderHoje() {
   hojeK = iso(new Date());
-  const k = kSel(), d = ORDEM[sel], p = plano()[d], ehHoje = k === hojeK;
+  const k = kSel(), d = ORDEM[sel], p = planoNoDia(S, k)[d], ehHoje = k === hojeK;
   const data = deIso(k);
   $("diaNome").textContent = NOME[d];
   $("dataTxt").textContent = data.toLocaleDateString("pt-BR", { day: "numeric", month: "long" }) + (ehHoje ? ", hoje" : "");
@@ -907,7 +979,7 @@ function renderHoje() {
   $("semTxt").textContent = (semOff === 0 ? "Esta semana" : semOff === -1 ? "Semana passada" : "Semana de " + dm(iso(seg))) + ", " + dm(iso(seg)) + " a " + dm(iso(dom));
   $("semProx").disabled = semOff >= 0;
   renderStrip(); renderAvisos();
-  const box = $("ficha"), cor = coresDoPlano(plano())[d];
+  const box = $("ficha"), cor = coresDoPlano(planoNoDia(S, k))[d];
   if (p.tipo === "academia") box.replaceChildren(fichaAcademia(p, k, cor));
   else if (p.tipo === "corrida") box.replaceChildren(fichaCorrida(p, k, cor));
   else box.replaceChildren(fichaDescanso(p, k));
@@ -928,17 +1000,40 @@ function quedaDePeso() {
 }
 function renderAvisos() {
   const box = $("avisos"); box.replaceChildren();
-  const q = quedaDePeso(), p = plano()[ORDEM[sel]];
+  const q = quedaDePeso(), p = planoNoDia(S, kSel())[ORDEM[sel]];
   if (novaVersao) box.append(el("div", { class: "aviso" },
     el("span", {}, el("b", {}, "Tem versão nova do app. "), "Baixe e instale por cima: seus dados continuam."),
     el("a", { class: "btn", href: APK, target: "_blank", rel: "noopener" }, "Baixar")));
   if (q && p.tipo === "corrida") box.append(el("div", { class: "aviso" },
     el("span", {}, el("b", {}, "Seu peso caiu " + fkg(q) + " kg. "), "Pela regra combinada: hoje corra menos (ou troque por descanso) e coma mais.")));
+  const pn = avisoPlanoNovo(); if (pn) box.append(pn);
   box.append(...avisosDupla());
   const c = cutucadaNova();
   if (c) box.append(el("div", { class: "aviso" },
     el("span", {}, el("b", {}, c.nome + " te cutucou"), " às " + hm(c.ts) + ". Bora treinar?"),
     el("button", { class: "btn", onclick: () => { gravarLS("mt-cut-visto", c.ts); renderAvisos(); } }, "Já vou")));
+}
+/* aviso do plano v2 (some depois de visto ou duas semanas depois da troca) */
+function resumoPlano(pl) {
+  return el("ul", { class: "resumo-plano" }, ORDEM.map(d => {
+    const p = pl[d];
+    return el("li", {}, el("b", {}, NOME[d] + ", " + p.titulo + "."), " ",
+      p.exercicios ? p.exercicios.map(e => e.nome + " " + e.series + "×" + e.reps).join(", ") + "." : p.foco + ".");
+  }));
+}
+function avisoPlanoNovo() {
+  if (lerLS("mt-plano2-visto") || iso(new Date()) >= "2026-12-21") return null;
+  const fechar = () => { gravarLS("mt-plano2-visto", 1); renderAvisos(); };
+  const ver = el("details", { class: "ver-plano" }, el("summary", {}, "Ver o treino novo"), resumoPlano(PLANO_PADRAO));
+  if (S.plano) return el("div", { class: "aviso col" },
+    el("span", {}, el("b", {}, "Tem treino novo no app. "), "Você usa um plano editado. Quer trocar pelo novo? Ele começa na segunda, 07/12, e os treinos que você já fez continuam valendo."),
+    ver, el("div", { class: "linha" },
+      el("button", { class: "btn", type: "button", onclick: () => { trocarPlano(null); salvar(); fechar(); renderVista(); avisar("Plano novo a partir de segunda."); } }, "Usar o novo"),
+      el("button", { class: "btn sec", type: "button", onclick: fechar }, "Manter o meu")));
+  return el("div", { class: "aviso col" },
+    el("span", {}, el("b", {}, (iso(new Date()) < PLANO_NOVO_DESDE ? "Treino novo a partir de segunda, 07/12. " : "Treino novo valendo. ")),
+      "Mais séries nos exercícios pesados, mesa flexora, rosca martelo e tríceps testa, e corrida com tiros na quinta. Feito pra ganhar massa e definir correndo junto."),
+    ver, el("div", { class: "linha" }, el("button", { class: "btn sec", type: "button", onclick: fechar }, "Entendi")));
 }
 function tituloDia(p, cor) {
   return el("div", { class: "titulo-dia", style: estiloCor(cor) }, el("span", { class: "pl " + p.tipo, "aria-hidden": "true" }), el("h2", {}, p.titulo));
@@ -1299,7 +1394,7 @@ const repsDe = e => { const r = parseInt(e && e.reps, 10); return r > 0 && r < 5
 function volumeSemana(seg, st) {
   let v = 0;
   for (let i = 0; i < 7; i++) {
-    const k = iso(somaDias(seg, i)), p = planoDe(st)[ORDEM[i]], f = st.feitos[k];
+    const k = iso(somaDias(seg, i)), p = planoNoDia(st, k)[ORDEM[i]], f = st.feitos[k];
     if (!f || p.tipo !== "academia") continue;
     p.exercicios.forEach(e => {
       const n = Math.min(+f[e.nome] || 0, e.series), h = (st.cargas[e.nome] || []).filter(x => x.d <= k), kg = h.length ? h[h.length - 1].kg : 0;
@@ -1773,13 +1868,13 @@ function salvarPlano() {
     if (e._orig && e._orig !== e.nome && S.cargas[e._orig] && !S.cargas[e.nome]) { S.cargas[e.nome] = S.cargas[e._orig]; delete S.cargas[e._orig]; }
     delete e._orig;
   }));
-  S.plano = rasc; rasc = null; salvar(); avisar("Plano salvo."); renderEditor();
+  trocarPlano(rasc); rasc = null; salvar(); avisar("Plano salvo. Vale a partir de hoje."); renderEditor();
 }
 let voltarArmado = 0;
 function voltarOriginal(ev) {
   const b = ev.currentTarget;
   if (!voltarArmado) { b.textContent = "Toque de novo pra confirmar"; voltarArmado = setTimeout(() => { voltarArmado = 0; b.textContent = "Voltar ao original"; }, 4000); return; }
-  clearTimeout(voltarArmado); voltarArmado = 0; S.plano = null; salvar(); avisar("Plano original de volta."); renderEditor();
+  clearTimeout(voltarArmado); voltarArmado = 0; trocarPlano(null); salvar(); avisar("Plano original de volta."); renderEditor();
 }
 
 /* ---------- BANCO (Supabase) e DUPLA ---------- */
