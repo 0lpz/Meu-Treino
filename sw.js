@@ -2,7 +2,7 @@
    - A página e os ícones: busca na rede primeiro e guarda; sem rede, usa a cópia guardada.
    - Fotos dos exercícios: usa a cópia guardada e atualiza por trás.
    - O banco (Supabase) nunca passa por aqui: os dados são do app, não do cache. */
-const CACHE = "meu-treino-v11";
+const CACHE = "meu-treino-v12";
 const BASE = ["./", "index.html", "manifest.webmanifest", "fonts/archivo.woff2", "img/icone.svg", "img/icone-192.png", "img/icone-180.png"];
 
 self.addEventListener("install", e => {

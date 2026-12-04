@@ -136,6 +136,21 @@ if (btTroca) {
   ok((await page.textContent("#ficha h2")) === antes, "desfazer a troca volta o treino de hoje");
 }
 
+// 10b. pular o treino de um dia (quarta) e desfazer
+await page.goto(BASE + "#hoje"); await page.waitForTimeout(300);
+await page.click(".dia-b >> nth=2"); await page.waitForTimeout(200);
+await page.click("text=/^Pular (o treino de hoje|este treino)$/");
+await page.click(".card.pular .chip >> text=Sem tempo");
+await page.click("text=Pular mesmo"); await page.waitForTimeout(200);
+ok(/Pulado/.test(await page.textContent("#ficha")) && /Sem tempo/.test(await page.textContent("#ficha")), "pular o treino mostra Pulado com o motivo");
+ok(await page.$$eval(".dia-b", bs => !!bs[2].querySelector(".anilha.folga")), "o dia pulado fica riscado na barra");
+await page.click("text=Desfazer: vou treinar"); await page.waitForTimeout(200);
+ok(await page.isVisible("text=/^Pular (o treino de hoje|este treino)$/"), "desfazer o pulo volta o treino");
+
+// 10c. a aba Dupla avisa se o parceiro está com o app antigo (os dados do Caio aqui não têm "troca")
+await page.goto(BASE + "#dupla"); await page.waitForTimeout(400);
+ok(/Caio ainda está com o app antigo/.test(await page.textContent("#v-dupla")), "avisa que o Caio precisa atualizar o app");
+
 // 11. cintura no Corpo
 await page.goto(BASE + "#corpo"); await page.waitForTimeout(300);
 await page.fill("#cintIn", "84"); await page.click("#cintBtn"); await page.waitForTimeout(200);

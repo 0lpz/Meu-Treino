@@ -319,6 +319,8 @@ details summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
 .aviso.col { flex-direction: column; align-items: stretch; }
 .troca { margin-top: 4px; }
 .troca-lista { margin-top: 4px; }
+.card.pular { margin-top: 10px; }
+.card.pular .chip[aria-pressed="true"] { background: var(--ink); color: var(--inv); border-color: var(--ink); }
 .subst { margin: 6px 0 6px 18px; font-size: 15px; line-height: 1.5; }
 a.comobtn { color: inherit; }
 .ver-plano summary { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; padding: 6px 0; cursor: pointer; }
@@ -999,7 +1001,7 @@ function barra(seg, st, modo) {
     const estado = x.feito ? " feito" : x.folga ? " folga" : (x.conta && x.k < hoje) ? " perdeu" : "";
     const placa = x.p.tipo === "descanso" ? el("span", { class: "sem" })
       : el("span", { class: "anilha " + x.p.tipo + (x.p.opcional && !x.feito ? " opc" : "") + estado });
-    const desc = NOME[d] + ", " + x.p.titulo + (x.feito ? ", pago" : x.folga ? ", folga" : estado ? ", ficou pra trás" : "") + (x.k === hoje ? ", hoje" : "");
+    const desc = NOME[d] + ", " + x.p.titulo + (x.feito ? ", pago" : x.folga ? ", pulado" : estado ? ", ficou pra trás" : "") + (x.k === hoje ? ", hoje" : "");
     const attrs = { class: "dia-b" + (x.k === hoje ? " hoje" : ""), style: estiloCor(coresDoPlano(planoNoDia(st, x.k))[x.dp]) };
     if (interativo) Object.assign(attrs, { type: "button", role: "tab", "aria-selected": String(i === sel), "aria-label": desc, onclick: () => { sel = i; renderHoje(); } });
     filhos.push(el(interativo ? "button" : "span", attrs, el("span", { class: "slot" }, placa), el("span", { class: "le", "aria-hidden": "true" }, SIGLA[i])));
@@ -1106,10 +1108,13 @@ function renderHoje() {
   $("semProx").disabled = semOff >= 0;
   renderStrip(); renderAvisos();
   const box = $("ficha"), cor = coresDoPlano(planoNoDia(S, k))[d];
-  if (p.tipo === "academia") box.replaceChildren(fichaAcademia(p, k, cor));
+  const est = estadoDia(k), treino = p.tipo === "academia" || p.tipo === "corrida";
+  if (treino && est.folga) box.replaceChildren(fichaPulada(p, k, cor));
+  else if (p.tipo === "academia") box.replaceChildren(fichaAcademia(p, k, cor));
   else if (p.tipo === "corrida") box.replaceChildren(fichaCorrida(p, k, cor));
   else box.replaceChildren(fichaDescanso(p, k));
-  const tb = trocaBox(k); if (tb) box.append(tb);
+  if (treino && !est.folga) { const tb = trocaBox(k); if (tb) box.append(tb); }
+  if (treino && !est.feito && !est.folga) box.append(pularBox(p, k));
 }
 function renderStrip(carregar) {
   const seg = segAtual(), st = statsSemana(seg);
@@ -1167,7 +1172,7 @@ function avisoPlanoNovo() {
 /* nível 2: depois de 8 semanas no plano básico com pelo menos 6 fechadas */
 function semanasFechadas(n) {
   let c = 0; const seg0 = segundaDe(new Date());
-  for (let w = 1; w <= n; w++) { const st = statsSemana(somaDias(seg0, -7 * w)); if (st.total && st.feitos >= st.total) c++; }
+  for (let w = 1; w <= n; w++) { const st = statsSemana(somaDias(seg0, -7 * w)); if (st.total && st.feitos >= st.total && st.dias.filter(x => x.folga).length <= 1) c++; }
   return c;
 }
 function avisoNivel2() {
@@ -1438,19 +1443,14 @@ function fichaCorrida(p, k, cor) {
   }
   min.addEventListener("input", gravarCampos); km.addEventListener("input", gravarCampos);
   const btn = el("button", { class: "btn cor cheio" });
-  const folga = el("button", { class: "link" });
   const pago = el("div", { class: "pago", hidden: true, role: "status" });
   function pintar(bater) {
     const d = S.feitos[k] || {};
     btn.textContent = d._feito ? "Feita. Toque pra desfazer" : "Marcar corrida como feita";
     btn.className = d._feito ? "btn sec cheio" : "btn cor cheio";
-    folga.hidden = !!d._feito;
-    folga.textContent = d._folga ? "Desfazer a folga" : "Tô muito dolorido: hoje é folga";
-    pago.hidden = !d._feito && !d._folga;
-    pago.classList.toggle("folga", !d._feito && !!d._folga);
-    pago.replaceChildren(el("strong", {}, d._feito ? "Tá pago!" : "Folga"),
-      el("span", {}, d._feito ? "Corrida feita" + (d._fim ? " às " + hm(d._fim) : "") + (d._min ? ", " + d._min + " min" : "") + (d._km ? ", " + fkg(d._km) + " km" : "") + "."
-        : "Descanso também faz crescer. Não conta contra a semana."));
+    pago.hidden = !d._feito;
+    pago.replaceChildren(el("strong", {}, "Tá pago!"),
+      el("span", {}, "Corrida feita" + (d._fim ? " às " + hm(d._fim) : "") + (d._min ? ", " + d._min + " min" : "") + (d._km ? ", " + fkg(d._km) + " km" : "") + "."));
     if (bater && !pago.hidden) { pago.classList.remove("bate"); void pago.offsetWidth; pago.classList.add("bate"); }
     renderStrip(bater && !!d._feito);
   }
@@ -1460,16 +1460,11 @@ function fichaCorrida(p, k, cor) {
     else { d._feito = true; delete d._folga; if (ehHoje) d._fim = Date.now(); tremer("sucesso"); }
     limparVazio(k); salvar(); pintar(!!d._feito);
   });
-  folga.addEventListener("click", () => {
-    const d = diaObj(k, true);
-    if (d._folga) delete d._folga; else d._folga = true;
-    limparVazio(k); salvar(); pintar(!!d._folga);
-  });
   const card = el("article", { class: "card", style: estiloCor(cor) },
     tituloDia(p, cor), el("p", { class: "foco" }, p.foco + (p.opcional ? ". Não conta na meta da semana." : "")),
     el("ol", { class: "passos" }, p.passos.map(t => el("li", {}, t))),
     el("div", { class: "campos" }, el("label", { class: "campo" }, "Minutos", min), el("label", { class: "campo" }, "Distância (km)", km)),
-    btn, folga, pago);
+    btn, pago);
   pintar(false);
   return card;
 }
@@ -1492,6 +1487,37 @@ function trocaBox(k) {
   abrir.addEventListener("click", () => { lista.hidden = !lista.hidden; });
   const desfazer = trocado ? el("button", { class: "link", type: "button", onclick: () => desfazerTroca(k) }, "Desfazer a troca (" + NOME[ORDEM[idxDe(deIso(k))]] + " volta ao normal)") : null;
   return el("div", { class: "troca" }, outros.length ? abrir : null, lista, desfazer);
+}
+/* pular o treino de um dia: fica riscado na barra e não conta contra a semana */
+const MOTIVOS = ["Dolorido", "Doente", "Sem tempo", "Viagem", "Outro"];
+function pularBox(p, k) {
+  const ehHoje = k === hojeK;
+  const abrir = el("button", { class: "link", type: "button" }, ehHoje ? "Pular o treino de hoje" : "Pular este treino");
+  const conf = el("div", { class: "card pular", hidden: true },
+    el("h3", {}, "Pular " + p.titulo + "?"),
+    el("p", { class: "mini" }, "O dia fica riscado na barra e não conta contra a semana. Se der, prefira trocar com outro dia: o treino não se perde."),
+    el("p", { class: "mini", style: "margin-top:10px" }, "Por quê? (opcional)"),
+    el("div", { class: "chips" }, MOTIVOS.map(m => el("button", { class: "chip", type: "button", "aria-pressed": "false",
+      onclick: ev => { conf.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", String(c === ev.currentTarget && c.getAttribute("aria-pressed") !== "true"))); } }, m))),
+    el("div", { class: "linha", style: "margin-top:14px" },
+      el("button", { class: "btn", type: "button", onclick: () => {
+        const m = conf.querySelector('.chip[aria-pressed="true"]');
+        const d = diaObj(k, true); d._folga = true; if (m) d._motivo = m.textContent; else delete d._motivo;
+        salvar(); tremer(); renderHoje(); avisar(p.titulo + " pulado. Amanhã tem mais.");
+      } }, "Pular mesmo"),
+      el("button", { class: "btn sec", type: "button", onclick: () => { conf.hidden = true; abrir.hidden = false; } }, "Cancelar")));
+  abrir.addEventListener("click", () => { conf.hidden = false; abrir.hidden = true; });
+  return el("div", { class: "troca" }, abrir, conf);
+}
+function fichaPulada(p, k, cor) {
+  const f = S.feitos[k] || {};
+  return el("article", { class: "card", style: estiloCor(cor) },
+    tituloDia(p, cor), el("p", { class: "foco" }, p.foco),
+    el("div", { class: "pago folga", role: "status" }, el("strong", {}, "Pulado"),
+      el("span", {}, (f._motivo ? f._motivo + ". " : "") + "Não conta contra a semana. Descanse e volte no próximo treino.")),
+    el("button", { class: "btn sec cheio", type: "button", style: "margin-top:14px", onclick: () => {
+      const d = diaObj(k, true); delete d._folga; delete d._motivo; limparVazio(k); salvar(); renderHoje();
+    } }, "Desfazer: vou treinar"));
 }
 function trocarDias(a, b) {
   const da = diaDoPlano(S, a), db = diaDoPlano(S, b);
@@ -2023,7 +2049,7 @@ function gerarCSV() {
     } else if (p.tipo === "corrida" && (f._feito || f._min || f._km)) {
       linhas.push([data, dia, p.titulo, "", "", "", "", f._min || "", dec(f._km || ""), "", "", ""]);
     }
-    if (folga) linhas.push([data, dia, "Folga", "", "", "", "", "", "", "", "", ""]);
+    if (folga) linhas.push([data, dia, "Pulou: " + p.titulo, "", "", "", f._motivo || "", "", "", "", "", ""]);
     const ps = S.peso.find(x => x.d === k), ci = S.cintura.find(x => x.d === k);
     const pr = Array.isArray(S.prot[k]) ? S.prot[k].reduce((a, b) => a + (+b || 0), 0) : 0;
     if (ps || ci || pr) linhas.push([data, dia, "Corpo", "", "", "", "", "", "", ps ? dec(ps.kg) : "", ci ? dec(ci.cm) : "", pr || ""]);
@@ -2292,7 +2318,7 @@ async function empurrar() {
   let ok = false;
   try {
     await api("treino?on_conflict=sala,pessoa", { method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
-      body: JSON.stringify({ sala: b.sala, pessoa: eu, dados: S, atualizado: new Date().toISOString() }) });
+      body: JSON.stringify({ sala: b.sala, pessoa: eu, dados: Object.assign({}, S, { app: VERSAO }), atualizado: new Date().toISOString() }) });
     ok = true; sync.ultima = Date.now();
     const i = sync.linhas.findIndex(l => l.pessoa === eu), linha = { pessoa: eu, dados: S };
     if (i >= 0) sync.linhas[i] = linha; else sync.linhas.push(linha);
@@ -2306,7 +2332,7 @@ setInterval(() => { if (!document.hidden && banco() && eu) puxar(); }, 45000);
 window.addEventListener("online", () => { if (banco() && eu) puxar(); });
 
 function parceiros() {
-  return sync.linhas.filter(l => l.pessoa !== eu).map(l => ({ id: l.pessoa, st: normalizar(l.dados) }));
+  return sync.linhas.filter(l => l.pessoa !== eu).map(l => ({ id: l.pessoa, st: normalizar(l.dados), app: String(obj(l.dados).app || ""), novo: "troca" in obj(l.dados) }));
 }
 function ultimoPonto(st) {
   const ks = Object.keys(st.feitos).filter(k => /^\d{4}-\d\d-\d\d$/.test(k)).sort().reverse();
@@ -2454,6 +2480,7 @@ function renderDupla() {
   const partes = [];
   if (sync.estado === "erro") partes.push(el("div", { class: "aviso" }, el("span", {}, el("b", {}, "Sem banco agora: "), sync.erro + " Mostrando o que já tinha chegado.")));
   const seg = segundaDe(new Date());
+  if (outros.length) partes.push(situacaoParceiro(outros[0]));
   if (outros.length) {
     const o = outros[0], a = statsSemana(seg).feitos, b = statsSemana(seg, o.st).feitos;
     partes.push(el("div", { class: "placar", role: "img", "aria-label": "Placar da semana: " + nomeDe(eu) + " " + a + ", " + nomeDe(o.id) + " " + b },
@@ -2470,6 +2497,25 @@ function renderDupla() {
     el("p", {}, "O parceiro ainda não apareceu no banco. Mande o convite (Ajustes, Copiar convite) e peça pra ele abrir o app uma vez.")));
   else { const cc = caraACara(outros[0]); if (cc) partes.push(cc); }
   box.replaceChildren(...partes);
+}
+
+/* o parceiro está com o treino novo? (o plano vem do app, então depende da versão dele) */
+function situacaoParceiro(o) {
+  const nome = nomeDe(o.id);
+  const mandar = el("button", { class: "btn", type: "button", onclick: async () => {
+    const txt = "Atualiza o Meu Treino: " + APK;
+    const Comp = plug("capacitorShare", "Share");
+    if (Comp) { Comp.share({ text: txt, dialogTitle: "Mandar o link" }).catch(() => {}); return; }
+    try { await navigator.clipboard.writeText(txt); avisar("Link copiado. Manda pro " + nome + "."); } catch (e) { avisar(APK); }
+  } }, "Mandar o link");
+  if (!o.novo) return el("div", { class: "aviso col" },
+    el("span", {}, el("b", {}, nome + " ainda está com o app antigo. "), "Por isso o treino novo não aparece pra ele. Mande o link pra ele baixar a versão nova."), mandar);
+  if (o.st.plano) return el("div", { class: "aviso col" },
+    el("span", {}, el("b", {}, nome + " usa um plano editado por ele. "), "O treino novo só entra quando ele tocar em \"Usar o novo\" no aviso do Treino, ou em Ajustes, Meu plano, Voltar ao original."));
+  const velho = VERSAO !== "dev" && o.app !== "dev" && (!o.app || +o.app < +VERSAO);
+  if (velho) return el("div", { class: "aviso col" },
+    el("span", {}, el("b", {}, nome + " já tem o treino novo, "), "mas está numa versão anterior do app" + (o.app ? " (" + o.app + ")" : "") + ". Mande o link pra ele ter as mesmas coisas que você."), mandar);
+  return el("p", { class: "mini", style: "margin-top:14px" }, nome + " está com o treino novo e o app em dia.");
 }
 
 /* ---------- navegação ---------- */

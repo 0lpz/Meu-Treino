@@ -95,6 +95,8 @@ WL e Caio acabaram de começar na academia. Objetivo: ganhar massa, definir e co
 - [feito] Resumo da semana: no domingo (e na segunda, se não viu) aparece no Treino, e fica sempre no topo do Histórico. Treinos, recordes, volume, corrida, proteína, peso e cintura, com um recado do personal.
 - [feito] Planilha do histórico (Ajustes): um arquivo CSV com todos os treinos, cargas, como foi cada exercício, corridas, peso, cintura e proteína. No app abre o compartilhar do Android; no site baixa direto.
 - [feito] Modo escuro (Ajustes > Aparência): automático, claro ou escuro.
+- [feito] Pular o treino do dia (com motivo opcional: dolorido, doente, sem tempo, viagem). O dia fica riscado e não conta contra a semana, mas semana com mais de um treino pulado não conta pro nível 2. Antes de pular, o app lembra que dá pra trocar de dia.
+- [feito] A aba Dupla mostra se o parceiro está com o app antigo (sem o treino novo), com plano editado por ele, ou em versão anterior, com botão pra mandar o link. O app agora manda a versão junto com os dados.
 
 ## Fora do plano (de propósito)
 
