@@ -15,8 +15,16 @@ const libs = [
   ["@capacitor/haptics/dist/plugin.js", "haptics.js"],
   ["@capacitor/local-notifications/dist/plugin.js", "local-notifications.js"],
   ["@capacitor-community/keep-awake/dist/plugin.js", "keep-awake.js"],
+  ["@capacitor/share/dist/plugin.js", "share.js"],
+  ["@capacitor/synapse/dist/synapse.js", "synapse.js"],
+  [null, "synapse-ponte.js"],
+  ["@capacitor/filesystem/dist/plugin.js", "filesystem.js"],
 ];
-for (const [de, para] of libs) copyFileSync("node_modules/" + de, "www/cap/" + para);
+for (const [de, para] of libs) {
+  if (de) copyFileSync("node_modules/" + de, "www/cap/" + para);
+  /* o plugin de arquivos espera um global "synapse"; a biblioteca cria "outsystemsSynapse" */
+  else writeFileSync("www/cap/" + para, "var synapse = window.outsystemsSynapse;\n");
+}
 
 let html = readFileSync("index.html", "utf8");
 const tags = libs.map(([, f]) => `<script src="cap/${f}"></script>`).join("\n");

@@ -4,6 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#E9ECEF">
+<script>
+/* tema antes de desenhar a tela, pra não piscar claro no modo escuro */
+window.aplicarTema = function () {
+  var t = "auto"; try { t = JSON.parse(localStorage.getItem("mt-tema")) || "auto"; } catch (e) {}
+  var escuro = t === "escuro" || (t === "auto" && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.dataset.tema = escuro ? "escuro" : "claro";
+  var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = escuro ? "#0E1218" : "#E9ECEF";
+  return escuro;
+};
+aplicarTema();
+</script>
 <title>Meu Treino</title>
 <meta name="description" content="O treino da dupla WL e Caio: a semana é uma barra, cada treino pago é uma anilha.">
 <link rel="manifest" href="manifest.webmanifest">
@@ -42,9 +53,35 @@
   --x: #3A4150;
   --cor: var(--ink);
   --sobre: #fff;
+  --inv: #fff;
+  --painel: #121826;
+  --aviso: #FDF0C4;
+  --aviso-bom: #D7F0E2;
+  --risco: rgba(18,24,38,.14);
+  --fio: rgba(18,24,38,.12);
+  --barra1: #B4BCC6; --barra2: #7F8996; --barra3: #59626F;
   --topo: max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px));
   --base: max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px));
   color-scheme: light;
+}
+/* modo escuro: mesmas cores de anilha, fundo de academia à noite */
+:root[data-tema="escuro"] {
+  --bg: #0E1218;
+  --sup: #1A2029;
+  --ink: #E8EBEF;
+  --mute: #9AA3B2;
+  --line: #2C3441;
+  --aco: #6B7685;
+  --x: #6B7587;
+  --sobre: #0E1218;
+  --inv: #0E1218;
+  --painel: #252D3A;
+  --aviso: #3A3216;
+  --aviso-bom: #173A28;
+  --risco: rgba(232,235,239,.16);
+  --fio: rgba(232,235,239,.12);
+  --barra1: #8D97A4; --barra2: #5E6876; --barra3: #4A5361;
+  color-scheme: dark;
 }
 * { box-sizing: border-box; margin: 0; }
 html { background: var(--bg); -webkit-text-size-adjust: 100%; }
@@ -66,7 +103,7 @@ button { cursor: pointer; }
 
 /* ---------- topo ---------- */
 .topo { display: flex; align-items: center; gap: 10px; min-height: 44px; }
-.eu { font-weight: 700; font-stretch: 80%; font-size: 15px; background: var(--ink); color: #fff; border-radius: 999px; padding: 3px 12px 4px; }
+.eu { font-weight: 700; font-stretch: 80%; font-size: 15px; background: var(--ink); color: var(--inv); border-radius: 999px; padding: 3px 12px 4px; }
 .sinc { margin-left: auto; font-size: 13px; color: var(--mute); display: flex; align-items: center; gap: 7px; }
 .sinc i { width: 8px; height: 8px; border-radius: 50%; background: var(--aco); flex: none; }
 .sinc.on i { background: var(--run); }
@@ -79,7 +116,7 @@ button { cursor: pointer; }
 h1.dia { font-size: clamp(68px, 23vw, 104px); font-weight: 800; font-stretch: 62%; line-height: .84; letter-spacing: -.012em; margin-top: 10px; }
 h1.tit { font-size: 48px; font-weight: 800; font-stretch: 62%; line-height: .9; margin: 10px 0 6px; }
 .data { color: var(--mute); font-size: 15px; margin-top: 8px; display: flex; gap: 10px; align-items: center; min-height: 32px; flex-wrap: wrap; }
-.pill { border: 0; background: var(--ink); color: #fff; border-radius: 999px; font-size: 14px; font-weight: 600; padding: 6px 14px; }
+.pill { border: 0; background: var(--ink); color: var(--inv); border-radius: 999px; font-size: 14px; font-weight: 600; padding: 6px 14px; }
 h3 { font-size: 21px; font-weight: 700; font-stretch: 85%; line-height: 1.15; }
 .mini { font-size: 14px; color: var(--mute); line-height: 1.4; }
 .lead { font-size: 17px; color: var(--mute); max-width: 34em; }
@@ -95,9 +132,9 @@ h3 { font-size: 21px; font-weight: 700; font-stretch: 85%; line-height: 1.15; }
 .barra::before {
   content: ""; position: absolute; left: 0; right: 0;
   top: calc(var(--h) / 2 - 3px); height: 6px; border-radius: 3px;
-  background: linear-gradient(#B4BCC6, #7F8996);
+  background: linear-gradient(var(--barra1), var(--barra2));
 }
-.barra .ponta { align-self: start; margin-top: calc(var(--h) / 2 - 17px); height: 34px; background: #59626F; border-radius: 3px; position: relative; }
+.barra .ponta { align-self: start; margin-top: calc(var(--h) / 2 - 17px); height: 34px; background: var(--barra3); border-radius: 3px; position: relative; }
 .dia-b { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; background: none; border: 0; padding: 0 0 6px; color: var(--mute); min-width: 0; }
 .dia-b .slot { height: var(--h); display: grid; place-items: center; }
 .anilha { display: block; width: 26px; height: 86px; border-radius: 6px; background: var(--sup); border: 3px solid var(--cor); position: relative; }
@@ -106,7 +143,7 @@ h3 { font-size: 21px; font-weight: 700; font-stretch: 85%; line-height: 1.15; }
 .anilha.feito { background: var(--cor); }
 .anilha.feito::after { content: ""; position: absolute; left: 50%; top: 9px; bottom: 9px; width: 2px; margin-left: -1px; background: rgba(255,255,255,.35); border-radius: 1px; }
 .anilha.perdeu { border-color: var(--aco); border-style: dashed; background: transparent; }
-.anilha.folga { border-color: var(--aco); background: repeating-linear-gradient(135deg, transparent 0 5px, rgba(18,24,38,.14) 5px 7px); }
+.anilha.folga { border-color: var(--aco); background: repeating-linear-gradient(135deg, transparent 0 5px, var(--risco) 5px 7px); }
 .dia-b .le { font-size: 15px; font-weight: 600; line-height: 1; }
 .dia-b.hoje .le { color: var(--ink); font-weight: 800; }
 .dia-b[aria-selected="true"] .slot { background: var(--sup); border-radius: 12px; box-shadow: 0 0 0 2px var(--ink); }
@@ -186,13 +223,13 @@ h3 { font-size: 21px; font-weight: 700; font-stretch: 85%; line-height: 1.15; }
 .selo-rec { display: inline-block; vertical-align: 2px; margin-left: 8px; font-size: 12px; font-weight: 700; background: var(--c); color: var(--ink); border-radius: 6px; padding: 2px 7px; }
 .anilhas-box { margin-top: 10px; }
 .carga-fig { display: flex; align-items: center; height: 76px; margin: 10px 0 6px; position: relative; }
-.cf-barra { position: absolute; left: 0; right: 0; top: 50%; height: 6px; margin-top: -3px; border-radius: 3px; background: linear-gradient(#B4BCC6, #7F8996); }
+.cf-barra { position: absolute; left: 0; right: 0; top: 50%; height: 6px; margin-top: -3px; border-radius: 3px; background: linear-gradient(var(--barra1), var(--barra2)); }
 .cf-an { position: relative; width: 14px; height: var(--alt); border-radius: 4px; margin-right: 3px; background: var(--x); }
 .cf-an.a { background: var(--a); } .cf-an.b { background: var(--b); } .cf-an.c { background: var(--c); } .cf-an.run { background: var(--run); }
 .cf-an.branca { background: var(--sup); box-shadow: inset 0 0 0 2px var(--aco); }
 .cf-an.x { background: #8D97A4; width: 9px; }
-.cf-trava { position: relative; width: 10px; height: 30px; border-radius: 3px; background: #59626F; margin: 0 3px 0 36px; }
-.cf-ponta { position: relative; width: 8px; height: 14px; border-radius: 2px; background: #59626F; }
+.cf-trava { position: relative; width: 10px; height: 30px; border-radius: 3px; background: var(--barra3); margin: 0 3px 0 36px; }
+.cf-ponta { position: relative; width: 8px; height: 14px; border-radius: 2px; background: var(--barra3); }
 .cf-barra { right: auto !important; width: 100%; }
 /* treino pago */
 .pago { margin-top: 18px; border-radius: 16px; padding: 18px; background: var(--cor); color: var(--sobre); }
@@ -210,7 +247,7 @@ h3 { font-size: 21px; font-weight: 700; font-stretch: 85%; line-height: 1.15; }
 .check input { width: 24px; height: 24px; flex: none; accent-color: var(--ink); margin-top: 1px; }
 
 /* ---------- formulários e botões ---------- */
-.btn { min-height: 48px; padding: 0 18px; border-radius: 12px; border: 0; background: var(--ink); color: #fff; font-size: 16px; font-weight: 600; display: inline-grid; place-items: center; text-decoration: none; }
+.btn { min-height: 48px; padding: 0 18px; border-radius: 12px; border: 0; background: var(--ink); color: var(--inv); font-size: 16px; font-weight: 600; display: inline-grid; place-items: center; text-decoration: none; }
 .btn.sec { background: var(--bg); color: var(--ink); }
 .btn.cor { background: var(--cor); color: var(--sobre); }
 .btn.perigo { background: var(--a); }
@@ -225,8 +262,20 @@ input.num { font-size: 21px; font-weight: 700; font-stretch: 75%; }
 .linha { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
 .linha > .campo { flex: 1 1 140px; }
 .pilha > * + * { margin-top: 12px; }
-.aviso { background: #FDF0C4; border-radius: 14px; padding: 14px; display: flex; gap: 12px; align-items: center; justify-content: space-between; font-size: 15px; margin-top: 14px; }
+.aviso { background: var(--aviso); border-radius: 14px; padding: 14px; display: flex; gap: 12px; align-items: center; justify-content: space-between; font-size: 15px; margin-top: 14px; }
 .aviso .btn { min-height: 40px; flex: none; }
+.resumo-sem { margin-top: 14px; }
+.resumo-sem .barra { margin-top: 12px; }
+.res-lista { list-style: none; padding: 0; margin-top: 10px; }
+.res-lista li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid var(--line); font-size: 15px; }
+.res-lista li span { color: var(--mute); }
+.res-lista li b { text-align: right; font-weight: 600; }
+.recado { background: var(--bg); border-radius: 14px; padding: 12px 14px; margin: 12px 0 4px; font-size: 15px; }
+.recado p + p { margin-top: 6px; }
+.recado-tit { font-weight: 700; }
+.resumo-sem > .btn { margin-top: 10px; }
+.aviso.leitura.bom { background: var(--aviso-bom); }
+.aviso.leitura.neutro { background: var(--bg); }
 details summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
 
 /* ---------- histórico ---------- */
@@ -274,7 +323,7 @@ details summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
 a.comobtn { color: inherit; }
 .ver-plano summary { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; padding: 6px 0; cursor: pointer; }
 .resumo-plano { list-style: none; padding: 0; margin-top: 6px; font-size: 14px; line-height: 1.45; }
-.resumo-plano li { padding: 6px 0; border-top: 1px solid rgba(18,24,38,.12); }
+.resumo-plano li { padding: 6px 0; border-top: 1px solid var(--fio); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .chip { border: 1.5px solid var(--line); background: var(--sup); border-radius: 999px; padding: 8px 14px; font-size: 15px; }
 .chip em { font-style: normal; font-weight: 700; font-stretch: 75%; margin-left: 8px; color: var(--run); }
@@ -301,7 +350,7 @@ a.comobtn { color: inherit; }
 .dicas li { margin-top: 8px; }
 
 /* ---------- dupla ---------- */
-.placar { background: var(--ink); color: #fff; border-radius: 20px; padding: 18px 18px 22px; margin-top: 16px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; text-align: center; }
+.placar { background: var(--painel); color: #fff; border-radius: 20px; padding: 18px 18px 22px; margin-top: 16px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; text-align: center; }
 .placar .quem { font-size: 17px; font-weight: 700; font-stretch: 85%; opacity: .85; }
 .placar .gols { font-size: 96px; font-weight: 800; font-stretch: 62%; line-height: .82; margin-top: 8px; font-variant-numeric: tabular-nums; }
 .placar .x { font-size: 34px; font-weight: 300; opacity: .5; padding-bottom: 10px; }
@@ -333,7 +382,7 @@ a.comobtn { color: inherit; }
 /* ---------- ajustes ---------- */
 .editor-dias { display: flex; gap: 6px; flex-wrap: wrap; }
 .editor-dias button { min-width: 48px; height: 40px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--sup); font-size: 15px; font-weight: 600; }
-.editor-dias button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.editor-dias button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--inv); }
 .edx { display: grid; grid-template-columns: 1fr 64px; gap: 8px; padding: 14px 0; border-top: 1px solid var(--line); }
 .edx .n3 { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .edx label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--mute); }
@@ -343,7 +392,7 @@ a.comobtn { color: inherit; }
 .dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; }
 /* faixa atrás do relógio e da bateria, pra rolagem não passar por baixo deles */
 body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: var(--topo); background: var(--bg); z-index: 25; pointer-events: none; }
-.timer { --cor: var(--ink); max-width: 536px; width: calc(100% - 24px); margin: 0 auto 10px; background: var(--ink); color: #fff; border-radius: 20px; padding: 14px 12px 14px 18px; display: grid; grid-template-columns: auto 1fr auto auto; gap: 4px 12px; align-items: center; }
+.timer { --cor: #fff; --sobre: #121826; max-width: 536px; width: calc(100% - 24px); margin: 0 auto 10px; background: var(--painel); color: #fff; border-radius: 20px; padding: 14px 12px 14px 18px; display: grid; grid-template-columns: auto 1fr auto auto; gap: 4px 12px; align-items: center; }
 .timer .t { font-size: 50px; font-weight: 800; font-stretch: 62%; line-height: .9; font-variant-numeric: tabular-nums; min-width: 2.3ch; }
 .timer .l { font-size: 14px; line-height: 1.25; opacity: .85; }
 .timer button { height: 44px; padding: 0 14px; border-radius: 12px; border: 0; font-size: 15px; font-weight: 600; background: rgba(255,255,255,.14); color: inherit; }
@@ -359,7 +408,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
 .nav a[aria-current="page"] { color: var(--ink); }
 .nav a[aria-current="page"] .ic { background: var(--bg); }
 .nav a[aria-current="page"] svg { stroke-width: 2.2; }
-.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--base) + 86px); background: var(--ink); color: #fff; border-radius: 12px; padding: 12px 16px; font-size: 15px; z-index: 30; width: max-content; max-width: calc(100% - 32px); }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--base) + 86px); background: var(--painel); color: #fff; border-radius: 12px; padding: 12px 16px; font-size: 15px; z-index: 30; width: max-content; max-width: calc(100% - 32px); }
 body.timer-on .toast { bottom: calc(var(--base) + 190px); }
 
 @media (prefers-reduced-motion: reduce) {
@@ -404,6 +453,7 @@ body.timer-on .toast { bottom: calc(var(--base) + 190px); }
   <!-- HISTÓRICO -->
   <section id="v-cartao" hidden aria-label="Histórico">
     <h1 class="tit">Histórico</h1>
+    <div id="resumoHist"></div>
     <ul class="stats" id="nums"></ul>
     <div class="card">
       <h3 id="gradeTit">Semana a semana</h3>
@@ -444,6 +494,19 @@ body.timer-on .toast { bottom: calc(var(--base) + 190px); }
       </div>
       <p class="mini" style="margin-top:8px">Pese de manhã, depois do banheiro e antes de comer. Uma vez por semana basta.</p>
       <ul class="pesos" id="pesos"></ul>
+    </div>
+    <div class="card">
+      <h3>Cintura</h3>
+      <div class="grande" id="cintAtual"></div>
+      <p class="mini" id="cintDelta"></p>
+      <div id="leitura"></div>
+      <div class="fig" id="cintFig"><svg id="cintSvg" aria-label="Gráfico da cintura"></svg></div>
+      <div class="linha" style="margin-top:16px">
+        <label class="campo">Cintura hoje (cm)<input class="num" id="cintIn" inputmode="decimal" autocomplete="off" placeholder="78"></label>
+        <button class="btn" id="cintBtn">Registrar cintura</button>
+      </div>
+      <p class="mini" style="margin-top:8px">Fita na altura do umbigo, de manhã, em pé e relaxado, sem encolher a barriga. Uma vez por semana, no dia da pesagem.</p>
+      <ul class="pesos" id="cintas"></ul>
     </div>
     <div class="card">
       <h3>Proteína de hoje</h3>
@@ -508,6 +571,16 @@ body.timer-on .toast { bottom: calc(var(--base) + 190px); }
     <div class="card">
       <h3>Meu plano</h3>
       <div id="editor"></div>
+    </div>
+    <div class="card">
+      <h3>Aparência</h3>
+      <div class="sens" id="temaBtns" role="group" aria-label="Tema"></div>
+      <p class="mini" style="margin-top:10px">Automático segue o modo escuro do celular.</p>
+    </div>
+    <div class="card">
+      <h3>Planilha do histórico</h3>
+      <p class="mini">Todos os treinos, cargas, corridas, peso, cintura e proteína numa planilha. Abre no Excel, no Google Planilhas ou no app de planilhas do celular.</p>
+      <div class="linha" style="margin-top:12px"><button class="btn sec" id="csvBtn">Baixar planilha</button></div>
     </div>
     <div class="card">
       <h3>Cópia de segurança</h3>
@@ -820,6 +893,7 @@ function normalizar(s) {
   const c = obj(s.cutucou);
   return { v: 4, feitos: obj(s.feitos), cargas: obj(s.cargas),
     peso: Array.isArray(s.peso) ? s.peso.filter(p => p && typeof p.d === "string" && p.kg > 0) : [],
+    cintura: Array.isArray(s.cintura) ? s.cintura.filter(p => p && typeof p.d === "string" && p.cm > 0) : [],
     prot: obj(s.prot), plano: planoValido(s.plano) ? s.plano : null, atualizado: +s.atualizado || 0,
     cutucou: typeof c.para === "string" ? { para: c.para, ts: +c.ts || 0 } : null,
     notas: obj(s.notas), reacoes: obj(s.reacoes), protN: obj(s.protN),
@@ -1061,6 +1135,7 @@ function renderAvisos() {
     el("span", {}, el("b", {}, "Seu peso caiu " + fkg(q) + " kg. "), "Pela regra combinada: hoje corra menos (ou troque por descanso) e coma mais.")));
   const pn = avisoPlanoNovo(); if (pn) box.append(pn);
   const n2 = avisoNivel2(); if (n2) box.append(n2);
+  const rs = avisoResumo(); if (rs) box.append(rs);
   box.append(...avisosDupla());
   const c = cutucadaNova();
   if (c) box.append(el("div", { class: "aviso" },
@@ -1466,7 +1541,63 @@ function sequencia(st) {
   }
   return n;
 }
+/* ---------- resumo da semana, com o recado do personal ---------- */
+function semanaDoResumo() { const h = new Date(), seg = segundaDe(h); return idxDe(h) === 6 ? seg : somaDias(seg, -7); }
+function recordesEntre(a, b) {
+  const out = [];
+  Object.keys(S.cargas).forEach(nome => {
+    let mx = 0, rec = 0;
+    (S.cargas[nome] || []).forEach((x, i) => { if (i > 0 && x.kg > mx && x.d >= a && x.d <= b) rec = Math.max(rec, x.kg); mx = Math.max(mx, x.kg); });
+    if (rec) out.push(nome + " " + fkg(rec) + " kg");
+  });
+  return out;
+}
+function ultimaAte(lista, campo, ate) { let r = null; lista.forEach(x => { if (x.d <= ate) r = x; }); return r ? r[campo] : null; }
+function resumoSemana(seg, comFechar) {
+  const a = iso(seg), b = iso(somaDias(seg, 6)), st = statsSemana(seg);
+  const recs = recordesEntre(a, b);
+  const vol = volumeSemana(seg, S), volAnt = volumeSemana(somaDias(seg, -7), S);
+  let corMin = 0, corKm = 0, corN = 0;
+  st.dias.forEach(x => { if (x.p.tipo === "corrida" && x.feito) { corN++; corMin += +x.f._min || 0; corKm += +x.f._km || 0; } });
+  let protDias = 0, protMeta = 0; const meta = metaProt();
+  st.dias.forEach(x => { const l = Array.isArray(S.prot[x.k]) ? S.prot[x.k] : []; const t = l.reduce((s1, v) => s1 + (+v || 0), 0); if (t) protDias++; if (t >= meta) protMeta++; });
+  const pAgora = ultimaAte(S.peso, "kg", b), pAntes = ultimaAte(S.peso, "kg", iso(somaDias(seg, -1)));
+  const cAgora = ultimaAte(S.cintura, "cm", b), cAntes = ultimaAte(S.cintura, "cm", iso(somaDias(seg, -1)));
+  const sinal = v => (v > 0 ? "+" : v < 0 ? "−" : "") + fkg(Math.abs(v));
+  const itens = [
+    ["Treinos", st.feitos + " de " + st.total + (st.extra ? " + " + st.extra + " extra" : "")],
+    ["Recordes", recs.length ? recs.length + ": " + recs.slice(0, 3).join(", ") + (recs.length > 3 ? "…" : "") : "nenhum desta vez"],
+    vol ? ["Volume", fmil(vol) + " kg" + (volAnt ? " (" + sinal(Math.round((vol - volAnt) / volAnt * 100)) + "% na semana)" : "")] : null,
+    corN ? ["Corrida", corN + (corN > 1 ? " corridas" : " corrida") + (corMin ? ", " + corMin + " min" : "") + (corKm ? ", " + fkg(corKm) + " km" : "")] : null,
+    ["Proteína", protDias ? "meta batida em " + protMeta + " de 7 dias" : "nada anotado"],
+    pAgora ? ["Peso", fkg(pAgora) + " kg" + (pAntes && pAgora !== pAntes ? " (" + sinal(pAgora - pAntes) + ")" : "")] : null,
+    cAgora ? ["Cintura", fkg(cAgora) + " cm" + (cAntes && cAgora !== cAntes ? " (" + sinal(cAgora - cAntes) + ")" : "")] : null
+  ].filter(Boolean);
+  /* recado do personal: os dois pontos mais importantes da semana */
+  const rec = [];
+  if (st.total && st.feitos === 0) rec.push("Semana sem treino acontece. O que importa é voltar: segunda tem Treino A, e um treino já conta.");
+  else if (st.feitos < st.total) rec.push("Faltou " + (st.total - st.feitos) + ". Não precisa compensar dobrado: siga a semana que vem. Se um dia não der, use \"Trocar com outro dia\".");
+  else if (st.total) rec.push("Semana fechada! É a constância que muda o corpo. Bora repetir.");
+  if (pAgora && pAntes && pAntes - pAgora >= 0.5) rec.push("O peso caiu " + fkg(pAntes - pAgora) + " kg. Coma mais (um lanche extra por dia) e pule a corrida opcional.");
+  if (protDias && protMeta < 4) rec.push("A proteína ficou abaixo da meta na maioria dos dias. Um ovo a mais no café e um copo de leite no lanche já ajudam.");
+  else if (!protDias) rec.push("Anote a proteína na aba Corpo: sem comida suficiente o músculo não cresce.");
+  if (recs.length) rec.push(recs.length + (recs.length > 1 ? " recordes" : " recorde") + " na semana: carga subindo é o sinal de que o músculo está crescendo.");
+  if (!cAgora) rec.push("Meça a cintura junto com o peso (aba Corpo) pra saber se o ganho é músculo.");
+  const card = el("div", { class: "card resumo-sem" },
+    el("h3", {}, "Resumo da semana"), el("p", { class: "mini" }, dm(a) + " a " + dm(b)),
+    barra(seg, S, "letras"),
+    el("ul", { class: "res-lista" }, itens.map(([t, v]) => el("li", {}, el("span", {}, t), el("b", {}, v)))),
+    el("div", { class: "recado" }, el("p", { class: "recado-tit" }, "Recado do personal"), ...rec.slice(0, 2).map(t => el("p", {}, t))));
+  if (comFechar) card.append(el("button", { class: "btn sec", type: "button", onclick: () => { gravarLS("mt-resumo-visto", a); renderAvisos(); } }, "Fechar"));
+  return card;
+}
+function avisoResumo() {
+  const h = new Date(); if (idxDe(h) !== 6 && idxDe(h) !== 0) return null;
+  const seg = semanaDoResumo(); if (lerLS("mt-resumo-visto") === iso(seg) || iso(seg) < PLANO_NOVO_DESDE) return null;
+  return resumoSemana(seg, true);
+}
 function renderCartao() {
+  $("resumoHist").replaceChildren(resumoSemana(semanaDoResumo(), false));
   let total = 0; const mins = [];
   Object.keys(S.feitos).forEach(k => {
     if (!/^\d{4}-\d\d-\d\d$/.test(k)) return;
@@ -1589,6 +1720,15 @@ function renderCorpo() {
   $("pesos").replaceChildren(...p.slice(-6).reverse().map(x => el("li", {}, el("span", {}, dm(x.d)), el("span", {}, fkg(x.kg) + " kg"),
     el("button", { "aria-label": "Apagar pesagem de " + dm(x.d), onclick: () => { S.peso = S.peso.filter(y => y !== x); salvar(); renderCorpo(); } }, "×"))));
   $("pesoFig").hidden = p.length < 2;
+  const c = S.cintura, uc = c[c.length - 1];
+  $("cintAtual").replaceChildren(uc ? fkg(uc.cm) : "–", el("small", {}, " cm"));
+  $("cintDelta").textContent = c.length > 1 ? ((uc.cm - c[0].cm >= 0 ? "+" : "") + fkg(uc.cm - c[0].cm) + " cm desde " + dm(c[0].d) + ". Última medida em " + dm(uc.d) + ".")
+    : uc ? "Primeira medida em " + dm(uc.d) + ". Meça de novo daqui a uma semana." : "Medir a cintura mostra se o peso que sobe é músculo ou gordura.";
+  const lt = leituraCorpo();
+  $("leitura").replaceChildren(...(lt ? [el("div", { class: "aviso leitura " + lt.tom }, el("span", {}, el("b", {}, lt.tit + " "), lt.txt))] : []));
+  $("cintas").replaceChildren(...c.slice(-6).reverse().map(x => el("li", {}, el("span", {}, dm(x.d)), el("span", {}, fkg(x.cm) + " cm"),
+    el("button", { "aria-label": "Apagar medida de " + dm(x.d), onclick: () => { S.cintura = S.cintura.filter(y => y !== x); salvar(); renderCorpo(); } }, "×"))));
+  $("cintFig").hidden = c.length < 2;
   desenharPeso();
   const k = iso(new Date()), lista = Array.isArray(S.prot[k]) ? S.prot[k] : [], tot = lista.reduce((a, b) => a + (+b || 0), 0), meta = metaProt();
   $("protTot").replaceChildren(String(tot), el("small", {}, " de " + meta + " g"));
@@ -1604,7 +1744,30 @@ function renderCorpo() {
 const pesoRO = new ResizeObserver(() => desenharPeso());
 pesoRO.observe($("pesoFig"));
 new ResizeObserver(() => { if (vista === "ex") desenharEx(); }).observe($("v-ex"));
-function desenharPeso() { graficoLinha($("pesoSvg"), S.peso.slice(-12).map(x => ({ d: x.d, v: x.kg }))); }
+function desenharPeso() {
+  graficoLinha($("pesoSvg"), S.peso.slice(-12).map(x => ({ d: x.d, v: x.kg })));
+  graficoLinha($("cintSvg"), S.cintura.slice(-12).map(x => ({ d: x.d, v: x.cm })));
+}
+pesoRO.observe($("cintFig"));
+/* peso x cintura nas últimas ~4 semanas: o que está mudando no corpo */
+function variacao(lista, campo) {
+  if (lista.length < 2) return null;
+  const u = lista[lista.length - 1], lim = iso(somaDias(deIso(u.d), -21));
+  let a = null; for (let i = lista.length - 2; i >= 0; i--) { a = lista[i]; if (lista[i].d <= lim) break; }
+  if (!a || (deIso(u.d) - deIso(a.d)) / 864e5 < 13) return null;
+  return { delta: u[campo] - a[campo], desde: a.d };
+}
+function leituraCorpo() {
+  const vp = variacao(S.peso, "kg"), vc = variacao(S.cintura, "cm");
+  if (!vp || !vc) return S.cintura.length && S.peso.length ? { tom: "neutro", tit: "Leitura do corpo:", txt: "com 2 a 3 semanas de peso e cintura anotados, o app diz se o que está mudando é músculo ou gordura." } : null;
+  const p = vp.delta, c = vc.delta, desde = " (desde " + dm(vp.desde < vc.desde ? vc.desde : vp.desde) + ")";
+  if (p >= 0.3 && c <= 0.5) return { tom: "bom", tit: "É músculo chegando." , txt: "Peso subiu " + fkg(p) + " kg e a cintura ficou praticamente igual" + desde + ". Continue assim." };
+  if (p >= 0.3 && c >= 1) return { tom: "atencao", tit: "Parte do ganho é gordura.", txt: "Peso +" + fkg(p) + " kg e cintura +" + fkg(c) + " cm" + desde + ". Tire um pouco de carboidrato (meia porção de arroz ou um pão) e mantenha a proteína." };
+  if (Math.abs(p) < 0.3 && c <= -0.5) return { tom: "bom", tit: "Recomposição!", txt: "Peso parado e cintura " + fkg(c) + " cm" + desde + ": perdendo gordura e ganhando músculo ao mesmo tempo." };
+  if (p <= -0.3 && c < 0) return { tom: "atencao", tit: "Tá secando.", txt: "Peso " + fkg(p) + " kg e cintura " + fkg(c) + " cm" + desde + ". Bom pra definição, mas pra ganhar massa coma um pouco mais." };
+  if (p <= -0.3) return { tom: "atencao", tit: "Peso caindo sem a cintura diminuir.", txt: "Pode ser músculo indo embora" + desde + ". Coma mais, capriche na proteína e pule a corrida opcional." };
+  return { tom: "neutro", tit: "Tudo estável.", txt: "Peso e cintura quase iguais" + desde + ". Se quiser ganhar massa, um lanche a mais por dia ajuda." };
+}
 function graficoLinha(s, p) {
   const W = s.clientWidth, H = s.clientHeight;
   if (!W) return;
@@ -1622,6 +1785,13 @@ function graficoLinha(s, p) {
   h += '<text x="' + x(p.length - 1) + '" y="' + (y(vs[vs.length - 1]) - 12) + '" text-anchor="end" font-size="15" font-weight="700" fill="var(--ink)" font-family="Archivo, sans-serif">' + fkg(vs[vs.length - 1]) + '</text>';
   s.innerHTML = h;
 }
+$("cintBtn").addEventListener("click", () => {
+  const v = num($("cintIn").value);
+  if (!(v >= 40 && v <= 200)) { avisar("Digite a cintura em cm, tipo 78."); return; }
+  const k = iso(new Date());
+  S.cintura = S.cintura.filter(x => x.d !== k).concat({ d: k, cm: Math.round(v * 10) / 10 }).sort((a, b) => a.d < b.d ? -1 : 1);
+  $("cintIn").value = ""; salvar(); renderCorpo(); avisar("Cintura registrada.");
+});
 $("pesoBtn").addEventListener("click", () => {
   const v = num($("pesoIn").value);
   if (!(v >= 30 && v <= 250)) { avisar("Digite o peso em kg, tipo 62,5."); return; }
@@ -1813,6 +1983,67 @@ function renderAjustes() {
   $("bkInfo").textContent = ligado ? "Seus dados já estão no banco. Esta cópia é um extra, e serve pra trazer dados de outro lugar (do site antigo, por exemplo)."
     : "Seus dados estão só neste celular (" + Object.keys(S.feitos).length + " dias anotados). Copie e guarde num bloco de notas de vez em quando.";
   renderEditor();
+  renderTema();
+}
+
+/* ---------- aparência: claro, escuro ou igual ao celular ---------- */
+const TEMAS = [["auto", "Automático"], ["claro", "Claro"], ["escuro", "Escuro"]];
+function renderTema() {
+  const t = lerLS("mt-tema") || "auto";
+  $("temaBtns").replaceChildren(...TEMAS.map(([id, nome]) => el("button", { "aria-pressed": String(t === id),
+    onclick: () => { gravarLS("mt-tema", id); temaMudou(); renderTema(); } }, nome)));
+}
+function temaMudou() {
+  const escuro = window.aplicarTema();
+  const barras = NATIVO && window.Capacitor.registerPlugin ? window.Capacitor.registerPlugin("SystemBars") : null;
+  if (barras) barras.setStyle({ style: escuro ? "DARK" : "LIGHT" }).catch(() => {});
+}
+if (window.matchMedia) matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if ((lerLS("mt-tema") || "auto") === "auto") temaMudou(); });
+
+/* ---------- planilha (CSV) com todo o histórico ---------- */
+const DIAS_NOME = ["Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado", "Domingo"];
+function gerarCSV() {
+  const dec = v => v === "" || v == null ? "" : String(v).replace(".", ",");
+  const cel = v => { v = String(v == null ? "" : v); return /[;"\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  const linhas = [["Data", "Dia", "O quê", "Exercício", "Séries", "Carga (kg)", "Como foi", "Corrida (min)", "Corrida (km)", "Peso (kg)", "Cintura (cm)", "Proteína (g)"]];
+  const datas = new Set(Object.keys(S.feitos));
+  S.peso.forEach(x => datas.add(x.d)); S.cintura.forEach(x => datas.add(x.d));
+  Object.keys(S.prot).forEach(k => datas.add(k));
+  const sensNome = Object.fromEntries(SENS);
+  [...datas].filter(k => /^\d{4}-\d{2}-\d{2}$/.test(k)).sort().forEach(k => {
+    const data = dm(k) + "/" + k.slice(0, 4), dia = DIAS_NOME[idxDe(deIso(k))];
+    const { p, f, folga } = estadoDia(k);
+    if (p.tipo === "academia") {
+      (p.exercicios || []).forEach(e => {
+        const n = Math.min(+f[e.nome] || 0, e.series);
+        if (!n) return;
+        const h = (S.cargas[e.nome] || []).filter(x => x.d <= k), kg = h.length ? h[h.length - 1].kg : "";
+        linhas.push([data, dia, p.titulo, e.nome, n + " de " + e.series, dec(kg), sensNome[obj(f._sens)[e.nome]] || "", "", "", "", "", ""]);
+      });
+    } else if (p.tipo === "corrida" && (f._feito || f._min || f._km)) {
+      linhas.push([data, dia, p.titulo, "", "", "", "", f._min || "", dec(f._km || ""), "", "", ""]);
+    }
+    if (folga) linhas.push([data, dia, "Folga", "", "", "", "", "", "", "", "", ""]);
+    const ps = S.peso.find(x => x.d === k), ci = S.cintura.find(x => x.d === k);
+    const pr = Array.isArray(S.prot[k]) ? S.prot[k].reduce((a, b) => a + (+b || 0), 0) : 0;
+    if (ps || ci || pr) linhas.push([data, dia, "Corpo", "", "", "", "", "", "", ps ? dec(ps.kg) : "", ci ? dec(ci.cm) : "", pr || ""]);
+  });
+  return "\uFEFF" + linhas.map(l => l.map(cel).join(";")).join("\r\n") + "\r\n";
+}
+async function baixarCSV() {
+  const nome = "meu-treino-" + (eu || "dados") + "-" + iso(new Date()) + ".csv", dados = gerarCSV();
+  const Arq = plug("capacitorFilesystemPluginCapacitor", "Filesystem"), Comp = plug("capacitorShare", "Share");
+  if (Arq && Comp) {
+    try {
+      const r = await Arq.writeFile({ path: nome, data: dados, directory: "CACHE", encoding: "utf8" });
+      await Comp.share({ title: "Meu Treino", text: "Histórico do Meu Treino", files: [r.uri], dialogTitle: "Salvar ou enviar a planilha" });
+    } catch (e) { if (!/cancel/i.test(String(e && e.message))) avisar("Não deu pra gerar a planilha."); }
+    return;
+  }
+  const url = URL.createObjectURL(new Blob([dados], { type: "text/csv;charset=utf-8" }));
+  const a = el("a", { href: url, download: nome }); document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  avisar("Planilha baixada.");
 }
 function renderQuem() { $("quem").textContent = eu ? nomeDe(eu) : ""; $("quem").hidden = !eu; }
 function trocarPessoa(id) {
@@ -1885,6 +2116,7 @@ function lerConvite() {
   else avisar("Esse convite veio quebrado. Peça de novo.");
   history.replaceState(null, "", location.pathname + location.search);
 }
+$("csvBtn").addEventListener("click", baixarCSV);
 $("bkCopiar").addEventListener("click", async () => {
   const txt = JSON.stringify(S);
   try { await navigator.clipboard.writeText(txt); avisar("Copiado. Cole num bloco de notas."); }
@@ -1911,11 +2143,15 @@ $("limparDia").addEventListener("click", () => {
 /* ---------- AJUSTES: editor do plano ---------- */
 let rasc = null, edDia = 0;
 const copia = o => JSON.parse(JSON.stringify(o));
+function resumoCurto(pl) {
+  const ac = ORDEM.filter(d => pl[d].tipo === "academia").length, co = ORDEM.filter(d => pl[d].tipo === "corrida" && !pl[d].opcional).length;
+  return ac + (ac === 1 ? " dia" : " dias") + " de academia" + (co ? " e " + co + (co === 1 ? " corrida" : " corridas") : "") + " por semana";
+}
 function renderEditor() {
   const box = $("editor");
   if (!rasc) {
     box.replaceChildren(
-      el("p", {}, S.plano ? "Você está usando um plano personalizado." : "Você está usando o plano combinado: A, B e C, mais as corridas."),
+      el("p", {}, S.plano ? "Você está usando um plano personalizado." : "Você está usando o plano do personal: " + resumoCurto(planoNoDia(S, iso(new Date()))) + "."),
       el("div", { class: "linha", style: "margin-top:12px" },
         el("button", { class: "btn", onclick: () => { rasc = copia(plano()); ORDEM.forEach(d => (rasc[d].exercicios || []).forEach(e => e._orig = e.nome)); edDia = sel; renderEditor(); } }, "Editar plano"),
         S.plano ? el("button", { class: "btn perigo", onclick: voltarOriginal }, "Voltar ao original") : null),
@@ -2302,6 +2538,7 @@ if (AppNativo) {
 /* no site publicado: funciona sem internet depois da primeira visita */
 if (!NATIVO && "serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 
+if (NATIVO && document.documentElement.dataset.tema === "escuro") temaMudou();
 lerConvite();
 renderQuem();
 irPara();

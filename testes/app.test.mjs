@@ -136,6 +136,22 @@ if (btTroca) {
   ok((await page.textContent("#ficha h2")) === antes, "desfazer a troca volta o treino de hoje");
 }
 
+// 11. cintura no Corpo
+await page.goto(BASE + "#corpo"); await page.waitForTimeout(300);
+await page.fill("#cintIn", "84"); await page.click("#cintBtn"); await page.waitForTimeout(200);
+ok(/84/.test(await page.textContent("#cintAtual")), "anota a cintura na aba Corpo");
+
+// 12. planilha com o histórico e modo escuro
+await page.goto(BASE + "#ajustes"); await page.waitForTimeout(300);
+const [baixado] = await Promise.all([page.waitForEvent("download"), page.click("#csvBtn")]);
+const csv = await readFile(await baixado.path(), "utf8");
+ok(/^\uFEFFData;Dia;O quê/.test(csv) && /Agachamento;3 de 3;30;Sobrou/.test(csv) && /Corpo;.*;84;/.test(csv), "a planilha traz treinos, cargas e cintura");
+await page.click("#temaBtns >> text=Escuro");
+ok(await page.evaluate(() => document.documentElement.dataset.tema === "escuro" && getComputedStyle(document.body).backgroundColor === "rgb(14, 18, 24)"), "o modo escuro troca as cores");
+await page.reload(); await page.waitForTimeout(300);
+ok(await page.evaluate(() => document.documentElement.dataset.tema) === "escuro", "o modo escuro continua depois de reabrir");
+await page.click("#temaBtns >> text=Claro");
+
 ok(erros.length === 0, "nenhum erro no console" + (erros.length ? ": " + erros.join(" | ") : ""));
 await browser.close();
 servidor.close();

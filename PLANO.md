@@ -90,10 +90,11 @@ WL e Caio acabaram de começar na academia. Objetivo: ganhar massa, definir e co
 - **Substituir**: máquina ocupada ou não tem? Mostra 3 trocas com o mesmo movimento.
 - **Subir de nível**: aviso automático quando a constância chega.
 
-### Próximas ideias
-- Medida da cintura junto com o peso: peso subindo com cintura parada é sinal de ganho de músculo.
-- Resumo da semana no domingo.
-- Exportar planilha e modo escuro.
+### Feito depois (v7 do app)
+- [feito] Cintura junto com o peso, na aba Corpo. Depois de 2 semanas de medidas o app lê os dois juntos: peso subindo com cintura parada é músculo; os dois subindo é sinal de gordura; peso parado e cintura caindo é recomposição.
+- [feito] Resumo da semana: no domingo (e na segunda, se não viu) aparece no Treino, e fica sempre no topo do Histórico. Treinos, recordes, volume, corrida, proteína, peso e cintura, com um recado do personal.
+- [feito] Planilha do histórico (Ajustes): um arquivo CSV com todos os treinos, cargas, como foi cada exercício, corridas, peso, cintura e proteína. No app abre o compartilhar do Android; no site baixa direto.
+- [feito] Modo escuro (Ajustes > Aparência): automático, claro ou escuro.
 
 ## Fora do plano (de propósito)
 
