@@ -178,6 +178,16 @@ h3 { font-size: 21px; font-weight: 700; font-stretch: 85%; line-height: 1.15; }
 .foco { color: var(--mute); margin-top: 6px; }
 .aq { margin-top: 12px; font-size: 15px; color: var(--mute); }
 .aq b { color: var(--ink); font-weight: 600; }
+.crono { margin-top: 16px; padding: 14px; border-radius: 16px; background: var(--bg); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.crono-v { display: grid; }
+.crono-t { font-size: 44px; font-weight: 800; font-stretch: 62%; line-height: .95; font-variant-numeric: tabular-nums; color: var(--mute); }
+.crono.rodando .crono-t { color: var(--ink); }
+.crono.pausado .crono-t { animation: piscar 1.2s steps(2, start) infinite; }
+@keyframes piscar { to { visibility: hidden; } }
+.crono-l { font-size: 13px; color: var(--mute); }
+.crono-b { display: flex; gap: 8px; flex-wrap: wrap; }
+.crono-b .btn { min-height: 44px; }
+.crono .btn.sec { background: var(--sup); }
 .relogio { display: flex; gap: 22px; margin-top: 16px; font-size: 13px; color: var(--mute); }
 .relogio b { display: block; font-size: 26px; font-weight: 700; font-stretch: 70%; color: var(--ink); line-height: 1.05; font-variant-numeric: tabular-nums; }
 
@@ -1195,26 +1205,26 @@ function fichaAcademia(p, k, cor) {
   const exs = p.exercicios, ehHoje = k === hojeK;
   const relogio = el("div", { class: "relogio" });
   const pago = el("div", { class: "pago", hidden: true, role: "status" });
-  const linhas = [];
+  const linhas = [], crono = cronoTreino(p, k, null);
   function atualizar(bater) {
     const f = S.feitos[k] || {};
     const n = exs.filter(e => (f[e.nome] || 0) >= e.series).length;
     const tudo = exs.length > 0 && n === exs.length;
     relogio.replaceChildren(
-      el("span", {}, "Começou", el("b", {}, f._ini ? hm(f._ini) : "–")),
-      el("span", {}, "Terminou", el("b", {}, f._fim ? hm(f._fim) : "–")),
       el("span", {}, "Exercícios", el("b", {}, n + " de " + exs.length)));
     pago.hidden = !tudo;
     if (tudo) {
-      const min = f._ini && f._fim ? Math.round((f._fim - f._ini) / 60000) : 0;
+      const min = f._ini && f._fim ? minDe(f) : 0;
       pago.replaceChildren(el("strong", {}, "Tá pago!"), el("span", {}, p.titulo + (min ? " em " + min + " minutos." : " completo.") + " Agora é comer e descansar."));
       if (bater) { pago.classList.remove("bate"); void pago.offsetWidth; pago.classList.add("bate"); }
     }
     renderStrip(bater);
+    crono.pintar();
   }
   exs.forEach(e => linhas.push(linhaExercicio(e, k, exs, ehHoje, cor, atualizar)));
   const card = el("article", { class: "card", style: estiloCor(cor) },
     tituloDia(p, cor), el("p", { class: "foco" }, p.foco),
+    crono.el,
     p.aquecimento ? el("p", { class: "aq" }, el("b", {}, "Aquecimento: "), p.aquecimento) : null,
     relogio,
     exs.length ? el("ol", { class: "ex" }, linhas) : el("p", { class: "mini", style: "margin-top:14px" }, "Nenhum exercício neste dia. Adicione em Ajustes, no seu plano."),
@@ -1335,9 +1345,10 @@ function linhaExercicio(e, k, exs, ehHoje, cor, aoMudar) {
       const algum = exs.some(x => f[x.nome]);
       const tudo = exs.every(x => (f[x.nome] || 0) >= x.series);
       if (ehHoje && novo > antes && !f._ini) f._ini = Date.now();
-      if (!algum) delete f._ini;
-      if (tudo && !f._fim && ehHoje) f._fim = Date.now();
-      if (!tudo) delete f._fim;
+      if (ehHoje && novo > antes && f._pausa && !f._fim) fecharPausa(f);
+      if (!algum && !f._crono) { delete f._ini; delete f._pausa; delete f._pausas; }
+      if (tudo && !f._fim && ehHoje) { fecharPausa(f); f._fim = Date.now(); }
+      if (!tudo && f._fim && !f._encerrado) { f._pausa = f._fim; delete f._fim; }
       limparVazio(k); salvar(); pintar();
       if (novo > antes) { b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); }
       aoMudar(tudo && novo > antes);
@@ -1431,6 +1442,62 @@ function linhaExercicio(e, k, exs, ehHoje, cor, aoMudar) {
   return li;
 }
 
+/* ---------- cronômetro do treino: começar, pausar, terminar ----------
+   _ini: quando começou; _pausa: desde quando está pausado; _pausas: ms parados;
+   _fim: quando terminou; _crono: começou pelo botão; _encerrado: terminou pelo botão */
+function duracaoMs(f) {
+  if (!f || !f._ini) return 0;
+  return Math.max(0, (f._fim || f._pausa || Date.now()) - f._ini - (+f._pausas || 0));
+}
+const minDe = f => Math.round(duracaoMs(f) / 60000);
+const relogioTxt = ms => { const t = Math.floor(ms / 1000), h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60); return (h ? h + ":" + pad(m) : String(m)) + ":" + pad(t % 60); };
+function fecharPausa(f) { if (f._pausa) { f._pausas = (+f._pausas || 0) + Math.max(0, Date.now() - f._pausa); delete f._pausa; } }
+function cronoTreino(p, k, aoTerminar) {
+  const ehHoje = k === hojeK, corrida = p.tipo === "corrida";
+  const box = el("div", { class: "crono" }); box.dataset.k = k;
+  let armado = 0;
+  const mexer = fn => () => { const d = diaObj(k, true); fn(d); limparVazio(k); salvar(); pintar(); };
+  const comecar = mexer(d => { d._ini = Date.now(); d._crono = 1; delete d._pausa; delete d._pausas; tremer(); manterTela(); });
+  const pausar = mexer(d => { d._pausa = Date.now(); });
+  const continuar = mexer(d => { fecharPausa(d); manterTela(); });
+  const retomar = mexer(d => { d._pausa = d._fim; delete d._fim; delete d._encerrado; fecharPausa(d); manterTela(); });
+  function terminar(ev) {
+    const d = diaObj(k, true), b = ev.currentTarget;
+    if (!corrida && !estadoDia(k).feito && !armado) {
+      b.textContent = "Faltam séries. Toque de novo"; armado = setTimeout(() => { armado = 0; pintar(); }, 4000); return;
+    }
+    clearTimeout(armado); armado = 0;
+    fecharPausa(d); d._fim = Date.now(); d._encerrado = 1; soltarTela();
+    if (aoTerminar) aoTerminar(d);
+    salvar(); pintar(); renderStrip(true);
+    avisar((corrida ? "Corrida" : "Treino") + " encerrado em " + relogioTxt(duracaoMs(d)) + ".");
+  }
+  function pintar() {
+    const f = S.feitos[k] || {};
+    box.hidden = !f._ini && (!ehHoje || estadoDia(k).feito);
+    const rodando = !!(f._ini && !f._fim && !f._pausa);
+    box.classList.toggle("rodando", rodando); box.classList.toggle("pausado", !!(f._pausa && !f._fim));
+    const bts = [];
+    if (ehHoje && !f._ini) bts.push(el("button", { class: "btn cor", type: "button", onclick: comecar }, corrida ? "Começar corrida" : "Começar treino"));
+    else if (ehHoje && !f._fim) {
+      bts.push(f._pausa ? el("button", { class: "btn cor", type: "button", onclick: continuar }, "Continuar")
+        : el("button", { class: "btn sec", type: "button", onclick: pausar }, "Pausar"));
+      bts.push(el("button", { class: "btn sec", type: "button", onclick: terminar }, "Terminar"));
+    } else if (ehHoje && f._encerrado && !estadoDia(k).feito) bts.push(el("button", { class: "btn sec", type: "button", onclick: retomar }, "Retomar"));
+    const rot = !f._ini ? (corrida ? "Toque quando sair pra correr" : "Toque quando chegar na academia")
+      : f._fim ? "Tempo total, de " + hm(f._ini) + " a " + hm(f._fim)
+      : f._pausa ? "Pausado" : "Treinando desde " + hm(f._ini);
+    box.replaceChildren(el("div", { class: "crono-v" }, el("span", { class: "crono-t", role: "timer" }, relogioTxt(duracaoMs(f))), el("span", { class: "crono-l" }, rot)),
+      el("div", { class: "crono-b" }, bts));
+  }
+  pintar();
+  return { el: box, pintar };
+}
+/* o relógio do treino anda sozinho (só o número, sem redesenhar a tela) */
+setInterval(() => {
+  if (document.hidden) return;
+  document.querySelectorAll(".crono.rodando").forEach(c => { const t = c.querySelector(".crono-t"); if (t) t.textContent = relogioTxt(duracaoMs(S.feitos[c.dataset.k])); });
+}, 250);
 function fichaCorrida(p, k, cor) {
   const f = diaObj(k, false), ehHoje = k === hojeK;
   const min = el("input", { class: "num", inputmode: "numeric", autocomplete: "off", placeholder: "25", value: f._min || "" });
@@ -1454,14 +1521,21 @@ function fichaCorrida(p, k, cor) {
     if (bater && !pago.hidden) { pago.classList.remove("bate"); void pago.offsetWidth; pago.classList.add("bate"); }
     renderStrip(bater && !!d._feito);
   }
+  function marcar(d) {
+    fecharPausa(d); d._feito = true; delete d._folga; if (ehHoje && !d._fim) d._fim = Date.now();
+    if (d._ini && !d._min) { d._min = Math.max(1, minDe(d)); min.value = d._min; }
+    tremer("sucesso");
+  }
   btn.addEventListener("click", () => {
     const d = diaObj(k, true);
-    if (d._feito) { delete d._feito; delete d._fim; }
-    else { d._feito = true; delete d._folga; if (ehHoje) d._fim = Date.now(); tremer("sucesso"); }
-    limparVazio(k); salvar(); pintar(!!d._feito);
+    if (d._feito) { delete d._feito; if (d._ini && d._fim) d._pausa = d._fim; delete d._fim; delete d._encerrado; }
+    else marcar(d);
+    limparVazio(k); salvar(); pintar(!!d._feito); crono.pintar();
   });
+  const crono = cronoTreino(p, k, d => { marcar(d); pintar(true); });
   const card = el("article", { class: "card", style: estiloCor(cor) },
     tituloDia(p, cor), el("p", { class: "foco" }, p.foco + (p.opcional ? ". Não conta na meta da semana." : "")),
+    crono.el,
     el("ol", { class: "passos" }, p.passos.map(t => el("li", {}, t))),
     el("div", { class: "campos" }, el("label", { class: "campo" }, "Minutos", min), el("label", { class: "campo" }, "Distância (km)", km)),
     btn, pago);
@@ -1628,7 +1702,7 @@ function renderCartao() {
   Object.keys(S.feitos).forEach(k => {
     if (!/^\d{4}-\d\d-\d\d$/.test(k)) return;
     const e = estadoDia(k); if (e.feito) total++;
-    if (e.p.tipo === "academia" && e.f._ini && e.f._fim && e.f._fim - e.f._ini < 4 * 36e5) mins.push((e.f._fim - e.f._ini) / 60000);
+    if (e.p.tipo === "academia" && e.f._ini && e.f._fim && duracaoMs(e.f) < 4 * 36e5) mins.push(duracaoMs(e.f) / 60000);
   });
   const media = mins.length ? Math.round(mins.reduce((a, b) => a + b, 0) / mins.length) : 0;
   const seq = sequencia();
@@ -2338,7 +2412,7 @@ function ultimoPonto(st) {
   const ks = Object.keys(st.feitos).filter(k => /^\d{4}-\d\d-\d\d$/.test(k)).sort().reverse();
   for (const k of ks) {
     const e = estadoDia(k, st);
-    if (e.feito) return { d: k, titulo: e.p.titulo, h: +e.f._fim || 0, min: e.f._ini && e.f._fim ? Math.round((e.f._fim - e.f._ini) / 60000) : (+e.f._min || 0) };
+    if (e.feito) return { d: k, titulo: e.p.titulo, h: +e.f._fim || 0, min: e.f._ini && e.f._fim ? minDe(e.f) : (+e.f._min || 0) };
   }
   return null;
 }
@@ -2388,7 +2462,7 @@ function eventos(id, st, dias) {
   Object.keys(st.feitos).filter(k => /^\d{4}-\d\d-\d\d$/.test(k) && k >= lim).forEach(k => {
     const e = estadoDia(k, st);
     if (!e.feito) return;
-    const min = e.f._ini && e.f._fim ? Math.round((e.f._fim - e.f._ini) / 60000) : (+e.f._min || 0);
+    const min = e.f._ini && e.f._fim ? minDe(e.f) : (+e.f._min || 0);
     ev.push({ id: "t:" + k, pessoa: id, d: k, ts: +e.f._fim || deIso(k).getTime(), hora: !!e.f._fim, tipo: "treino",
       txt: (e.p.tipo === "corrida" ? "correu" + (e.f._km ? " " + fkg(e.f._km) + " km" : "") : "pagou o " + e.p.titulo) + (min ? " em " + min + " min" : "") });
   });

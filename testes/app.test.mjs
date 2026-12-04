@@ -136,6 +136,28 @@ if (btTroca) {
   ok((await page.textContent("#ficha h2")) === antes, "desfazer a troca volta o treino de hoje");
 }
 
+// 10a. cronômetro do treino de hoje: começar, pausar, continuar, terminar
+await page.goto(BASE + "#hoje"); await page.reload(); await page.waitForTimeout(400);
+const btComecar = await page.$("text=/^Começar (treino|corrida)$/");
+if (btComecar) {
+  await btComecar.click(); await page.waitForTimeout(2200);
+  const t1 = await page.textContent(".crono .crono-t");
+  ok(await page.isVisible(".crono.rodando") && /^0:0[1-3]$/.test(t1), "começar liga o relógio do treino (" + t1 + ")");
+  await page.click(".crono >> text=Pausar"); const tp = await page.textContent(".crono .crono-t");
+  await page.waitForTimeout(1500);
+  ok(await page.isVisible(".crono.pausado") && (await page.textContent(".crono .crono-t")) === tp, "pausar congela o tempo");
+  await page.click(".crono >> text=Continuar"); await page.waitForTimeout(1600);
+  ok((await page.textContent(".crono .crono-t")) !== tp, "continuar volta a contar");
+  await page.click(".crono >> text=Terminar");
+  if (await page.isVisible(".crono >> text=/Toque de novo/")) await page.click(".crono >> text=/Toque de novo/");
+  await page.waitForTimeout(200);
+  ok(/Tempo total/.test(await page.textContent(".crono")), "terminar fecha o tempo total");
+  await page.reload(); await page.waitForTimeout(400);
+  ok(/Tempo total/.test(await page.textContent(".crono")), "o tempo fica guardado depois de reabrir");
+  const ret = await page.$(".crono >> text=Retomar"); if (ret) await ret.click();
+  const des = await page.$("text=Feita. Toque pra desfazer"); if (des) await des.click();
+}
+
 // 10b. pular o treino de um dia (quarta) e desfazer
 await page.goto(BASE + "#hoje"); await page.waitForTimeout(300);
 await page.click(".dia-b >> nth=2"); await page.waitForTimeout(200);

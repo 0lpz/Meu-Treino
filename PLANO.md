@@ -96,6 +96,7 @@ WL e Caio acabaram de começar na academia. Objetivo: ganhar massa, definir e co
 - [feito] Planilha do histórico (Ajustes): um arquivo CSV com todos os treinos, cargas, como foi cada exercício, corridas, peso, cintura e proteína. No app abre o compartilhar do Android; no site baixa direto.
 - [feito] Modo escuro (Ajustes > Aparência): automático, claro ou escuro.
 - [feito] Pular o treino do dia (com motivo opcional: dolorido, doente, sem tempo, viagem). O dia fica riscado e não conta contra a semana, mas semana com mais de um treino pulado não conta pro nível 2. Antes de pular, o app lembra que dá pra trocar de dia.
+- [feito] Cronômetro do treino no cartão do dia: Começar, Pausar, Continuar e Terminar. O tempo desconta as pausas, fica guardado e aparece no Tá pago, no mural e no histórico. Na corrida, Terminar marca a corrida feita e preenche os minutos. Marcar uma série com o treino pausado volta a contar.
 - [feito] A aba Dupla mostra se o parceiro está com o app antigo (sem o treino novo), com plano editado por ele, ou em versão anterior, com botão pra mandar o link. O app agora manda a versão junto com os dados.
 
 ## Fora do plano (de propósito)
