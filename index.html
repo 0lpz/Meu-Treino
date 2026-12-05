@@ -630,12 +630,10 @@ body.timer-on .toast { bottom: calc(var(--base) + 190px); }
    PLANO PADRÃO (o plano combinado). Dá pra mudar pelo app em
    Ajustes > Meu plano; aqui fica o original pra quem quiser voltar.
    =========================================================== */
-/* nível 1, pra quem acabou de começar (a partir de 07/12/2026). Objetivo: ganhar massa, definir e correr.
-   3 compromissos por semana: 2 treinos de corpo inteiro com 4 exercícios (uns 35 minutos) e 1 corrida com caminhada.
+/* plano de quem está começando (a partir de 07/12/2026). Objetivo: ganhar massa, definir e correr.
+   5 compromissos por semana: 3 treinos de corpo inteiro com 4 exercícios (uns 35 minutos) e 2 corridas com caminhada.
    Sábado tem corrida opcional. Faixa de 8 a 12 repetições: fechou todas com 12, sobe a carga (o app sugere). */
 const AQUEC1 = "5 min de bike ou esteira + a rampa de aquecimento que o app mostra no primeiro exercício. Nas primeiras semanas, carga leve e capricho no movimento.";
-const DESCANSO_LEVE = { tipo: "descanso", titulo: "Descanso", foco: "Dia livre. Se quiser, uma caminhada leve",
-  passos: [ "Uma caminhada de 20 a 30 minutos ajuda a recuperar, mas é opcional.", "Chegue na meta de proteína.", "Durma 7 a 9 horas." ] };
 const PLANO_PADRAO = {
   segunda: { tipo: "academia", titulo: "Treino A", foco: "Corpo inteiro, 4 exercícios",
     aquecimento: AQUEC1,
@@ -644,29 +642,36 @@ const PLANO_PADRAO = {
       { nome: "Supino reto", series: 3, reps: "8–12", descanso: "2 min" },
       { nome: "Barra fixa (ou puxada)", series: 3, reps: "8–12", descanso: "90 s" },
       { nome: "Mesa flexora", series: 2, reps: "10–15", descanso: "60 s" } ] },
-  terca: DESCANSO_LEVE,
-  quarta: { tipo: "corrida", titulo: "Corrida e caminhada", foco: "25 minutos, alternando",
+  terca: { tipo: "corrida", titulo: "Corrida e caminhada", foco: "25 minutos, alternando",
     passos: [ "5 minutos caminhando pra aquecer.", "Alterne 1 minuto correndo leve e 1 minuto e meio andando, 6 vezes.",
       "Quando ficar fácil, corra 30 segundos a mais em cada vez. A meta é chegar a 20 minutos correndo sem parar.",
       "Ritmo de conversa: se não dá pra falar, diminua.", "5 minutos caminhando no final." ] },
-  quinta: DESCANSO_LEVE,
-  sexta: { tipo: "academia", titulo: "Treino B", foco: "Corpo inteiro, 4 exercícios",
+  quarta: { tipo: "academia", titulo: "Treino B", foco: "Corpo inteiro, 4 exercícios",
     aquecimento: AQUEC1,
     exercicios: [
       { nome: "Leg press", series: 3, reps: "10–12", descanso: "2 min" },
       { nome: "Desenvolvimento com halteres", series: 3, reps: "8–12", descanso: "90 s" },
       { nome: "Remada baixa", series: 3, reps: "10–12", descanso: "90 s" },
       { nome: "Levantamento terra romeno", series: 2, reps: "10–12", descanso: "90 s" } ] },
-  sabado: { tipo: "corrida", titulo: "Corrida (opcional)", foco: "Igual à de quarta, se o corpo estiver bem", opcional: true,
-    passos: [ "Mesma corrida com caminhada da quarta.", "Cansado ou com o peso caindo? Pule e descanse." ] },
+  quinta: { tipo: "corrida", titulo: "Corrida e caminhada", foco: "25 minutos, alternando",
+    passos: [ "Mesma coisa da terça.", "Se as pernas estiverem pesadas do treino de quarta, só caminhe 30 minutos.", "Pra ganhar massa, a corrida fica sempre leve." ] },
+  sexta: { tipo: "academia", titulo: "Treino C", foco: "Corpo inteiro: agachamento e braço",
+    aquecimento: AQUEC1,
+    exercicios: [
+      { nome: "Agachamento", series: 3, reps: "8–12", descanso: "2 min" },
+      { nome: "Supino com halteres", series: 3, reps: "8–12", descanso: "90 s" },
+      { nome: "Remada baixa", series: 3, reps: "10–12", descanso: "90 s" },
+      { nome: "Rosca direta", series: 2, reps: "10–12", descanso: "60 s" } ] },
+  sabado: { tipo: "corrida", titulo: "Caminhada (opcional)", foco: "30 a 45 minutos leve, ou descanso", opcional: true,
+    passos: [ "Caminhada, bike ou trote bem leve.", "Se o corpo estiver cansado, descanse.", "Se o peso estiver caindo, pule e coma mais." ] },
   domingo: { tipo: "descanso", titulo: "Descanso total", foco: "O músculo cresce hoje",
     passos: [ "Durma 7 a 9 horas.", "Coma bem: chegue na meta de proteína.", "Beba bastante água." ] }
 };
-/* nível 2: o app oferece depois de uns 2 meses treinando direto.
-   3 dias de academia de corpo inteiro com 5 exercícios (uns 45 min) e 2 dias de corrida com caminhada.
+/* nível 3: o app oferece depois de uns 2 meses treinando direto. O mesmo plano, com 5 exercícios por treino (uns 45 min):
+   entram prancha, abdominal e tríceps.
    Faixa de 8 a 12 repetições: quando fechar todas as séries com 12, sobe a carga (o app sugere). */
 const AQUEC = "5 min de bike ou esteira + a rampa de aquecimento que o app mostra no primeiro exercício. Nas primeiras semanas, carga leve e capricho no movimento.";
-const PLANO_NIVEL2 = {
+const PLANO_NIVEL3 = {
   segunda: { tipo: "academia", titulo: "Treino A", foco: "Corpo inteiro: agachamento e supino",
     aquecimento: AQUEC,
     exercicios: [
@@ -1149,7 +1154,7 @@ function renderAvisos() {
   if (q && p.tipo === "corrida") box.append(el("div", { class: "aviso" },
     el("span", {}, el("b", {}, "Seu peso caiu " + fkg(q) + " kg. "), "Pela regra combinada: hoje corra menos (ou troque por descanso) e coma mais.")));
   const pn = avisoPlanoNovo(); if (pn) box.append(pn);
-  const n2 = avisoNivel2(); if (n2) box.append(n2);
+  const n2 = avisoNivel3(); if (n2) box.append(n2);
   const rs = avisoResumo(); if (rs) box.append(rs);
   box.append(...avisosDupla());
   const c = cutucadaNova();
@@ -1166,10 +1171,10 @@ function resumoPlano(pl) {
   }));
 }
 function avisoPlanoNovo() {
-  if (lerLS("mt-plano4-visto") || iso(new Date()) >= "2026-12-21") return null;
-  const fechar = () => { gravarLS("mt-plano4-visto", 1); renderAvisos(); };
+  if (lerLS("mt-plano5-visto") || iso(new Date()) >= "2026-12-28") return null;
+  const fechar = () => { gravarLS("mt-plano5-visto", 1); renderAvisos(); };
   const ver = el("details", { class: "ver-plano" }, el("summary", {}, "Ver o treino novo"), resumoPlano(PLANO_PADRAO));
-  const txt = "3 compromissos por semana: 2 treinos de academia com 4 exercícios (uns 35 minutos) e 1 corrida com caminhada. Sábado tem corrida opcional. Quando a constância vier, o app oferece o nível 2.";
+  const txt = "5 compromissos por semana: 3 treinos de academia com 4 exercícios cada (uns 35 minutos) e 2 corridas com caminhada. Sábado tem caminhada opcional. Quando a constância vier, o app oferece o nível 3, com 5 exercícios por treino.";
   if (S.plano) return el("div", { class: "aviso col" },
     el("span", {}, el("b", {}, "Tem treino novo no app. "), txt + " Você usa um plano editado: quer trocar pelo novo? Ele começa na segunda, 07/12, e os treinos que você já fez continuam valendo."),
     ver, el("div", { class: "linha" },
@@ -1179,23 +1184,23 @@ function avisoPlanoNovo() {
     el("span", {}, el("b", {}, (iso(new Date()) < PLANO_NOVO_DESDE ? "Treino novo a partir de segunda, 07/12. " : "Treino novo valendo. ")), txt),
     ver, el("div", { class: "linha" }, el("button", { class: "btn sec", type: "button", onclick: fechar }, "Entendi")));
 }
-/* nível 2: depois de 8 semanas no plano básico com pelo menos 6 fechadas */
+/* nível 3: depois de 8 semanas no plano básico com pelo menos 6 fechadas */
 function semanasFechadas(n) {
   let c = 0; const seg0 = segundaDe(new Date());
   for (let w = 1; w <= n; w++) { const st = statsSemana(somaDias(seg0, -7 * w)); if (st.total && st.feitos >= st.total && st.dias.filter(x => x.folga).length <= 1) c++; }
   return c;
 }
-function avisoNivel2() {
+function avisoNivel3() {
   const hoje = iso(new Date());
-  if (S.plano || hoje < iso(somaDias(deIso(PLANO_NOVO_DESDE), 56)) || hoje < (lerLS("mt-nivel2-depois") || "")) return null;
+  if (S.plano || hoje < iso(somaDias(deIso(PLANO_NOVO_DESDE), 56)) || hoje < (lerLS("mt-nivel3-depois") || "")) return null;
   const n = semanasFechadas(8);
   if (n < 6) return null;
-  const ver = el("details", { class: "ver-plano" }, el("summary", {}, "Ver o nível 2"), resumoPlano(PLANO_NIVEL2));
+  const ver = el("details", { class: "ver-plano" }, el("summary", {}, "Ver o nível 3"), resumoPlano(PLANO_NIVEL3));
   return el("div", { class: "aviso col" },
-    el("span", {}, el("b", {}, "Pronto pro nível 2. "), "Você fechou " + n + " das últimas 8 semanas. O nível 2 tem 3 treinos de academia com 5 exercícios e 2 corridas por semana. Os treinos já feitos continuam valendo."),
+    el("span", {}, el("b", {}, "Pronto pro nível 3. "), "Você fechou " + n + " das últimas 8 semanas. O nível 3 mantém os 3 treinos e as 2 corridas, mas com 5 exercícios em cada treino. Os treinos já feitos continuam valendo."),
     ver, el("div", { class: "linha" },
-      el("button", { class: "btn", type: "button", onclick: () => { trocarPlano(copia(PLANO_NIVEL2)); salvar(); renderVista(); avisar("Nível 2 a partir de hoje. Bora!"); } }, "Subir de nível"),
-      el("button", { class: "btn sec", type: "button", onclick: () => { gravarLS("mt-nivel2-depois", iso(somaDias(new Date(), 28))); renderAvisos(); } }, "Ainda não")));
+      el("button", { class: "btn", type: "button", onclick: () => { trocarPlano(copia(PLANO_NIVEL3)); salvar(); renderVista(); avisar("Nível 3 a partir de hoje. Bora!"); } }, "Subir de nível"),
+      el("button", { class: "btn sec", type: "button", onclick: () => { gravarLS("mt-nivel3-depois", iso(somaDias(new Date(), 28))); renderAvisos(); } }, "Ainda não")));
 }
 function tituloDia(p, cor) {
   return el("div", { class: "titulo-dia", style: estiloCor(cor) }, el("span", { class: "pl " + p.tipo, "aria-hidden": "true" }), el("h2", {}, p.titulo));

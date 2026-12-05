@@ -189,6 +189,22 @@ await page.reload(); await page.waitForTimeout(300);
 ok(await page.evaluate(() => document.documentElement.dataset.tema) === "escuro", "o modo escuro continua depois de reabrir");
 await page.click("#temaBtns >> text=Claro");
 
+// 13. o plano novo (a partir de segunda, 07/12): 3 treinos de 4 exercícios e 2 corridas
+{
+  const c2 = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const p2 = await c2.newPage();
+  await p2.clock.install({ time: new Date("2026-12-07T08:00:00") });
+  await p2.goto(BASE);
+  await p2.evaluate(() => { localStorage.setItem("mt-eu", '"wl"'); localStorage.setItem("meu-treino-v3:wl", JSON.stringify({ v: 4, feitos: {}, cargas: {}, peso: [], prot: {}, plano: null, atualizado: 1 })); });
+  await p2.reload(); await p2.waitForTimeout(500);
+  ok(/0 de 5 treinos/.test(await p2.textContent("#v-hoje")), "o plano novo tem 5 compromissos por semana");
+  const dias = [];
+  for (let i = 0; i < 7; i++) { await p2.click(".dia-b >> nth=" + i); await p2.waitForTimeout(150); dias.push({ t: await p2.textContent("#ficha h2"), n: await p2.$$eval("#ficha .serie", b => b.length), ex: await p2.$$eval("#ficha ol.ex > li", l => l.length) }); }
+  ok(dias.slice(0, 5).map(d => d.t).join("|") === "Treino A|Corrida e caminhada|Treino B|Corrida e caminhada|Treino C", "segunda a sexta: A, corrida, B, corrida, C (" + dias.map(d => d.t).join(", ") + ")");
+  ok([0, 2, 4].every(i => dias[i].ex === 4), "cada treino de academia tem 4 exercícios");
+  await c2.close();
+}
+
 ok(erros.length === 0, "nenhum erro no console" + (erros.length ? ": " + erros.join(" | ") : ""));
 await browser.close();
 servidor.close();

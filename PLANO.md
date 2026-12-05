@@ -49,7 +49,7 @@ Legenda: **[feito]** já está no app (v6). **[depois]** fica pra próxima rodad
 17. **Exportar planilha (CSV)** com todo o histórico [depois].
 18. **Modo escuro** [depois].
 
-## Treino da dupla: nível 1 (a partir de 07/12/2026)
+## Treino da dupla (a partir de 07/12/2026)
 
 WL e Caio acabaram de começar na academia. Objetivo: ganhar massa, definir e correr. Duas versões anteriores (7 e depois 5 exercícios, 5 dias por semana) foram trocadas antes de começar a valer, porque ainda eram muita coisa pra quem está começando.
 
@@ -69,20 +69,26 @@ WL e Caio acabaram de começar na academia. Objetivo: ganhar massa, definir e co
 - No Brasil, o mais citado é: iniciante, 2 a 3 vezes por semana, 30 a 45 minutos, 2 a 3 séries por exercício ([Metrópoles](https://www.metropoles.com/saude/treino-ideal-iniciantes-academia), [Olhar Digital](https://olhardigital.com.br/2026/04/29/curiosidades/especialistas-revelam-quantas-series-fazer-para-ganhar-massa-muscular-mais-rapido/), [Tua Saúde](https://www.tuasaude.com/treino-full-body/)).
 - Planos "híbridos" de iniciante (musculação + corrida) começam a corrida com caminhada e sobem aos poucos ([StrengthLog](https://www.strengthlog.com/12-week-beginner-hybrid-athlete-program/)).
 
-### A decisão: nível 1 com 3 compromissos por semana
+### A decisão: 3 treinos de 4 exercícios + 2 corridas (decidido em 05/12/2026)
+
+Primeiro o plano era mais enxuto (2 treinos + 1 corrida). WL pediu pra já começar com o plano de 3 dias de academia e 2 de corrida, mas mantendo só 4 exercícios por treino.
 
 | Dia | Treino | Tempo |
 |---|---|---|
 | Segunda, Treino A | Agachamento 3×8–12, Supino reto 3×8–12, Puxada (ou barra fixa) 3×8–12, Mesa flexora 2×10–15 | ~35 min |
-| Quarta | Corrida e caminhada (1 min correndo + 1,5 min andando, 6 vezes) | ~25 min |
-| Sexta, Treino B | Leg press 3×10–12, Desenvolvimento com halteres 3×8–12, Remada baixa 3×10–12, Terra romeno 2×10–12 | ~35 min |
-| Sábado | Corrida e caminhada, opcional | ~25 min |
-| Terça, quinta e domingo | Descanso (caminhada leve se quiser) | |
+| Terça | Corrida e caminhada (1 min correndo + 1,5 min andando, 6 vezes) | ~25 min |
+| Quarta, Treino B | Leg press 3×10–12, Desenvolvimento com halteres 3×8–12, Remada baixa 3×10–12, Terra romeno 2×10–12 | ~35 min |
+| Quinta | Corrida e caminhada (só caminhar se as pernas estiverem pesadas) | ~25 min |
+| Sexta, Treino C | Agachamento 3×8–12, Supino com halteres 3×8–12, Remada baixa 3×10–12, Rosca direta 2×10–12 | ~35 min |
+| Sábado | Caminhada, opcional | |
+| Domingo | Descanso total | |
 
-- 4 exercícios por treino, cobrindo os movimentos básicos: agachar, empurrar, puxar e dobrar o quadril.
-- Cada músculo grande trabalha 2 vezes por semana. Seg e sex ficam bem espaçados pra recuperar.
+- 4 exercícios por treino, cobrindo os movimentos básicos: agachar, empurrar, puxar e dobrar o quadril. O tríceps trabalha junto no supino e no desenvolvimento, por isso não tem exercício só pra ele.
+- Cada músculo grande trabalha 2 a 3 vezes por semana, com um dia de folga entre os treinos.
 - Esforço: parar cada série quando sentir que daria pra fazer só mais 2 ou 3 repetições.
-- **Nível 2** (3 treinos de 5 exercícios + 2 corridas): o app oferece sozinho depois de 8 semanas no nível 1 com pelo menos 6 semanas fechadas.
+- Semana difícil? O botão "Pular o treino" não conta contra a semana. Mais de um treino pulado na semana não conta pro próximo nível.
+- **Nível 3** (os mesmos 3 treinos e 2 corridas, mas com 5 exercícios: entram prancha, abdominal e tríceps na corda): o app oferece sozinho depois de 8 semanas com pelo menos 6 semanas fechadas.
+- O plano vem do app, então vale pros dois (WL e Caio) assim que cada um atualizar. Quem editou o próprio plano vê um aviso com "Usar o novo".
 
 ### O que entrou no app junto
 - **Trocar o dia**: "Não dá hoje? Trocar com outro dia" troca o treino de hoje com outro dia da semana (inclusive um que ficou pra trás). Dá pra desfazer.
